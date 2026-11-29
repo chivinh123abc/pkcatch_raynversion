@@ -4,6 +4,7 @@ import { ALL_CHAPTERS, DEFAULT_CHAPTER } from '../data/chaptersData';
 import { currentChapter, currentNode, chapterCompleted } from '../game/data/chapterSelectors';
 import { restoreChapterRun } from '../game/data/chapterGenerator';
 import { GameplayRuntime, RuntimeDependencies } from '../game/runtime/GameplayRuntime';
+import { kantoTestSaveActive } from '../game/runtime/kantoTestSave';
 import type { GameState } from '../game/domain/GameState';
 import { createPokemonInstance, migrateReferenceHp } from '../game/domain/pokemon';
 import { createBattleActions } from '../game/systems/battle';
@@ -18,6 +19,7 @@ import { currentLevelCap } from '../game/domain/levelCap';
 import {selectedRoster,teamSelectionPatch,restorePendingTeam} from '../game/domain/teamSelection';
 import {isVeiledEncounter,encounterName,veilMessage} from '../game/domain/encounterVeil';
 export type { ActiveTrainerState, DamagePopupItem, GameState } from '../game/domain/GameState';
+export const GAME_SAVE_KEY = 'pokecatch_save_v1';
 function isValidSavedPokemon(mon: PokemonInstance): boolean {
     return !!mon && typeof mon.uid === 'string' && Number.isInteger(mon.speciesId)
         && mon.speciesId >= 1 && mon.speciesId <= 151
@@ -44,7 +46,7 @@ function restoreCounters<T extends Record<string, number>>(defaults: T, saved: u
 function restoreDex(saved: unknown, fallback: number[]): number[] {
     return Array.isArray(saved) ? [...new Set(saved.filter((id) => Number.isInteger(id) && id >= 1 && id <= 151))] : fallback;
 }
-export function createGameStore(dependencies: RuntimeDependencies = {}) {
+export function createGameStore(dependencies: RuntimeDependencies = {}, getStorage: () => Pick<Storage, 'getItem' | 'setItem'> = () => localStorage) {
     const runtime = new GameplayRuntime(dependencies);
     const createInstance = (id: number, level: number, shiny = false) => createPokemonInstance(id, level, shiny, runtime);
     const store = create<GameState>((set, get) => {
@@ -341,7 +343,7 @@ export function createGameStore(dependencies: RuntimeDependencies = {}) {
                         berries: state.berries,
                         berryBuffs: state.berryBuffs,
                     };
-                    localStorage.setItem('pokecatch_save_v1', JSON.stringify(saveObj));
+                    getStorage().setItem(GAME_SAVE_KEY, JSON.stringify(saveObj));
                     if (!silent)
                         set({ battleLog: '💾 Game state saved successfully!' });
                 }
@@ -356,7 +358,7 @@ export function createGameStore(dependencies: RuntimeDependencies = {}) {
                 let checkpoint: any = null;
                 let terminal: GameState['resolvedNode'] = null;
                 try {
-                    const saved = localStorage.getItem('pokecatch_save_v1');
+                    const saved = getStorage().getItem(GAME_SAVE_KEY);
                     if (saved) {
                         const obj = JSON.parse(saved);
                         if (!obj || typeof obj !== 'object' || Array.isArray(obj))
@@ -485,4 +487,4 @@ export function createGameStore(dependencies: RuntimeDependencies = {}) {
     runtime.subscribe(encounter => store.setState({ encounter }));
     return Object.assign(store, { runtime });
 }
-export const useGameStore = createGameStore();
+export const useGameStore = createGameStore({}, () => kantoTestSaveActive ? sessionStorage : localStorage);

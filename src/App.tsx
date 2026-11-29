@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { startGameplayLoop } from './game/runtime/gameLoop';
+import { createKantoTestSave, kantoTestSaveActive } from './game/runtime/kantoTestSave';
 import { addRarityTestPokemon } from './game/runtime/rarityTestSave';
-import { useGameStore } from './store/useGameStore';
+import { GAME_SAVE_KEY, useGameStore } from './store/useGameStore';
 import { TopBar } from './components/TopBar';
 import {EvolutionPresentation} from './components/EvolutionPresentation';
 import { LeftSidebar } from './components/LeftSidebar';
@@ -63,9 +64,17 @@ export function App() {
   useEffect(() => {
     const url = new URL(window.location.href);
     let rarityTestReady = false;
+    if (kantoTestSaveActive) {
+      try {
+        if (!sessionStorage.getItem(GAME_SAVE_KEY)) {
+          useGameStore.setState(createKantoTestSave(useGameStore.runtime));
+          useGameStore.getState().saveGame(true);
+        }
+      } catch (error) { console.warn('Unable to prepare the Kanto test save:', error); }
+    }
     // Keep the fixture available for explicit use in a development or local preview session.
     const localTesting = import.meta.env.DEV || ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
-    if (localTesting && url.searchParams.get('rarity-test') === '1') {
+    if (!kantoTestSaveActive && localTesting && url.searchParams.get('rarity-test') === '1') {
       try {
         addRarityTestPokemon(localStorage);
         rarityTestReady = true;

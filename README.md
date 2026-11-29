@@ -38,3 +38,9 @@ Team/PC and Pokédex open beside the sidebar. Select a Pokémon to inspect it, m
 Use the five Team presets to save/switch lineups without copying Pokémon. Drag PC Pokémon onto a team slot, or select **Custom** PC sort to keep a manual order. Collection menu notifications clear on entering their screen; Pokédex tiles have no individual NEW markers. See [current layout and notification notes](docs/LAYOUT_PARITY_REVIEW.md) for verified behavior and remaining differences.
 
 Run `npm run test:ui` for Chrome browser checks. See [visual alignment notes](docs/VISUAL_ALIGNMENT.md) for reference screenshots, verified changes, and remaining differences. Current species data covers Kanto's 151 Pokémon; full-game parity is not yet verified.
+
+## Save kiểm thử Kanto
+
+Chạy `npm run dev` rồi mở [save kiểm thử Kanto](http://localhost:3000/?test-save=kanto). Bấm **Continue → Progress** để chọn bất kỳ chương Kanto nào đã hỗ trợ. Hồ sơ **Kanto QA** khởi đầu ở chương mới nhất với đội, PC và vật phẩm mẫu. Các chương trước đã được đánh dấu hoàn thành để mở khóa chương cuối, còn trận Champion vẫn có thể chơi lần đầu.
+
+Tiến trình thử lưu riêng trong tab và giữ khi tải lại. Đóng tab để bỏ phiên thử, hoặc mở URL thường không có `?test-save=kanto` để vào save chính.
