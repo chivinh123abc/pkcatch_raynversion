@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { startGameplayLoop } from './game/runtime/gameLoop';
-import { applyRequestedSaveReset } from './game/runtime/resetLocalSave';
-import { addRarityTestPokemon, hasPendingRarityTestGrant } from './game/runtime/rarityTestSave';
+import { addRarityTestPokemon } from './game/runtime/rarityTestSave';
 import { useGameStore } from './store/useGameStore';
 import { TopBar } from './components/TopBar';
 import {EvolutionPresentation} from './components/EvolutionPresentation';
@@ -35,6 +34,15 @@ export function App() {
     dismissNewCatchCard,
   } = useGameStore();
   const pageOpen = isAdventureModalOpen || !!collectionTab;
+  const continueAdventure = (chapterId: string) => {
+    const state = useGameStore.getState();
+    const replayFinale = !state.isBattling && chapterId === 'kanto-14' && state.completedChapters.includes(chapterId);
+    if (chapterId !== state.currentChapterId || replayFinale) {
+      selectChapter(chapterId);
+      useGameStore.setState({ isBattling: true });
+    }
+    closeCollection();
+  };
 
   useEffect(() => {
     if (!sessionEntered || isAdventureModalOpen || !collectionTab) return;
@@ -53,17 +61,11 @@ export function App() {
   }, [collectionTab, isAdventureModalOpen, sessionEntered]);
 
   useEffect(() => {
-    try {
-      if (applyRequestedSaveReset(localStorage)) {
-        useGameStore.runtime.beginEncounter();
-        useGameStore.setState(useGameStore.getInitialState(), true);
-      }
-    } catch (error) { console.warn('Unable to reset local save:', error); }
     const url = new URL(window.location.href);
     let rarityTestReady = false;
-    // User requested this local-save fixture. Support local preview as well as Vite DEV.
+    // Keep the fixture available for explicit use in a development or local preview session.
     const localTesting = import.meta.env.DEV || ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
-    if (localTesting && (url.searchParams.get('rarity-test') === '1' || hasPendingRarityTestGrant(localStorage))) {
+    if (localTesting && url.searchParams.get('rarity-test') === '1') {
       try {
         addRarityTestPokemon(localStorage);
         rarityTestReady = true;
@@ -121,7 +123,7 @@ export function App() {
         {/* Right Column: Consumables (Berries) & Found here encounters */}
           <RightPanel onPreviewChapter={previewChapter}/>
         </div>
-        {isAdventureModalOpen ? <AdventurePage previewId={progressPreview} onContinue={chapterId => { const state=useGameStore.getState();if (chapterId !== state.currentChapterId || chapterId==='kanto-14'&&state.completedChapters.includes(chapterId)) {selectChapter(chapterId);useGameStore.setState({isBattling:true});} closeCollection(); }} /> : collectionTab && <CollectionPage key={collectionTab} tab={collectionTab} onPreviewChapter={previewChapter}/>}
+        {isAdventureModalOpen ? <AdventurePage previewId={progressPreview} onContinue={continueAdventure} /> : collectionTab && <CollectionPage key={collectionTab} tab={collectionTab} onPreviewChapter={previewChapter}/>}
       </main>
       {mobileMenu && <button className="mobile-menu-backdrop" aria-label="Close navigation menu" onClick={() => setMobileMenu(false)} />}
       <nav className="mobile-navigation" aria-label="Mobile navigation">

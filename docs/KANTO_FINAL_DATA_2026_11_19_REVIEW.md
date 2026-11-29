@@ -60,3 +60,13 @@ Nguồn kiểm tra là `master` tại commit `cd05bbf`. Mã hiện tại đã tr
 ## Giới hạn còn giữ
 
 Chưa chơi tự nhiên xuyên Koga→Champion, chưa kiểm mọi seed/cân bằng/FX, cảnh Hall null của League vẫn dùng fallback hiện hành. Quà và static/gift presentation chỉ được kiểm payload/gate trong đợt này. Chưa nối Regions, không mở vùng mới hoặc tự nhập generator/engine mới. Kết quả này không phải tuyên bố toàn Kanto hoặc toàn game giống90–100%.
+
+## Chơi xuyên Kanto từ save mới
+
+Kiểm trên mã tiếp nối `e55cf3d` ngày 29/11/2026. Lượt mô phỏng dùng store thật, save trống, Bulbasaur cấp 5, seed 42 và x3. Chọn đội tại Center từ các Pokémon đã bắt hoặc nhận, một đại diện mỗi họ. Từ Victory Road ưu tiên cấp và tổng chỉ số gốc. Đồng hồ ảo xác nhận FX, còn chiến đấu, bắt, EXP, hồi máu và phần thưởng chạy qua logic trong game.
+
+- **Lỗi Chương 7.** Nếu thua sau khi đổi hóa thạch, lượt chạy dùng lại tuyến đã sinh và lab vẫn hiện món đã tiêu. Giờ lấy các lựa chọn từ túi hiện tại và đi tiếp nếu không còn hóa thạch. Kiểm cả trường hợp chỉ còn một món và xác nhận bằng bàn phím với chế độ giảm chuyển động.
+- **Save lúc mở trang.** Luồng khởi động giữ save thiếu marker cũ và chỉ thêm mẫu thử khi có `?rarity-test=1` trong môi trường local. Kiểm hồ sơ, đội, PC và tiền qua reload.
+- **Màn kết thúc.** Xóa đối thủ đã hạ khỏi sân, dừng chiến đấu, giữ màn vô địch qua reload và cho phép chọn chơi lại từ Progress. Nếu đang chơi lại, nút Continue giữ lượt hiện tại.
+
+Lượt mô phỏng hoàn tất 14 chương với tám huy hiệu, 595 lần thua, 54 loài ghi nhận ở thẻ nhận mới và không phát hiện watchdog trong log runtime cuối lượt. `npm test` đạt **141/141**. `npm run build` đạt, còn cảnh báo cũ về khóa `fy` trùng trong hiệu ứng và kích thước bundle. **5/5 ca Chromium đạt**, gồm onboarding desktop/mobile, save cũ, trao đổi bằng bàn phím và màn vô địch/chơi lại từ fixture. Lượt mô phỏng dùng một chiến lược chọn đội và một seed. Chưa kiểm trọn hành trình bằng FX trình duyệt hoặc cân bằng trên nhiều đội hình. Activities và Social vẫn còn mục giao diện chưa có cơ chế chơi.

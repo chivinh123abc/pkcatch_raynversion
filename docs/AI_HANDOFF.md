@@ -4,7 +4,11 @@ Cập nhật **29/11/2026**. Đọc sau `AGENTS.md`, rồi chỉ mở tài liệ
 
 **Chốt quy trình theo phản hồi người dùng:** combat/capture/heal x1–x3 và save/reload/reward-once là bộ hồi quy runtime dùng chung. Đợt Surge/Erika đã chạy lặp quá rộng khi source chung không đổi; kết quả vẫn hợp lệ nhưng không biến thành việc phải lặp cho mỗi chương. Các chặng tiếp rà dữ liệu Kanto bằng ma trận; browser chỉ cho nhánh mới/khác biệt hoặc ca lỗi. Chỉ chạy lại nhóm chung bị ảnh hưởng khi đổi runtime/persistence/FX, loại node/reward mới hoặc có nghi vấn cụ thể; nêu lý do trước khi chạy. Không chia nhỏ lộ trình bằng các checklist hồi quy giống nhau.
 
-## Đợt mới nhất — kiểm tra điều kiện mở khóa
+## Đợt mới nhất — chơi xuyên Kanto
+
+Một lượt mô phỏng từ save mới, Bulbasaur cấp 5, seed 42 và x3 đã đi hết 14 chương, nhận tám huy hiệu và đến màn vô địch. Lượt chạy có 595 lần thua và dùng xác nhận FX mô phỏng. Đã sửa ba điểm trong hành trình: bỏ thao tác reset và cấp mẫu thử tự động lúc mở trang, lọc hóa thạch có thể đổi theo túi đồ hiện tại, và giữ đúng màn vô địch cùng tiến độ khi mở Progress giữa lượt chơi lại. [Báo cáo kiểm tra runtime](KANTO_FINAL_DATA_2026_11_19_REVIEW.md#chơi-xuyên-kanto-từ-save-mới).
+
+## Đợt trước — kiểm tra điều kiện mở khóa
 
 Commit `cd05bbf` đã có xử lý veil cho BUG-72. Hai ca mới trong [kanto-runtime.test.mjs](../tests/kanto-runtime.test.mjs) kiểm việc chọn chương trước và sau khi nạp mốc hoàn thành, giữ encounter ẩn qua reload, nhận Scope ở Chương 6 và quay lại Chương 5 để thấy và bắt được sinh vật. Fixture ghi sẵn mốc chương để vào đúng nhánh. Xem [báo cáo Kanto](KANTO_FINAL_DATA_2026_11_19_REVIEW.md#kiểm-tra-runtime-ngày-29112026) để biết lệnh chạy và phạm vi xác minh.
 

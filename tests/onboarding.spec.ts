@@ -21,7 +21,7 @@ test('title, Oak dialogue, animated starter and Leaf profile survive reload with
  await page.getByRole('button',{name:'Choose Squirtle',exact:true}).click();
  await expect(page.locator('.starter-leaving')).toBeVisible();await expect(page.locator('.onboarding-root')).toHaveCount(0);
  const saved=await page.evaluate(async()=>{const {useGameStore:s}=await import('/src/store/useGameStore.ts');s.setState({isBattling:false});s.getState().saveGame(true);return {name:s.getState().trainerName,sprite:s.getState().trainerSprite,id:s.getState().party[0].speciesId};});
- expect(saved).toEqual({name:'Linh',sprite:'leaf',id:7});await page.reload();await expect(page.getByRole('button',{name:'Continue',exact:true})).toBeVisible();await page.getByRole('button',{name:'Continue',exact:true}).click();await expect(page.locator('.onboarding-root')).toHaveCount(0);await expect(page.locator('.side-av img')).toHaveAttribute('src','/assets/trainers/leaf.png');expect(errors).toEqual([]);
+ expect(saved).toEqual({name:'Linh',sprite:'leaf',id:7});await page.reload();await expect(page.getByRole('button',{name:'Continue',exact:true})).toBeVisible();await page.getByRole('button',{name:'Continue',exact:true}).click();await expect(page.locator('.onboarding-root')).toHaveCount(0);await expect(page.locator('.side-av img')).toHaveAttribute('src','/assets/trainers/still/leaf.png');expect(errors).toEqual([]);
 });
 
 test('existing save waits on title, account buttons explain local sign-in, Continue resumes combat',async({page})=>{
@@ -31,9 +31,10 @@ test('existing save waits on title, account buttons explain local sign-in, Conti
   const {useGameStore:s}=await import('/src/store/useGameStore.ts');
   s.getState().chooseStarter(4,{name:'Saved',sprite:'red'});
   const mon={...s.getState().party[0],uid:'keep-pc-mon',speciesId:25};
-  const {RARITY_TEST_MARKER}=await import('/src/game/runtime/rarityTestSave.ts');localStorage.setItem(RARITY_TEST_MARKER,'done');
   s.setState({pcBox:[mon],money:3456,isBattling:true});s.getState().saveGame(true);
-  return {party:s.getState().party,pcBox:s.getState().pcBox};
+  localStorage.removeItem('pokecatch_reset_20261115_02');
+  const { savedAt, ...save } = JSON.parse(localStorage.getItem('pokecatch_save_v1')!);
+  return {party:s.getState().party,pcBox:s.getState().pcBox,save};
  });
  await page.reload();await expect(page.getByRole('button',{name:'Continue',exact:true})).toBeVisible();
  await expect(page.getByRole('button',{name:'New game',exact:true})).toHaveCount(0);
@@ -44,7 +45,11 @@ test('existing save waits on title, account buttons explain local sign-in, Conti
  });
  await page.waitForTimeout(1200);
  expect(await page.evaluate(()=>(window as any).__titleBattleTicks)).toBe(0);
- const loaded=await page.evaluate(async()=>{const {useGameStore:s}=await import('/src/store/useGameStore.ts');return {party:s.getState().party,pcBox:s.getState().pcBox,money:s.getState().money};});
+ const loaded=await page.evaluate(async()=>{
+  const {useGameStore:s}=await import('/src/store/useGameStore.ts');
+  const { savedAt, ...save } = JSON.parse(localStorage.getItem('pokecatch_save_v1')!);
+  return {party:s.getState().party,pcBox:s.getState().pcBox,money:s.getState().money,save};
+ });
  expect(loaded).toEqual({...original,money:3456});
  await page.getByRole('button',{name:'Sign in with Discord',exact:true}).click();
  await expect(page.getByRole('region',{name:'Discord sign-in'})).toContainText('not connected here');

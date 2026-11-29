@@ -34,6 +34,73 @@ test('story gifts persist before choosing; fossil choice grants once and advance
  await dialog.getByRole('button',{name:'Dome Fossil',exact:true}).click();await dialog.getByRole('button',{name:'Choose Dome Fossil',exact:true}).click();await expect(dialog).toHaveCount(0);await page.reload();
  const items=await page.evaluate(async()=>{const {useGameStore}=await import('/src/store/useGameStore.ts');return useGameStore.getState().items;});expect(items['dome-fossil']).toBe(1);expect(items['helix-fossil']||0).toBe(0);
 });
+test('a single remaining fossil can be redeemed with the keyboard', async ({page}) => {
+ await page.emulateMedia({ reducedMotion: 'reduce' });
+ await page.goto('/');
+ await page.getByRole('button', { name: 'New game', exact: true }).waitFor();
+ await page.evaluate(async () => {
+  const { useGameStore: store } = await import('/src/store/useGameStore.ts');
+  const { currentChapter } = await import('/src/game/data/chapterSelectors.ts');
+  store.getState().chooseStarter(7);
+  store.setState({ isBattling: false, completedChapters: ['kanto-6'], items: { 'old-amber': 1, 'dome-fossil': 1 } });
+  store.getState().selectChapter('kanto-7');
+  const exchange = currentChapter(store.getState()).steps.find(node => node.gift?.trade)!;
+  store.setState({ items: { 'dome-fossil': 1 } });
+  store.getState().loadStepNode(exchange.step);
+ });
+
+ const gift = page.getByRole('dialog', { name: 'Adventure gift' });
+ await expect(gift.getByRole('button')).toHaveCount(1);
+ const fossil = gift.getByRole('button', { name: 'Kabuto' });
+ await fossil.focus();
+ await page.keyboard.press('Enter');
+ await expect(gift).toHaveCount(0);
+ const result = await page.evaluate(async () => {
+  const { useGameStore } = await import('/src/store/useGameStore.ts');
+  const { items, party, pcBox } = useGameStore.getState();
+  return { count: items['dome-fossil'], received: [...party, ...pcBox].filter(mon => mon.speciesId === 140).length };
+ });
+ expect(result).toEqual({ count: 0, received: 1 });
+});
+
+test('the finale survives reload and viewing Progress does not restart an active replay', async ({page}) => {
+ await page.emulateMedia({ reducedMotion: 'reduce' });
+ await page.goto('/');
+ await page.getByRole('button', { name: 'New game', exact: true }).waitFor();
+ await page.evaluate(async () => {
+  const { useGameStore: store } = await import('/src/store/useGameStore.ts');
+  const { currentChapter } = await import('/src/game/data/chapterSelectors.ts');
+  store.getState().chooseStarter(7);
+  store.setState({ completedChapters: Array.from({ length: 13 }, (_, index) => `kanto-${index + 1}`) });
+  store.getState().selectChapter('kanto-14');
+  const state = store.getState();
+  const lastStep = currentChapter(state).totalSteps;
+  state.loadStepNode(lastStep);
+  store.setState({ trainerPresentation: null, completedChapters: [...state.completedChapters, 'kanto-14'], resolvedNode: { chapterId: 'kanto-14', step: lastStep } });
+  store.getState().advanceStep();
+ });
+
+ await page.reload();
+ await page.getByRole('button', { name: 'Continue', exact: true }).click();
+ await expect(page.locator('.battle-log')).toHaveText(/Kanto Pokémon League Champion/);
+ const navigation = page.getByRole('navigation', { name: 'Main navigation' });
+ await navigation.getByRole('button', { name: 'Progress', exact: true }).click();
+ const progress = page.getByRole('region', { name: 'Adventure' });
+ await expect(progress.locator('.mp-hero .st')).toHaveText('✓ Completed');
+ await progress.getByRole('button', { name: 'Replay the chapter' }).click();
+
+ const runSeed = () => page.evaluate(async () => {
+  const { useGameStore } = await import('/src/store/useGameStore.ts');
+  return useGameStore.getState().chapterRun?.seed;
+ });
+ const seed = await runSeed();
+ expect(seed).toBeDefined();
+ await navigation.getByRole('button', { name: 'Progress', exact: true }).click();
+ await progress.getByRole('button', { name: 'Continue', exact: true }).click();
+ await expect(progress).toHaveCount(0);
+ expect(await runSeed()).toBe(seed);
+});
+
 test('real Misty intro, sendouts and combat unlock Chapter 3 once',async({page})=>{
  test.setTimeout(90000);await prepare(page);
  await page.evaluate(async()=>{

@@ -188,6 +188,27 @@ test('Cinnabar fossil exchange consumes exactly its chosen item and unlock recei
  store.getState().selectChapter('kanto-7');const second=api.currentChapter(store.getState()).steps.find(n=>n.gift?.trade);store.getState().loadStepNode(second.step);store.getState().chooseAdventureGift(140);assert.equal(store.getState().items['dome-fossil'],0);assert.ok(store.getState().party.some(m=>m.speciesId===140));
 });
 
+test('revisiting the fossil exchange in the same run only offers items still held', () => {
+ storage.clear();
+ const { store } = fixture();
+ store.setState({ completedChapters: ['kanto-6'], items: { 'old-amber': 1, 'dome-fossil': 1 } });
+ store.getState().selectChapter('kanto-7');
+ const exchange = api.currentChapter(store.getState()).steps.find(node => node.gift?.trade);
+ assert.ok(exchange);
+ store.getState().loadStepNode(exchange.step);
+ store.getState().chooseAdventureGift(142);
+ assert.equal(store.getState().items['old-amber'], 0);
+
+ store.getState().loadStepNode(exchange.step);
+ assert.deepEqual(store.getState().pendingAdventureGift.choices, [140]);
+ store.getState().chooseAdventureGift(140);
+ assert.equal(store.getState().items['dome-fossil'], 0);
+
+ store.getState().loadStepNode(exchange.step);
+ assert.equal(store.getState().pendingAdventureGift, null);
+ assert.equal(store.getState().currentStep, exchange.step + 1);
+});
+
 test('all remaining Kanto chapters, ghost gift and League can finish with a fixed level-100 team',()=>{
  for(let number=3;number<=14;number++){
   const {store,clock}=fixture(number),base=store.getState().party[0];
@@ -203,7 +224,11 @@ test('all remaining Kanto chapters, ghost gift and League can finish with a fixe
   if(number<14)assert.equal(store.getState().currentChapterId,`kanto-${number+1}`);
   else {
    assert.equal(store.getState().currentChapterId,'kanto-14');assert.equal(store.getState().isBattling,false);
+   assert.equal(store.runtime.phase, 'awaiting-continue');
+   assert.equal(store.getState().enemy, null);
+   assert.equal(store.getState().activeTrainer, null);
    const money=store.getState().money,copy=api.createGameStore({clock:new Clock()});copy.getState().loadGame();assert.equal(copy.getState().money,money);assert.equal(copy.getState().isBattling,false);assert.equal(copy.getState().enemy,null);assert.equal(copy.getState().currentStep,api.currentChapter(copy.getState()).totalSteps);
+   assert.equal(copy.getState().battleLog, store.getState().battleLog);
   }
  }
 });

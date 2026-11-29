@@ -20,7 +20,7 @@ function lockReason(chapter: ChapterInfo, currentChapterId: string, badges: stri
 }
 
 export function AdventurePage({ onContinue,previewId }: { onContinue: (chapterId: string) => void;previewId?:string }) {
-  const { currentChapterId, chapterRun, completedChapters, badges, pokedexCaught, pokedexSeen, newCatchCard } = useGameStore();
+  const { currentChapterId, chapterRun, completedChapters, isBattling, badges, pokedexCaught, pokedexSeen, newCatchCard } = useGameStore();
   const [selectedId, setSelectedId] = useState(previewId||currentChapterId);
   const [detail, setDetail] = useState<number | null>(null);
   useEffect(() => { setSelectedId(previewId||currentChapterId); }, [currentChapterId,previewId]);
@@ -30,6 +30,7 @@ export function AdventurePage({ onContinue,previewId }: { onContinue: (chapterId
   const reason = lockReason(selected, currentChapterId, badges, caught,completedChapters);
   const current = selected.id === currentChapterId;
   const completed = chapterCompleted(selected,{badges,completedChapters});
+  const inProgress = current && (isBattling || !completed || selected.id !== 'kanto-14');
   const color = selected.themeColor || (selected.isSpecial ? '#8779b5' : badgeColors[Math.max(0, selected.chapterNumber - 1)] || '#9a8b6a');
   const found = [...new Set(Object.values(selected.pokemonFound).flat().map(mon => mon.speciesId))];
   const time = new Date().getHours();
@@ -69,7 +70,7 @@ export function AdventurePage({ onContinue,previewId }: { onContinue: (chapterId
           </div>
           <div className="pg-info"><h4>Info</h4>
             <div className="mp-det ch-det" style={{ '--c': color } as React.CSSProperties}>
-              <div className="mp-hero" style={{ backgroundImage: `url(${selected.gymBackdrop})` }}><span className={`st ${current ? 'cur' : ''}`}>{current ? '▶ In progress' : reason ? '🔒 Locked' : completed ? '✓ Completed' : 'Ready'}</span><span className={`faces ${completed ? '' : 'sil'}`}><img src={`/assets/trainers/${selected.leaderSprite}.png`} alt={selected.leaderName} /></span></div>
+              <div className="mp-hero" style={{ backgroundImage: `url(${selected.gymBackdrop})` }}><span className={`st ${inProgress ? 'cur' : ''}`}>{inProgress ? '▶ In progress' : reason ? '🔒 Locked' : completed ? '✓ Completed' : 'Ready'}</span><span className={`faces ${completed ? '' : 'sil'}`}><img src={`/assets/trainers/${selected.leaderSprite}.png`} alt={selected.leaderName} /></span></div>
               <div className="mp-in">
                 <div className="ttl"><img className="progress-detail-badge" src={chapterIcon(selected)} alt="" /><div className="ttl-t"><span className="ttl-who">{selected.leaderName}<span className="ty" style={{ '--c': TYPE_COLORS[selected.leaderType] || color, '--tc': TYPE_COLORS[selected.leaderType] || color, background:'var(--tc)' } as React.CSSProperties}>{selected.leaderType}</span></span><h3>{selected.name}</h3></div></div>
                 <div className="mp-chips"><span className="pg-lv">Recommended <b>{selected.recommendedLevel}</b></span>{maxLevel && <span className="cap-chip">Lv. <b>{maxLevel}</b> cap</span>}<span>Reward <b>{selected.rewardMoneyRange}</b></span><span className="wx">{weather[condition][0]} {selected.weatherLabel || weather[condition][1]}</span></div>
@@ -79,7 +80,7 @@ export function AdventurePage({ onContinue,previewId }: { onContinue: (chapterId
                   {(['day', 'night', 'rain'] as const).map(group => selected.pokemonFound[group]?.length ? <div key={group}><div className={`zone-cond ${condition === group ? 'now' : ''}`}><span className="zone-cond-ic">{weather[group][0]}</span>{weather[group][1]}{condition === group && <span className="zone-cond-now">now</span>}</div>{speciesGrid(selected.pokemonFound[group])}</div> : null)}
                 </div>
               </div>
-              <div className="progress-actions"><button className="btn primary lg progress-continue" disabled={!!reason} onClick={() => onContinue(selected.id)}>{reason ? 'Locked' : current && !(completed && selected.chapterNumber===14) ? 'Continue' : completed ? 'Replay the chapter' : 'Start the chapter'}</button></div>
+              <div className="progress-actions"><button className="btn primary lg progress-continue" disabled={!!reason} onClick={() => onContinue(selected.id)}>{reason ? 'Locked' : inProgress ? 'Continue' : completed ? 'Replay the chapter' : 'Start the chapter'}</button></div>
             </div>
           </div>
         </div>

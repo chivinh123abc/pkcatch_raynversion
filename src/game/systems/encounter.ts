@@ -172,8 +172,18 @@ export function createEncounterActions(context: SystemContext): Pick<GameState, 
                 return;
             }
             if (node.type==='gift' && node.gift) {
-                if(!node.gift.trade&&get().gifts.includes(node.gift.key)){get().advanceStep();return;}
-                showGift(node.gift);return;
+                const { gift } = node;
+                const { trade } = gift;
+                if (trade) {
+                    const items = get().items;
+                    const choices = gift.choices?.filter(speciesId => items[trade[speciesId]] > 0);
+                    if (!choices?.length) { get().advanceStep(); return; }
+                    showGift({ ...gift, choices });
+                    return;
+                }
+                if (get().gifts.includes(gift.key)) { get().advanceStep(); return; }
+                showGift(gift);
+                return;
             }
             if(node.unlock){
                 set(state=>({gifts:[...new Set([...state.gifts,node.unlock!])],resolvedNode:{chapterId:state.currentChapterId,step:state.currentStep}}));
@@ -290,7 +300,16 @@ export function createEncounterActions(context: SystemContext): Pick<GameState, 
             if (currentStep >= total && chapterCompleted(chapter,get())) {
                 const next = ALL_CHAPTERS.find(value => value.chapterNumber === chapter.chapterNumber + 1 && !value.isSpecial);
                 if (next) { get().selectChapter(next.id); get().saveGame(true); return; }
-                set({isBattling:false,battleLog:'You are the Kanto Pokémon League Champion!'});get().saveGame(true);return;
+                runtime.setPhase('awaiting-continue');
+                set({
+                    enemy: null,
+                    activeTrainer: null,
+                    isCatchable: false,
+                    isBattling: false,
+                    battleLog: 'You are the Kanto Pokémon League Champion!',
+                });
+                get().saveGame(true);
+                return;
             }
             const nextStep = currentStep >= total ? 1 : currentStep + 1;
             set((s) => ({
