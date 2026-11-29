@@ -50,6 +50,14 @@ export function App() {
     }
     closeCollection();
   };
+  const restartAdventure = (chapterId: string) => {
+    const state = useGameStore.getState();
+    if (chapterId !== state.currentChapterId || !window.confirm('Restart the current chapter from its first step?')) return;
+    useGameStore.setState({ isBattling: true });
+    selectChapter(chapterId);
+    useGameStore.getState().saveGame(true);
+    closeCollection();
+  };
 
   useEffect(() => {
     if (!sessionEntered || isAdventureModalOpen || !collectionTab) return;
@@ -138,7 +146,7 @@ export function App() {
         {/* Right Column: Consumables (Berries) & Found here encounters */}
           <RightPanel onPreviewChapter={previewChapter}/>
         </div>
-        {isAdventureModalOpen ? <AdventurePage previewId={progressPreview} onContinue={continueAdventure} /> : collectionTab ? <CollectionPage key={collectionTab} tab={collectionTab} onPreviewChapter={previewChapter}/> : activity && <ActivityPage key={activity} activity={activity} />}
+        {isAdventureModalOpen ? <AdventurePage previewId={progressPreview} onContinue={continueAdventure} onRestart={restartAdventure} /> : collectionTab ? <CollectionPage key={collectionTab} tab={collectionTab} onPreviewChapter={previewChapter}/> : activity && <ActivityPage key={activity} activity={activity} />}
       </main>
       {mobileMenu && <button className="mobile-menu-backdrop" aria-label="Close navigation menu" onClick={() => setMobileMenu(false)} />}
       <nav className="mobile-navigation" aria-label="Mobile navigation">

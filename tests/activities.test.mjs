@@ -72,7 +72,7 @@ test('Day Care unlocks paid slots and hatches a stored egg exactly once', () => 
 
 test('Game Corner debits each spin once and persists coins and redeemed prizes', () => {
     const { store, dependencies } = fixture();
-    store.setState({ money: 1_000 });
+    store.setState({ money: 2_500 });
     assert.equal(store.getState().playGameCorner()?.coins, 1_100);
     assert.equal(store.getState().money, 0);
     assert.equal(store.getState().playGameCorner(), null);
@@ -85,4 +85,15 @@ test('Game Corner debits each spin once and persists coins and redeemed prizes',
     assert.equal(restored.getState().money, 0);
     assert.equal(restored.getState().party.filter(mon => mon.speciesId === 63).length, 1);
     assert.ok(restored.getState().pokedexCaught.includes(63));
+});
+
+test('Game Corner scales fees and payouts and rejects unsupported multipliers', () => {
+    const { store } = fixture();
+    store.setState({ money: 12_501 });
+    assert.equal(store.getState().playGameCorner(2), null);
+    assert.equal(store.getState().playGameCorner(10), null);
+    assert.equal(store.getState().money, 12_501);
+    assert.equal(store.getState().playGameCorner(5)?.coins, 5_500);
+    assert.equal(store.getState().money, 1);
+    assert.equal(store.getState().tokens, 5_500);
 });

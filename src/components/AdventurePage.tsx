@@ -7,12 +7,14 @@ import { PokemonDetails, PokemonSprite } from './PokemonDetails';
 import { chapterUnlocked, chapterCompleted, currentChapter as getCurrentChapter } from '../game/data/chapterSelectors';
 import { currentLevelCap } from '../game/domain/levelCap';
 
-const regions = ['Kanto', 'Johto', 'Hoenn', 'Sinnoh', 'Unova', 'Kalos', 'Alola', 'Galar', 'Paldea'];
+const regions = ['Kanto', 'Johto', 'Hoenn', 'Sinnoh', 'Unova'];
+const leagueChapters = ALL_CHAPTERS.filter(chapter => chapter.runtimeSupported && chapter.chapterNumber >= 10);
+const otherChapters = ALL_CHAPTERS.filter(chapter => !leagueChapters.includes(chapter));
 const badgeColors = ['#9a8b6a', '#48a4d3', '#c9ae39', '#78ad55', '#bd7598', '#9c7bb6', '#d27c48', '#80a578'];
 const weather = { day: ['☀️', 'Day'], night: ['🌙', 'Night'], rain: ['🌧️', 'Rain'] };
 
 /** Only the unlocks backed by the current save are exposed here; chapter content remains in chaptersData. */
-function lockReason(chapter: ChapterInfo, currentChapterId: string, badges: string[], caught: Set<number>, completedChapters: string[]) {
+function lockReason(chapter: ChapterInfo, currentChapterId: string, badges: string[], completedChapters: string[]) {
   if(chapter.runtimeSupported===false) return 'This activity is not implemented yet';
   if(chapterUnlocked(chapter.id,{badges,completedChapters}))return '';
   if (chapter.id === currentChapterId) return '';
@@ -20,15 +22,20 @@ function lockReason(chapter: ChapterInfo, currentChapterId: string, badges: stri
   return `Complete ${previous?.name || 'the previous chapter'}`;
 }
 
-export function AdventurePage({ onContinue,previewId }: { onContinue: (chapterId: string) => void;previewId?:string }) {
+export function AdventurePage({ onContinue, onRestart, previewId }: { onContinue: (chapterId: string) => void; onRestart: (chapterId: string) => void; previewId?: string }) {
   const { currentChapterId, chapterRun, completedChapters, isBattling, badges, pokedexCaught, pokedexSeen, newCatchCard } = useGameStore();
-  const [selectedId, setSelectedId] = useState(previewId||currentChapterId);
+  const [selectedId, setSelectedId] = useState(previewId || currentChapterId);
+  const [leagueOpen, setLeagueOpen] = useState(() => leagueChapters.some(chapter => chapter.id === (previewId || currentChapterId)));
   const [detail, setDetail] = useState<number | null>(null);
-  useEffect(() => { setSelectedId(previewId||currentChapterId); }, [currentChapterId,previewId]);
+  useEffect(() => {
+    const next = previewId || currentChapterId;
+    setSelectedId(next);
+    if (leagueChapters.some(chapter => chapter.id === next)) setLeagueOpen(true);
+  }, [currentChapterId, previewId]);
   const selected = selectedId===currentChapterId ? getCurrentChapter({currentChapterId,chapterRun}) : ALL_CHAPTERS.find(chapter => chapter.id === selectedId) || DEFAULT_CHAPTER;
   const caught = new Set(pokedexCaught);
   const seen = new Set([...pokedexSeen, ...pokedexCaught]);
-  const reason = lockReason(selected, currentChapterId, badges, caught,completedChapters);
+  const reason = lockReason(selected, currentChapterId, badges, completedChapters);
   const current = selected.id === currentChapterId;
   const completed = chapterCompleted(selected,{badges,completedChapters});
   const inProgress = current && (isBattling || !completed || selected.id !== 'kanto-14');
@@ -44,29 +51,40 @@ export function AdventurePage({ onContinue,previewId }: { onContinue: (chapterId
     </button>)}
   </div>;
 
+  const leagueCompleted = leagueChapters.filter(chapter => chapterCompleted(chapter, { badges, completedChapters })).length;
+  const leagueStatus = chapterUnlocked(leagueChapters[0].id, { badges, completedChapters })
+    ? `${leagueCompleted} / ${leagueChapters.length} complete` : 'Complete Victory Road';
+  const renderChapter = (chapter: ChapterInfo) => {
+    const locked = lockReason(chapter, currentChapterId, badges, completedChapters);
+    const isCurrent = chapter.id === currentChapterId;
+    return <button key={chapter.id} className={`mp-row ${isCurrent ? 'current gym-bg' : ''} ${chapter.id === selected.id ? 'sel' : ''} ${locked ? 'locked' : ''}`} aria-label={`Preview ${chapter.name}`} aria-pressed={chapter.id === selected.id} onClick={() => setSelectedId(chapter.id)} style={{ '--c': badgeColors[Math.max(0, chapter.chapterNumber - 1)] || '#8779b5' } as React.CSSProperties}>
+      {isCurrent && <span className="row-scene" style={{ backgroundImage: `url(${chapter.gymBackdrop})` }} />}
+      <span className="n">{chapter.isSpecial ? <img className="lock-ic" src="/assets/sidebar/padlock_pixel.svg" alt="" /> : String(chapter.chapterNumber).padStart(2, '0')}</span>
+      <span className="bd"><span className={`ch-av ${badges.includes(chapter.badgeSprite) && !chapter.isSpecial ? '' : 'sil'}`}><img className="progress-leader-thumb" src={`/assets/trainers/still/${chapter.leaderSprite}.png`} alt="" /><img className="progress-chapter-badge" src={chapterIcon(chapter)} alt="" /></span></span>
+      <span className="t"><b>{chapter.id === 'special-mewtwo' ? 'Cerulean Cave' : chapter.name}</b><small>{locked ? chapter.isSpecial ? locked : 'Locked' : <span className="pg-lv">Recommended {chapter.recommendedLevel}</span>}</small></span>
+      {chapterCompleted(chapter,{badges,completedChapters}) && !chapter.isSpecial && <span className="progress-completed" aria-label="Completed">✓</span>}
+    </button>;
+  };
+
   return <section className="progress-page" id="screen-map" aria-label="Adventure">
     <div className="map-region" style={{ '--c': '#00a542' } as React.CSSProperties}>
-      <div className="map-head"><img src="/assets/ui/town-map.png" alt="" /><h2>Adventure</h2><span className="replica-help" title="Beat each Gym Leader to earn a badge and unlock the next chapter.">?</span><div className="map-sum">Regions <b>1/9</b></div></div>
+      <div className="map-head"><img src="/assets/ui/town-map.png" alt="" /><h2>Adventure</h2><span className="replica-help" title="Beat each Gym Leader to earn a badge and unlock the next chapter.">?</span><div className="map-sum">Regions <b>1/{regions.length}</b></div></div>
       <div className="map-body pg-3">
         <div className="pg-regions" aria-label="Regions">
           {regions.map((name, index) => index === 0 ? <button className="rg open active" key={name} aria-current="true" style={{ '--c': '#e3353b' } as React.CSSProperties}>
             <span className="rg-top"><img src="/assets/ui/town-map.png" alt="" /><b>Kanto</b></span><small className="rg-caught"><img src="/assets/items/poke-ball.png" alt="" />{[...caught].filter(id => id <= 151).length}/151 caught</small>
             <span className="rg-badges">{ALL_CHAPTERS.filter(chapter => chapter.chapterNumber >= 1 && chapter.chapterNumber <= 8).map(chapter => <img key={chapter.id} className={badges.includes(chapter.badgeSprite) ? '' : 'off'} src={chapterIcon(chapter)} alt={chapter.badgeName} />)}</span>
-          </button> : <div key={name} className={`rg soon ${index < 4 ? 'lock' : ''}`}><span className="rg-top"><b>{name}</b></span><small>{index < 4 ? <><img className="lock-ic" src="/assets/sidebar/padlock_pixel.svg" alt="" />Finish {regions[index - 1]} to unlock</> : 'Coming soon…'}</small></div>)}
+          </button> : <div key={name} className={`rg soon ${index ? 'lock' : ''}`}><span className="rg-top"><b>{name}</b></span><small><img className="lock-ic" src="/assets/sidebar/padlock_pixel.svg" alt="" />Finish {regions[index - 1]} to unlock</small></div>)}
         </div>
         <div className="pg-cols">
           <div className="mp-list" aria-label="Chapters"><h4 className="pg-h">Gyms</h4>
-            {ALL_CHAPTERS.map(chapter => {
-              const locked = lockReason(chapter, currentChapterId, badges, caught,completedChapters);
-              const isCurrent = chapter.id === currentChapterId;
-              return <button key={chapter.id} className={`mp-row ${isCurrent ? 'current gym-bg' : ''} ${chapter.id === selected.id ? 'sel' : ''} ${locked ? 'locked' : ''}`} aria-label={`Preview ${chapter.name}`} aria-pressed={chapter.id === selected.id} onClick={() => setSelectedId(chapter.id)} style={{ '--c': badgeColors[Math.max(0, chapter.chapterNumber - 1)] || '#8779b5' } as React.CSSProperties}>
-                {isCurrent && <span className="row-scene" style={{ backgroundImage: `url(${chapter.gymBackdrop})` }} />}
-                <span className="n">{chapter.isSpecial ? <img className="lock-ic" src="/assets/sidebar/padlock_pixel.svg" alt="" /> : String(chapter.chapterNumber).padStart(2, '0')}</span>
-                <span className="bd"><span className={`ch-av ${badges.includes(chapter.badgeSprite) && !chapter.isSpecial ? '' : 'sil'}`}><img className="progress-leader-thumb" src={`/assets/trainers/still/${chapter.leaderSprite}.png`} alt="" /><img className="progress-chapter-badge" src={chapterIcon(chapter)} alt="" /></span></span>
-                <span className="t"><b>{chapter.id === 'special-mewtwo' ? 'Cerulean Cave' : chapter.name}</b><small>{locked ? chapter.isSpecial ? locked : 'Locked' : <span className="pg-lv">Recommended {chapter.recommendedLevel}</span>}</small></span>
-                {chapterCompleted(chapter,{badges,completedChapters}) && !chapter.isSpecial && <span className="progress-completed" aria-label="Completed">✓</span>}
-              </button>;
-            })}
+            {otherChapters.map(renderChapter)}
+            <details className="progress-league" open={leagueOpen} onToggle={event => setLeagueOpen(event.currentTarget.open)}>
+              <summary className="mp-row">
+                <span className="t"><b>Pokémon League</b><small>{leagueStatus}</small></span>
+              </summary>
+              {leagueChapters.map(renderChapter)}
+            </details>
           </div>
           <div className="pg-info"><h4>Info</h4>
             <div className="mp-det ch-det" style={{ '--c': color } as React.CSSProperties}>
@@ -80,12 +98,15 @@ export function AdventurePage({ onContinue,previewId }: { onContinue: (chapterId
                   {(['day', 'night', 'rain'] as const).map(group => selected.pokemonFound[group]?.length ? <div key={group}><div className={`zone-cond ${condition === group ? 'now' : ''}`}><span className="zone-cond-ic">{weather[group][0]}</span>{weather[group][1]}{condition === group && <span className="zone-cond-now">now</span>}</div>{speciesGrid(selected.pokemonFound[group])}</div> : null)}
                 </div>
               </div>
-              <div className="progress-actions"><button className="btn primary lg progress-continue" disabled={!!reason} onClick={() => onContinue(selected.id)}>{reason ? 'Locked' : inProgress ? 'Continue' : completed ? 'Replay the chapter' : 'Start the chapter'}</button></div>
+              <div className="progress-actions">{inProgress && !reason && <button className="btn ghost lg" type="button" onClick={() => onRestart(selected.id)}>Restart</button>}<button className="btn primary lg progress-continue" disabled={!!reason} onClick={() => onContinue(selected.id)}>{reason ? 'Locked' : inProgress ? 'Continue' : completed ? 'Replay the chapter' : 'Start the chapter'}</button></div>
             </div>
           </div>
         </div>
       </div>
     </div>
-    {detail !== null && !newCatchCard && <PokemonDetails speciesId={detail} onClose={() => setDetail(null)} onPreviewChapter={setSelectedId}/>}
+    {detail !== null && !newCatchCard && <PokemonDetails speciesId={detail} onClose={() => setDetail(null)} onPreviewChapter={chapterId => {
+      setSelectedId(chapterId);
+      if (leagueChapters.some(chapter => chapter.id === chapterId)) setLeagueOpen(true);
+    }}/>}
   </section>;
 }

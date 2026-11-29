@@ -1,4 +1,6 @@
-export const GAME_CORNER_BET = 1_000;
+export const GAME_CORNER_BET = 2_500;
+export const GAME_CORNER_MULTIPLIERS = [1, 5, 10, 50] as const;
+export type GameCornerMultiplier = typeof GAME_CORNER_MULTIPLIERS[number];
 
 export const GAME_CORNER_PRIZES = [
     { speciesId: 63, level: 9, price: 60 },

@@ -53,6 +53,36 @@ test('chapter previews show a real lock and start an unlocked chapter only on co
   expect(await page.evaluate(() => (window as any).__progressStore.getState().currentStep)).toBe(1);
 });
 
+test('Progress groups League stages and restart only resets the current run', async ({ page }) => {
+  await prepare(page);
+  await page.getByRole('button', { name: 'Progress', exact: true }).click();
+  const screen = page.getByRole('region', { name: 'Adventure', exact: true });
+  const league = screen.locator('.progress-league');
+  await expect(league.locator('summary')).toContainText('Complete Victory Road');
+  await expect(league.getByRole('button', { name: /Preview Elite Four/ })).toHaveCount(0);
+  await league.locator('summary').press('Enter');
+  await expect(league.getByRole('button', { name: /Preview Elite Four/ })).toHaveCount(4);
+  await expect(league.getByRole('button', { name: 'Preview Pokémon League Champion' })).toBeVisible();
+
+  page.once('dialog', dialog => dialog.dismiss());
+  await screen.getByRole('button', { name: 'Restart', exact: true }).click();
+  await expect(screen).toBeVisible();
+  expect(await page.evaluate(() => (window as any).__progressStore.getState().currentStep)).toBe(3);
+
+  const previous = await page.evaluate(() => {
+    const state = (window as any).__progressStore.getState();
+    return { money: state.money, caught: state.pokedexCaught };
+  });
+  page.once('dialog', dialog => dialog.accept());
+  await screen.getByRole('button', { name: 'Restart', exact: true }).click();
+  await expect(screen).toHaveCount(0);
+  const saved = await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('pokecatch_save_v1')!);
+    return { chapter: state.currentChapterId, step: state.currentStep, money: state.money, caught: state.pokedexCaught };
+  });
+  expect(saved).toEqual({ chapter: 'kanto-1', step: 1, ...previous });
+});
+
 test('mobile Progress and chapter details fit without hiding Continue behind navigation', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await prepare(page);

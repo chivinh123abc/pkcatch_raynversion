@@ -16,15 +16,21 @@ test('Day Care and Game Corner open from Activities and persist their changes', 
     await nav.getByRole('button', { name: 'Activities', exact: true }).click();
     await nav.getByRole('button', { name: 'Day Care', exact: true }).click();
     const dayCare = page.getByRole('region', { name: 'Day Care' });
-    await dayCare.getByRole('combobox', { name: 'Pokémon to board' }).selectOption({ label: 'Rattata · Lv. 20' });
+    await dayCare.getByRole('searchbox', { name: 'Search Day Care PC' }).fill('Rattata');
+    const rattata = dayCare.getByRole('button', { name: /Rattata.*Lv. 20/ });
+    await rattata.click();
+    await expect(rattata).toHaveAttribute('aria-pressed', 'true');
     await dayCare.getByRole('button', { name: 'Board', exact: true }).click();
     await expect(dayCare.getByRole('button', { name: 'Return to PC' })).toBeVisible();
 
     await nav.getByRole('button', { name: 'Game Corner', exact: true }).click();
     const corner = page.getByRole('region', { name: 'Game Corner' });
-    await corner.getByRole('button', { name: /Spin/ }).click();
+    await corner.getByLabel('Multiplier').selectOption('50');
+    await expect(corner.getByRole('button', { name: /Spin.*125,000/ })).toBeDisabled();
+    await corner.getByLabel('Multiplier').selectOption('1');
+    await corner.getByRole('button', { name: /Spin.*2,500/ }).click();
     await expect(corner.getByRole('status')).not.toBeEmpty();
-    await expect(corner.getByText(/109,000/)).toBeVisible();
+    await expect(corner.getByText(/107,500/)).toBeVisible();
     await page.reload();
     await page.getByRole('button', { name: 'Continue', exact: true }).click();
     await nav.getByRole('button', { name: 'Day Care', exact: true }).click();

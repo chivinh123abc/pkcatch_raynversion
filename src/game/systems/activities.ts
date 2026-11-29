@@ -4,7 +4,7 @@ import { familyRoot } from '../domain/chapterOne';
 import { currentLevelCap } from '../domain/levelCap';
 import { receiveOwnedPokemon, selectedRoster } from '../domain/teamSelection';
 import { canLayEgg, dayCareFamilyStarter, DAY_CARE_OFFLINE_LIMIT, DAY_CARE_SLOT_PRICES, DITTO_ID, eggLayingInterval, EGG_HATCH_TIME, familyExperienceInterval, newDayCare } from '../domain/dayCare';
-import { GAME_CORNER_BET, GAME_CORNER_PRIZES, spinGameCorner } from '../domain/gameCorner';
+import { GAME_CORNER_BET, GAME_CORNER_MULTIPLIERS, GAME_CORNER_PRIZES, spinGameCorner } from '../domain/gameCorner';
 import type { GameState } from '../domain/GameState';
 import type { SystemContext } from './context';
 
@@ -121,13 +121,15 @@ export function createActivityActions({ get, set, runtime, createInstance }: Sys
             get().saveGame(true);
             return true;
         },
-        playGameCorner: () => {
+        playGameCorner: (multiplier = 1) => {
             const { starterChosen, money, tokens } = get();
-            if (!starterChosen || money < GAME_CORNER_BET) return null;
+            const bet = GAME_CORNER_BET * multiplier;
+            if (!starterChosen || !GAME_CORNER_MULTIPLIERS.includes(multiplier) || money < bet) return null;
             const result = spinGameCorner(runtime.random);
-            set({ money: money - GAME_CORNER_BET, tokens: tokens + result.coins });
+            const coins = result.coins * multiplier;
+            set({ money: money - bet, tokens: tokens + coins });
             get().saveGame(true);
-            return result;
+            return { ...result, coins };
         },
         redeemGameCornerPrize: (id) => {
             const { starterChosen, tokens } = get();

@@ -4,7 +4,11 @@ Cập nhật **29/11/2026**. Đọc sau `AGENTS.md`, rồi chỉ mở tài liệ
 
 **Chốt quy trình theo phản hồi người dùng:** combat/capture/heal x1–x3 và save/reload/reward-once là bộ hồi quy runtime dùng chung. Đợt Surge/Erika đã chạy lặp quá rộng khi source chung không đổi; kết quả vẫn hợp lệ nhưng không biến thành việc phải lặp cho mỗi chương. Các chặng tiếp rà dữ liệu Kanto bằng ma trận; browser chỉ cho nhánh mới/khác biệt hoặc ca lỗi. Chỉ chạy lại nhóm chung bị ảnh hưởng khi đổi runtime/persistence/FX, loại node/reward mới hoặc có nghi vấn cụ thể; nêu lý do trước khi chạy. Không chia nhỏ lộ trình bằng các checklist hồi quy giống nhau.
 
-## Đợt mới nhất — Progress, Pokédex và Activities
+## Đợt mới nhất — chỉnh luồng Progress và Activities theo hồ sơ mới
+
+Sau khi xem live ở đầu Kanto, Progress nhóm các chặng League và có Restart chương hiện tại. Day Care chọn từ lưới PC có tìm kiếm. Game Corner dùng mức x1 2.500 ₽ và hỗ trợ các hệ số ×1/×5/×10/×50 cho phí và coin. [Nguồn và giới hạn xác minh](KANTO_ACTIVITIES_2026_11_29.md#điều-chỉnh-sau-khi-xem-trang-gốc).
+
+## Đợt trước — Progress, Pokédex và Activities
 
 Đã nối Day Care gồm gửi/rút từ PC, EXP theo họ, mua chỗ và nở trứng; Game Corner có lượt quay bằng tiền trong game và quầy đổi coin. Progress dùng trần cấp thực và Pokédex hỗ trợ tìm mã có số 0 ở đầu cùng mở preview bằng bàn phím. Raids có màn trạng thái sau Kanto League, chưa có trận. Dữ liệu hoạt động lưu chung save version 4, với mặc định rỗng cho save cũ. Nguồn, phạm vi đã làm, kiểm tra và phần còn thiếu nằm trong [báo cáo Activities](KANTO_ACTIVITIES_2026_11_29.md).
 

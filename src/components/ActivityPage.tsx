@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { getPokemonSpecies } from '../data/pokemonData';
 import { DAY_CARE_SLOT_PRICES, DITTO_ID } from '../game/domain/dayCare';
-import { GAME_CORNER_BET, GAME_CORNER_PRIZES } from '../game/domain/gameCorner';
+import { GAME_CORNER_BET, GAME_CORNER_MULTIPLIERS, GAME_CORNER_PRIZES, type GameCornerMultiplier } from '../game/domain/gameCorner';
 import { selectedRoster } from '../game/domain/teamSelection';
 import { useGameStore } from '../store/useGameStore';
+import { PokemonSprite } from './PokemonDetails';
 import './activityPage.css';
 
 export type Activity = 'day-care' | 'game-corner' | 'raids';
@@ -13,11 +14,14 @@ function DayCare() {
     const state = useGameStore();
     const { dayCare, money, boardPokemon, returnBoarder, buyDayCareSlot, hatchDayCareEgg } = state;
     const [choice, setChoice] = useState('');
+    const [search, setSearch] = useState('');
     const reserved = new Set(dayCare.residents.map(entry => entry.uid));
     const pcIds = new Set(selectedRoster(state).pcBox.map(mon => mon.uid));
     const available = state.pcBox.filter(mon => !reserved.has(mon.uid) && pcIds.has(mon.uid));
     const residents = state.pcBox.filter(mon => reserved.has(mon.uid));
     const now = useGameStore.runtime.now();
+    const canBoard = residents.length < dayCare.residentSlots;
+    const matching = available.filter(mon => getPokemonSpecies(mon.speciesId).name.toLowerCase().includes(search.trim().toLowerCase()));
 
     return <>
         <div className="activity-card">
@@ -27,18 +31,6 @@ function DayCare() {
                 <span>{getPokemonSpecies(mon.speciesId).name} · Lv. {mon.level}</span>
                 <button type="button" onClick={() => returnBoarder(mon.uid)}>Return to PC</button>
             </li>)}</ul>}
-            {residents.length < dayCare.residentSlots && <form onSubmit={event => {
-                event.preventDefault();
-                if (boardPokemon(choice)) setChoice('');
-            }}>
-                <select aria-label="Pokémon to board" value={choice} onChange={event => setChoice(event.target.value)}>
-                    <option value="">{available.length ? 'Choose from the PC' : 'No Pokémon available in the PC'}</option>
-                    {available.map(mon => <option key={mon.uid} value={mon.uid}>
-                        {getPokemonSpecies(mon.speciesId).name} · Lv. {mon.level}
-                    </option>)}
-                </select>
-                <button disabled={!available.some(mon => mon.uid === choice)}>Board</button>
-            </form>}
             <SlotButton kind="residentSlots" slots={dayCare.residentSlots} money={money} buy={buyDayCareSlot} />
         </div>
         <div className="activity-card">
@@ -52,6 +44,24 @@ function DayCare() {
             </li>)}</ul>}
             <SlotButton kind="eggSlots" slots={dayCare.eggSlots} money={money} buy={buyDayCareSlot} />
         </div>
+        <form className="activity-card day-care-pc" aria-label="Choose from the PC" onSubmit={event => {
+            event.preventDefault();
+            if (boardPokemon(choice)) setChoice('');
+        }}>
+            <h3>PC</h3>
+            <input type="search" aria-label="Search Day Care PC" placeholder="Search Pokémon…" value={search}
+                onChange={event => { setSearch(event.target.value); setChoice(''); }} />
+            {!canBoard && <p>All boarding slots are occupied.</p>}
+            <div className="day-care-pc-grid">
+                {matching.map(mon => <button key={mon.uid} type="button" aria-pressed={choice === mon.uid} disabled={!canBoard}
+                    onClick={() => setChoice(mon.uid)}>
+                    <PokemonSprite id={mon.speciesId} shiny={mon.isShiny} scale={1} />
+                    <span>{getPokemonSpecies(mon.speciesId).name}</span><small>Lv. {mon.level}</small>
+                </button>)}
+                {!matching.length && <p>{available.length ? 'No matching Pokémon.' : 'No Pokémon available in the PC.'}</p>}
+            </div>
+            <button className="btn primary" disabled={!canBoard || !matching.some(mon => mon.uid === choice)}>Board</button>
+        </form>
     </>;
 }
 
@@ -69,6 +79,8 @@ function GameCorner() {
     const { money, tokens, playGameCorner, redeemGameCornerPrize } = useGameStore();
     const [result, setResult] = useState<ReturnType<typeof playGameCorner>>(null);
     const [message, setMessage] = useState('');
+    const [multiplier, setMultiplier] = useState<GameCornerMultiplier>(1);
+    const fee = GAME_CORNER_BET * multiplier;
 
     return <>
         <div className="activity-card">
@@ -80,13 +92,21 @@ function GameCorner() {
                     <span key={`${row}-${reel}`}>{column[row]}</span>,
                 ))}
             </div>}
-            <button type="button" disabled={money < GAME_CORNER_BET} onClick={() => {
-                const spin = playGameCorner();
+            <label className="activity-wager">Multiplier
+                <select value={multiplier} onChange={event => {
+                    const next = GAME_CORNER_MULTIPLIERS.find(value => value === Number(event.target.value));
+                    if (next) setMultiplier(next);
+                }}>
+                    {GAME_CORNER_MULTIPLIERS.map(value => <option key={value} value={value}>×{value}</option>)}
+                </select>
+            </label>
+            <button type="button" disabled={money < fee} onClick={() => {
+                const spin = playGameCorner(multiplier);
                 if (spin) {
                     setResult(spin);
                     setMessage(spin.coins ? `You won ${spin.coins.toLocaleString()} coins.` : 'This spin did not pay out.');
                 }
-            }}>Spin · {GAME_CORNER_BET.toLocaleString()} ₽</button>
+            }}>Spin · {fee.toLocaleString()} ₽</button>
         </div>
         <div className="activity-card">
             <h3>Prize counter</h3>

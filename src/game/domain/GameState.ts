@@ -28,7 +28,7 @@ export interface GameState {
     returnBoarder: (uid: string) => boolean;
     buyDayCareSlot: (kind: 'residentSlots' | 'eggSlots') => boolean;
     hatchDayCareEgg: (index: number) => boolean;
-    playGameCorner: () => ReturnType<typeof import('./gameCorner').spinGameCorner> | null;
+    playGameCorner: (multiplier?: import('./gameCorner').GameCornerMultiplier) => ReturnType<typeof import('./gameCorner').spinGameCorner> | null;
     redeemGameCornerPrize: (id: number) => boolean;
     evolutionPresentation:{key:number;uid:string;from:number;to:number;shiny:boolean;committed:boolean}|null;
     evolutionQueue:string[];
