@@ -1,0 +1,21 @@
+{
+  "step": 1,
+  "card": {
+    "speciesId": 16,
+    "level": 3,
+    "isShiny": false,
+    "isNew": true,
+    "destination": "party"
+  },
+  "party": [
+    {
+      "id": 1,
+      "level": 5
+    },
+    {
+      "id": 16,
+      "level": 3
+    }
+  ],
+  "hp": 0
+}

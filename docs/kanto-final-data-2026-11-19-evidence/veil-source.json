@@ -1,0 +1,40 @@
+{
+  "source": {
+    "checkedAt": "2026-11-17T17:15:18.709Z",
+    "build": "663564f3c2",
+    "bootSha256": "582507e63ff69e037d04dadb5710c262f6d2f595a759cfebfee0bd806a1d76dc",
+    "files": [
+      {
+        "key": "app",
+        "url": "https://pokecatch-online.pages.dev/bundle/app.c2b61ea28c.js",
+        "file": "app.c2b61ea28c.js",
+        "sha256": "c2b61ea28c0335d02aa8b394c7d25d289e64f70ea4d272907221f12a81ba207b"
+      },
+      {
+        "key": "css",
+        "url": "https://pokecatch-online.pages.dev/bundle/app.fba7bd13f9.css",
+        "file": "app.fba7bd13f9.css",
+        "sha256": "fba7bd13f9a9668e3f91affd6bf6531a1c8c641eef8a71d0179af21374ac9e33"
+      },
+      {
+        "key": "en",
+        "url": "https://pokecatch-online.pages.dev/bundle/lang-en.f739a4353c.js",
+        "file": "lang-en.f739a4353c.js",
+        "sha256": "f739a4353c6487fec971ac80577e7bf01b801f5057f3d5b0479ecd82a9634a9d"
+      }
+    ],
+    "note": "Only changed app, CSS and English text downloaded; cached index reused. No moves/chapter synchronization."
+  },
+  "fixture": "Controlled native oracle: first Tower wild node, Math.random=.1, Venusaur40, force enemy HP0; isolated profile, no personal save.",
+  "snippets": {
+    "spawn": "function as(k,v,ue,Ke=!1){const ua=m.makeMon(k,v,ue!=null?{shiny:ue}:{});if(ua.foe=!0,ua.hp=m.maxHp(ua),Ke)return ua.veiled=!0,ua;if(m.S.seen[k]=!0,(k===585||k===586)&&a.DAYTIME?.season){const Sa=a.DAYTIME.season().key,Oa=(m.S.seasons||={})[k]||=[];Oa.includes(Sa)||Oa.push(Sa)}return ua.shiny&&(m.S.seenShiny[k]=!0),z()?.event?.id===k&&!z().event.raid&&a.Events.markMet(k),ua}const As=()=>m.teamMons().filter(k=>m.curHp(k)>0),xs=k=>Math.log2(Math.ma",
+    "resolution": "function Qt(k,v,ue=!1){const Ke=z(),ua=ue?[]:[{type:\"enemyKo\",uid:v.uid}];ue&&k.kind===\"gym\"?(v.hp=0,ua.push({type:\"fled\",enemy:v,legend:!0})):ue&&(v.hp=1);const Sa=k.kind===\"trainer\"||k.kind===\"gym\",Oa=!!Ke.event||!!Ke.tower||!!k.elite,Za=m.levelXp(v.level)/s.XP_WINS_PER_LEVEL*Math.sqrt((a.BASE_EXP[v.id]||s.XP_BASE_REF)/s.XP_BASE_REF)*(Sa?1.5:1)*(k.league?s.LEAGUE_TRAINERS.xp[y.regionOf(Ke.chapter).key]??1:1);for(const pt of Oa?[]:m.teamMons()){const Dt=m.capped(pt),Rt=Dt?1:pt.xp/m.xpForNext(pt.level,pt),ht=k.allies.includes(pt.uid);ht&&!ue&&(pt.wins=(pt.wins||0)+1);const qt=Za*(ht?s.XP_ACTIVE_BONUS:1)*(pt.uid===m.S.buddy?.uid?s.BUDDY_XP_MULT:1)*(ne?s.OFFLINE_XP_MULT:1)*m.buffMult(\"xp\"),$s=m.gainXp(pt,qt);ua.push({type:\"xp\",uid:pt.uid,amount:Dt?0:Math.round(qt),levels:$s.levels,level:pt.level,evolve:$s.evolve,from:Rt,active:ht})}const lt=Oa?null:m.buddyKo();if(lt&&ua.push({type:\"buddyCandy\",...lt}),k.kind===\"wild\"||k.kind===\"static\"){const pt=Oa?0:Math.round(s.WILD_MONEY(v.level)*s.MONEY_GAIN*m.buffMult(\"money\"));if(m.earn(pt),v.spirit){if(k.once&&(Ke.gifts[k.once]=!0),ua.push({type:\"fled\",enemy:v,spirit:!0,money:pt}),Ke.battle=null,!k.reward)return wt(),ua;const Ds={...k.reward,level:y.levelAt(Ke.chapter,k.reward.level)};return Ke.pending={type:\"gift\",gift:Ds,node:Ke.node},ua.push({type:\"gift\",gift:Ds}),ua}if(ue)return ua.push({type:\"fled\",enemy:v,legend:!v.veiled,veiled:!!v.veiled,money:pt}),Ke.battle=null,wt(),ua;const Dt=k.zone?[...m.activeTeam()]:null;if(k.elite){const Ds=Ka(k.zone,k.elite,v.id,Dt);return Ke.zone.won=!0,Ke.zone.got=Ds,m.S.stats.wins++,ua.push({type:\"victory\",kind:k.kind,money:0},{type:\"eliteWin\",id:v.id,zone:k.zone,tier:k.elite,first:!!Ds,...Ds||{}}),Ke.battle=null,wt(),ua}const Rt=Oa||!!Ke.zone,ht=k.raid&&a.Raids.pityReady(Ke.event.reg,Ke.event.date)?{prob:1,ball:\"master-ball\"}:null,qt=k.zone&&a.LegendZones.get(k.zone)?.wb?{prob:s.WORLDBOSS.CATCH}:null,$s=k.roam?ia(v):Rt&&!k.event&&!k.raid&&!k.zone?null:_n(v,!!k.event||!!k.zone||!!k.raid,ht||qt);if(k.zone&&$s?.success&&a.LegendZones.record(k.zone,Dt),(k.zone||k.roam)&&$s?.type===\"capture\"&&(Da(v.id),$s.success)){const Ds=m.getMon($s.enemy.uid);Ds&&(Ds.tries=m.S.legTries[v.id]),delete m.S.legTries[v.id]}if($s&&ua.push(k.event?Object.assign($s,{event:!0}):k.raid?Object.assign($s,{raid:!0}):$s),k.raid&&$s?.success){const Ds=m.getMon($s.enemy.uid);Ds&&(Ds.level=s.RAID.CATCH_LEVEL,Ds.xp=0,ht&&(Ds.pity=!0)),$s.enemy.level=s.RAID.CATCH_LEVEL}k.raid&&($s?.type===\"capture\"&&(Ke.event.loops=a.Raids.addTry(Ke.event.reg,Ke.event.date,Ke.event.loops)),a.Raids.result(Ke.event,$s),$s?.success||ua.push({type:\"raidMiss\",id:v.id,pity:a.Raids.pity(Ke.event.reg,Ke.event.date)})),k.event&&ua.push(...Va(k,v,$s)),k.once&&$s?.success&&(Ke.gifts[k.once]=!0),k.pay&&$s?.success&&m.addItem(k.pay[0],-Math.min(k.pay[1],m.itemCount(k.pay[0]))),m.S.stats.wins++,ua.push({type:\"victory\",kind:k.kind,money:pt});const Gs=s.SOULS;k.kind===\"wild\"&&!Oa&&!Ke.zone&&!Ke.gifts?.[Gs.once]&&m.DEX[v.id]?.types.includes(Gs.type)&&y.regionOf(Ke.chapter)?.key===Gs.region&&m.itemCount(Gs.item)<Gs.need&&Ve()&&Math.random()<Gs.rate&&ea(Gs.item)&&ua.push({type:\"soul\",enemy:v,n:m.itemCount(Gs.item),need:Gs.need}),Ke.battle=null,wt()}else if(!Js(k).length){Os(k,!0);const pt=k.kind===\"gym\"&&`${Ke.chapter}:${k.gym.leader}`,Dt=pt&&(k.gym.badge&&Ke.badges.includes(k.gym.badge)||Ke.paidLeaders?.[pt]),Rt=!!y.CHAPTERS[Ke.chapter]?.league,ht=(k.league||Rt)&&m.regionDone(y.regionOf(Ke.chapter).key),qt=Rt&&!ht?s.LEAGUE_TRAINERS.replayMoney:s.LEADER_REPLAY_MONEY,$s=Oa?0:Math.round((k.kind===\"gym\"?k.gym.reward*(Rt?s.LEAGUE_TRAINERS.reward:1)*(Dt?qt:1):s.TRAINER_MONEY(Math.max(...k.enemies.map(mn=>mn.level)))*(k.league?ht?s.LEAGUE_TRAINERS.moneyWon:s.LEAGUE_TRAINERS.money:1))*m.behindMoney(Ke.chapter)*s.MONEY_GAIN*m.buffMult(\"money\"));pt&&!Oa&&((Ke.paidLeaders||={})[pt]=1),m.earn($s);let Gs=null;k.kind===\"gym\"&&!Oa&&k.gym.badge&&!Ke.badges.includes(k.gym.badge)&&(Ke.badges.push(k.gym.badge),Gs=k.gym),a.BadgeShine?.sync();const Ds=k.kind===\"gym\"&&({Giovanni:\"giovanni\",\"Admin Rocket\":\"archer\",Louka:\"barry\"}[k.gym.leader]||k.gym.leader===\"Tcheren\"&&k.gym.name===\"Route Victoire\"&&\"cheren\");Ds&&!Oa&&As().length===m.teamMons().length&&((m.S.trainer.feats=m.S.trainer.feats||{})[Ds]=!0),k.kind===\"gym\"&&k.gym.keep&&!Oa&&(Ke.kept[Ke.chapter]=Ke.kept[Ke.chapter]||[]).push(k.gym.leader),m.S.stats.wins++,Oa||m.tally(\"trainers\",y.regionOf(Ke.chapter)?.key);const Us=k.kind===\"trainer\"&&!Oa&&ut()&&Math.random()<s.COINS.trainerChance?ae(...s.COINS.trainer):0,kn=Us?ea(\"coin\",Us):0;ua.push({type:\"victory\",kind:k.kind,trainer:k.trainer,sprite:k.sprite,money:$s,coins:kn,badge:Gs,gym:k.gym}),Ke.battle=null,wt()}return ua}",
+    "display": "if(l.veiled||l.spirit){ue(l.spirit?e(\"L'âme d'<b>{mon}</b> s'apaise et s'élève…\",{mon:Y(Ee.DEX[l.enemy.id].name)}):xn(l.enemy)?e(\"Le <b>Spectre</b> s'évapore… Il te faudrait de quoi le voir.\"):e(\"La chose invisible s'éclipse… Il te faudrait de quoi la voir.\")),l.money&&Za(s(\"#arena\").clientWidth*.75,s(\"#arena\").clientHeight*.3,`+${xa(l.money)} ₽`,\"money\"),await s(\"#enemy-slot .enemy .wrap\")?.animate([{opacity:1,transform:\"none\"},{opacity:0,transform:\"translateY(-30%) scale(1.15, .7)\"}],{duration:700,fill:\"forwards\"}).finished,vn([]),q();break}ue(l.trainer?e(\"{trainer} abandonne le combat : personne ne peut toucher personne !\",{trainer:Y(e(l.trainer))}):l.legend?e(\"À bout de forces, {mon} s'e",
+    "style": ".enemy.veiled .wrap>img{filter:brightness(0) blur(1.5px) drop-shadow(0 0 6px rgba(150,110,220,.9))!important;opacity:.8;animation:veil-waver 1.6s ease-in-out infinite}@keyframes veil-waver{50%{transform:skew(-4deg) scaleY(1.04);opacity:.55}}@media (prefers-reduced-motion: reduce){.enemy.veiled .wrap>img{animation:none}}.casino-item .ic .sprbox{width:56px}.enemy.spirit .wrap>img{filter:grayscale(.6"
+  },
+  "english": {
+    "name": "Ghost",
+    "entry": "A Ghost appeared! Can't make out what it is?",
+    "exit": "The Ghost fades away? You'd need something to see it."
+  }
+}

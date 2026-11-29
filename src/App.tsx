@@ -4,6 +4,7 @@ import { applyRequestedSaveReset } from './game/runtime/resetLocalSave';
 import { addRarityTestPokemon, hasPendingRarityTestGrant } from './game/runtime/rarityTestSave';
 import { useGameStore } from './store/useGameStore';
 import { TopBar } from './components/TopBar';
+import {EvolutionPresentation} from './components/EvolutionPresentation';
 import { LeftSidebar } from './components/LeftSidebar';
 import { Arena } from './components/Arena';
 import { RightPanel } from './components/RightPanel';
@@ -17,12 +18,14 @@ import './styles/starter.css';
 export function App() {
   const [collectionTab, setCollectionTab] = useState<'team' | 'pokedex' | null>(null);
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [progressPreview,setProgressPreview]=useState<string|undefined>();
   const [saveLoaded, setSaveLoaded] = useState(false);
   const [sessionEntered, setSessionEntered] = useState(false);
   const loadedWithStarter = useRef(false);
   const closeCollection = useCallback(() => { setCollectionTab(null); setMobileMenu(false); useGameStore.getState().closeAdventureModal(); }, []);
   const openCollection = useCallback((tab: 'team' | 'pokedex') => { useGameStore.getState().markCollectionVisited(tab); setCollectionTab(tab); setMobileMenu(false); useGameStore.getState().closeAdventureModal(); }, []);
-  const showProgress = useCallback(() => { setCollectionTab(null); setMobileMenu(false); useGameStore.getState().openAdventureModal(); }, []);
+  const showProgress = useCallback(() => { setProgressPreview(undefined);setCollectionTab(null); setMobileMenu(false); useGameStore.getState().openAdventureModal(); }, []);
+  const previewChapter=useCallback((id:string)=>{setProgressPreview(id);setCollectionTab(null);setMobileMenu(false);useGameStore.getState().openAdventureModal();},[]);
   const {
     loadGame,
     starterChosen,
@@ -93,13 +96,18 @@ export function App() {
     if (saveLoaded && starterChosen && !loadedWithStarter.current) setSessionEntered(true);
   }, [saveLoaded, starterChosen]);
   useEffect(() => {
-    if (sessionEntered && starterChosen) return startGameplayLoop(useGameStore);
+    if (sessionEntered && starterChosen) {
+      const runtime=useGameStore.runtime,state=useGameStore.getState();runtime.fieldEffectsReady=true;
+      if(state.isBattling&&state.nodeType==='grass'&&state.enemy&&!state.activeTrainer&&!state.fieldPresentation&&runtime.phase==='battle')state.beginFieldPresentation('entry');
+      const stop=startGameplayLoop(useGameStore);return()=>{runtime.fieldEffectsReady=false;stop();};
+    }
   }, [sessionEntered, starterChosen]);
 
   return (
     <div className={`game-shell min-h-screen w-full flex flex-col font-game select-none text-[#e8ecf4] ${mobileMenu ? 'mobile-menu-open' : ''}`}>
       {/* 1. Header Bar matching original gameplay video */}
       <TopBar />
+      <EvolutionPresentation />
 
       {/* 2. Main 3-Column Layout matching original gameplay video */}
       <main className="mx-auto w-full max-w-[1580px] flex-1 px-4 py-3 flex gap-4 min-w-[1100px] items-start">
@@ -111,9 +119,9 @@ export function App() {
           <Arena />
 
         {/* Right Column: Consumables (Berries) & Found here encounters */}
-          <RightPanel />
+          <RightPanel onPreviewChapter={previewChapter}/>
         </div>
-        {isAdventureModalOpen ? <AdventurePage onContinue={chapterId => { const state=useGameStore.getState();if (chapterId !== state.currentChapterId || chapterId==='kanto-14'&&state.completedChapters.includes(chapterId)) {selectChapter(chapterId);useGameStore.setState({isBattling:true});} closeCollection(); }} /> : collectionTab && <CollectionPage key={collectionTab} tab={collectionTab} />}
+        {isAdventureModalOpen ? <AdventurePage previewId={progressPreview} onContinue={chapterId => { const state=useGameStore.getState();if (chapterId !== state.currentChapterId || chapterId==='kanto-14'&&state.completedChapters.includes(chapterId)) {selectChapter(chapterId);useGameStore.setState({isBattling:true});} closeCollection(); }} /> : collectionTab && <CollectionPage key={collectionTab} tab={collectionTab} onPreviewChapter={previewChapter}/>}
       </main>
       {mobileMenu && <button className="mobile-menu-backdrop" aria-label="Close navigation menu" onClick={() => setMobileMenu(false)} />}
       <nav className="mobile-navigation" aria-label="Mobile navigation">

@@ -1,0 +1,90 @@
+{
+  "stages": [
+    {
+      "stage": "victory-hold",
+      "at": 808.1000000238419
+    },
+    {
+      "stage": "recall",
+      "at": 989.6000000238419
+    },
+    {
+      "stage": "ready",
+      "at": 1925.1000000238419
+    }
+  ],
+  "events": [
+    {
+      "at": 1795015788936,
+      "encounterId": 1,
+      "event": "encounter",
+      "phase": "battle"
+    },
+    {
+      "at": 1795015789036,
+      "encounterId": 2,
+      "event": "encounter",
+      "phase": "battle"
+    },
+    {
+      "at": 1795015789084,
+      "encounterId": 2,
+      "event": "reward",
+      "key": "ko-flow:16-1795015789037-5",
+      "phase": "battle"
+    },
+    {
+      "at": 1795015789084,
+      "encounterId": 2,
+      "event": "reward",
+      "key": "ko:16-1795015789037-5",
+      "phase": "battle"
+    },
+    {
+      "at": 1795015789085,
+      "encounterId": 2,
+      "event": "phase",
+      "phase": "faint"
+    },
+    {
+      "at": 1795015789312,
+      "encounterId": 2,
+      "event": "field:begin",
+      "key": 9,
+      "phase": "recall"
+    },
+    {
+      "at": 1795015790817,
+      "encounterId": 2,
+      "event": "field:impact",
+      "key": 9,
+      "phase": "recall"
+    },
+    {
+      "at": 1795015790817,
+      "encounterId": 2,
+      "event": "field:finish",
+      "key": 9,
+      "phase": "reward"
+    },
+    {
+      "at": 1795015790817,
+      "encounterId": 3,
+      "event": "encounter",
+      "phase": "battle"
+    },
+    {
+      "at": 1795015790818,
+      "encounterId": 3,
+      "event": "phase",
+      "phase": "item"
+    },
+    {
+      "at": 1795015790818,
+      "encounterId": 3,
+      "event": "reward",
+      "key": "item:11",
+      "phase": "item"
+    }
+  ]
+}

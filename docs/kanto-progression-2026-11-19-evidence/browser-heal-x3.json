@@ -1,0 +1,23 @@
+{
+  "speed": 3,
+  "elapsedMs": 1931,
+  "result": {
+    "step": 7,
+    "healing": false,
+    "party": [
+      {
+        "hp": 22,
+        "maxHp": 22
+      },
+      {
+        "hp": 16,
+        "maxHp": 16
+      },
+      {
+        "hp": 17,
+        "maxHp": 17
+      }
+    ],
+    "watchdogs": []
+  }
+}

@@ -1,0 +1,395 @@
+{
+  "starter": 4,
+  "speed": 3,
+  "seed": 42,
+  "complete": true,
+  "ticks": 28997,
+  "virtualMs": 4395100,
+  "heals": 123,
+  "whiteouts": 73,
+  "milestones": [
+    {
+      "chapter": "kanto-2",
+      "at": 1800001495400,
+      "cap": 24,
+      "badges": [
+        "boulder-badge"
+      ],
+      "team": [
+        {
+          "id": 25,
+          "level": 24
+        },
+        {
+          "id": 2,
+          "level": 24
+        },
+        {
+          "id": 70,
+          "level": 24
+        },
+        {
+          "id": 20,
+          "level": 24
+        },
+        {
+          "id": 22,
+          "level": 24
+        },
+        {
+          "id": 12,
+          "level": 24
+        }
+      ]
+    },
+    {
+      "chapter": "kanto-3",
+      "at": 1800001510700,
+      "cap": 30,
+      "badges": [
+        "boulder-badge",
+        "cascade-badge"
+      ],
+      "team": [
+        {
+          "id": 25,
+          "level": 24
+        },
+        {
+          "id": 2,
+          "level": 24
+        },
+        {
+          "id": 70,
+          "level": 24
+        },
+        {
+          "id": 20,
+          "level": 24
+        },
+        {
+          "id": 22,
+          "level": 24
+        },
+        {
+          "id": 12,
+          "level": 24
+        }
+      ]
+    },
+    {
+      "chapter": "kanto-4",
+      "at": 1800003628300,
+      "cap": 38,
+      "badges": [
+        "boulder-badge",
+        "cascade-badge",
+        "thunder-badge"
+      ],
+      "team": [
+        {
+          "id": 51,
+          "level": 30
+        },
+        {
+          "id": 75,
+          "level": 30
+        },
+        {
+          "id": 70,
+          "level": 30
+        },
+        {
+          "id": 2,
+          "level": 30
+        },
+        {
+          "id": 20,
+          "level": 30
+        },
+        {
+          "id": 22,
+          "level": 30
+        }
+      ]
+    }
+  ],
+  "captures": [
+    69,
+    56,
+    101,
+    100,
+    133,
+    95,
+    66
+  ],
+  "evolutions": [
+    {
+      "from": 74,
+      "to": 75,
+      "level": 25
+    },
+    {
+      "from": 50,
+      "to": 51,
+      "level": 26
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "level": 32
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "level": 36
+    }
+  ],
+  "rosterChanges": [
+    {
+      "chapter": "kanto-3",
+      "step": 12,
+      "party": [
+        {
+          "id": 50,
+          "level": 11
+        },
+        {
+          "id": 74,
+          "level": 24
+        },
+        {
+          "id": 70,
+          "level": 24
+        },
+        {
+          "id": 2,
+          "level": 24
+        },
+        {
+          "id": 20,
+          "level": 24
+        },
+        {
+          "id": 22,
+          "level": 24
+        }
+      ]
+    },
+    {
+      "chapter": "kanto-4",
+      "step": 11,
+      "party": [
+        {
+          "id": 5,
+          "level": 30
+        },
+        {
+          "id": 22,
+          "level": 30
+        },
+        {
+          "id": 12,
+          "level": 24
+        },
+        {
+          "id": 64,
+          "level": 24
+        },
+        {
+          "id": 2,
+          "level": 30
+        },
+        {
+          "id": 20,
+          "level": 30
+        }
+      ]
+    },
+    {
+      "chapter": "kanto-4",
+      "step": 14,
+      "party": [
+        {
+          "id": 5,
+          "level": 34
+        },
+        {
+          "id": 22,
+          "level": 35
+        },
+        {
+          "id": 12,
+          "level": 27
+        },
+        {
+          "id": 64,
+          "level": 27
+        },
+        {
+          "id": 20,
+          "level": 34
+        },
+        {
+          "id": 3,
+          "level": 32
+        }
+      ]
+    },
+    {
+      "chapter": "kanto-4",
+      "step": 16,
+      "party": [
+        {
+          "id": 5,
+          "level": 35
+        },
+        {
+          "id": 22,
+          "level": 36
+        },
+        {
+          "id": 12,
+          "level": 28
+        },
+        {
+          "id": 64,
+          "level": 28
+        },
+        {
+          "id": 20,
+          "level": 34
+        },
+        {
+          "id": 100,
+          "level": 33
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    "kanto-2:badge",
+    "kanto-3:grass",
+    "kanto-3:red",
+    "kanto-3:question",
+    "kanto-3:center",
+    "kanto-3:badge",
+    "kanto-4:grass",
+    "kanto-4:red",
+    "kanto-4:question",
+    "kanto-4:center",
+    "kanto-4:gift",
+    "kanto-4:badge"
+  ],
+  "moves": {
+    "psywave": 11,
+    "magical-leaf": 187,
+    "confusion": 58,
+    "water-pulse": 9,
+    "electro-ball": 9,
+    "bug-bite": 5,
+    "trailblaze": 27,
+    "crunch": 134,
+    "take-down": 978,
+    "covet": 12,
+    "aerial-ace": 471,
+    "swift": 23,
+    "acid-spray": 107,
+    "icicle-spear": 98,
+    "ice-fang": 464,
+    "water-gun": 35,
+    "acid": 69,
+    "horn-attack": 4,
+    "rollout": 27,
+    "low-kick": 7,
+    "pluck": 176,
+    "rock-tomb": 297,
+    "brine": 90,
+    "bubble-beam": 1,
+    "magnitude": 413,
+    "grassy-glide": 374,
+    "poison-jab": 15,
+    "tackle": 46,
+    "peck": 21,
+    "venoshock": 87,
+    "slam": 2,
+    "scratch": 19,
+    "fury-swipes": 41,
+    "sonic-boom": 5,
+    "magnet-bomb": 1,
+    "double-kick": 1,
+    "bite": 13,
+    "rock-slide": 104,
+    "submission": 7,
+    "strength": 18,
+    "incinerate": 40,
+    "psybeam": 39,
+    "shock-wave": 85,
+    "metal-claw": 30,
+    "wing-attack": 57,
+    "flamethrower": 124,
+    "knock-off": 2,
+    "retaliate": 3,
+    "pursuit": 2,
+    "low-sweep": 1,
+    "headbutt": 1,
+    "night-shade": 1,
+    "grass-knot": 1,
+    "psyshock": 31,
+    "poison-fang": 6
+  },
+  "state": {
+    "chapter": "kanto-5",
+    "step": 1,
+    "node": "grass",
+    "phase": "battle",
+    "log": "A wild Gastly appeared!",
+    "cap": 46,
+    "badges": [
+      "boulder-badge",
+      "cascade-badge",
+      "thunder-badge",
+      "rainbow-badge"
+    ],
+    "completed": [
+      "kanto-1",
+      "kanto-2",
+      "kanto-3",
+      "kanto-4"
+    ],
+    "team": [
+      {
+        "id": 6,
+        "level": 38,
+        "hp": 184
+      },
+      {
+        "id": 22,
+        "level": 38,
+        "hp": 167
+      },
+      {
+        "id": 12,
+        "level": 32,
+        "hp": 130
+      },
+      {
+        "id": 64,
+        "level": 32,
+        "hp": 109
+      },
+      {
+        "id": 20,
+        "level": 37,
+        "hp": 148
+      },
+      {
+        "id": 100,
+        "level": 35,
+        "hp": 122
+      }
+    ],
+    "pcCount": 36
+  },
+  "watchdogs": []
+}

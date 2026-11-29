@@ -1,0 +1,50 @@
+[
+  {
+    "html": "<span class=\"ic\"><img src=\"/assets/sidebar/activities.png\" alt=\"\" class=\"pixel-art\"></span>",
+    "rect": {
+      "x": 26,
+      "y": 337,
+      "width": 32,
+      "height": 32,
+      "top": 337,
+      "right": 58,
+      "bottom": 369,
+      "left": 26
+    },
+    "style": {
+      "display": "grid",
+      "width": "32px",
+      "height": "32px",
+      "opacity": "1",
+      "visibility": "visible",
+      "position": "static",
+      "transform": "none",
+      "filter": "none",
+      "object-fit": "fill"
+    }
+  },
+  {
+    "html": "<img src=\"/assets/sidebar/activities.png\" alt=\"\" class=\"pixel-art\">",
+    "rect": {
+      "x": 26,
+      "y": 337,
+      "width": 32,
+      "height": 32,
+      "top": 337,
+      "right": 58,
+      "bottom": 369,
+      "left": 26
+    },
+    "style": {
+      "display": "block",
+      "width": "32px",
+      "height": "32px",
+      "opacity": "1",
+      "visibility": "visible",
+      "position": "static",
+      "transform": "none",
+      "filter": "none",
+      "object-fit": "contain"
+    }
+  }
+]

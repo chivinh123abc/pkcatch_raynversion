@@ -1,0 +1,189 @@
+{
+  "before": [
+    {
+      "uid": "mwmax548shuv11",
+      "id": 1,
+      "level": 16,
+      "ready": {
+        "to": 2,
+        "level": 16
+      }
+    },
+    {
+      "uid": "mwmax5489gsyfw",
+      "id": 4,
+      "level": 40,
+      "ready": {
+        "to": 5,
+        "level": 16
+      }
+    },
+    {
+      "uid": "mwmax548z5cher",
+      "id": 10,
+      "level": 8,
+      "ready": {
+        "to": 11,
+        "level": 7
+      }
+    },
+    {
+      "uid": "mwmax54888hqk7",
+      "id": 64,
+      "level": 100,
+      "ready": null
+    },
+    {
+      "uid": "mwmax548s1ck6u",
+      "id": 25,
+      "level": 5,
+      "ready": null
+    },
+    {
+      "uid": "mwmax549dp9kfb",
+      "id": 133,
+      "level": 40,
+      "ready": null
+    }
+  ],
+  "sideMons": [
+    "mwmax548shuv11",
+    "mwmax5489gsyfw",
+    "mwmax548z5cher",
+    "mwmax54888hqk7",
+    "mwmax548s1ck6u",
+    "mwmax549dp9kfb"
+  ],
+  "sideMonsSource": "()=>u.mons.filter(J)",
+  "inspect": {
+    "position": "relative",
+    "button": {
+      "x": 535.6500244140625,
+      "y": 749.6749877929688,
+      "width": 358.699951171875,
+      "height": 40.800048828125,
+      "top": 749.6749877929688,
+      "right": 894.3499755859375,
+      "bottom": 790.4750366210938,
+      "left": 535.6500244140625
+    },
+    "after": {
+      "width": "422px",
+      "height": "48px"
+    },
+    "actions": "<div class=\"item-actions more-actions\"><button class=\"btn small gold evo-btn\" title=\"Evolves into Ivysaur\" style=\"grid-column: span 6;\"><i class=\"evo-ic\">▲</i>Evolve</button></div>"
+  },
+  "button": {
+    "text": "▲\nEVOLVE ALL (3)",
+    "title": "Evolves at once every Pokémon ready to evolve by level"
+  },
+  "confirm": "Evolve 3 Pokémon?\n\nCANCEL\nEVOLVE",
+  "confirmHtml": "<div class=\"modal \"><div class=\"modal-body\"><p style=\"font-size:17px;margin:4px 0\">Evolve 3 Pokémon?</p></div><div class=\"modal-actions duo\"><button class=\"btn ghost\">Cancel</button><button class=\"btn gold\">Evolve</button></div></div>",
+  "recap": "Evolutions\n3 POKÉMON EVOLVED\n3 new in the Pokédex\nNEW\nNEW\nNEW\nAWESOME!",
+  "recapHtml": "<div class=\"modal dexcard-modal oc-modal\"><div class=\"modal-body\"><div class=\"dc-head\"><h2>Evolutions</h2><div class=\"dc-sum\"><button class=\"dc-x\" aria-label=\"Close\"><i class=\"dc-x-ic\"></i></button></div></div>\n      <div class=\"oc-sec\"><h4>3 Pokémon evolved<em><b>3</b> new in the Pokédex</em></h4>\n        <div class=\"oc-grid\"><div class=\"oc-tile evo-recap is-new\" style=\"animation-delay:0ms\"><span class=\"new\">NEW</span>\n      <div class=\"sprbox \" style=\"height:56px\"><img src=\"assets/pokemon/2.png\" alt=\"\" data-id=\"2\" data-k=\"1.25\" style=\"width:85px;height:70px;transform:translate(0px, -18.75px)\"></div><span class=\"evo-from\" title=\"Bulbasaur\"><div class=\"sprbox \" style=\"height:26px\"><img src=\"assets/pokemon/1.png\" alt=\"\" data-id=\"1\" data-k=\"0.6\" style=\"width:40.8px;height:33.6px;transform:translate(0px, -9px)\"></div></span></div><div class=\"oc-tile evo-recap is-new\" style=\"animation-delay:60ms\"><span class=\"new\">NEW</span>\n      <div class=\"sprbox \" style=\"height:56px\"><img src=\"assets/pokemon/6.png\" alt=\"\" data-id=\"6\" data-k=\"1.25\" style=\"width:85px;height:70px;transform:translate(0px, -7.5px)\"></div><span class=\"evo-from\" title=\"Charmander\"><div class=\"sprbox \" style=\"height:26px\"><img src=\"assets/pokemon/4.png\" alt=\"\" data-id=\"4\" data-k=\"0.6\" style=\"width:40.8px;height:33.6px;transform:translate(0px, -9px)\"></div></span></div><div class=\"oc-tile evo-recap is-new\" style=\"animation-delay:120ms\"><span class=\"new\">NEW</span>\n      <div class=\"sprbox \" style=\"height:56px\"><img src=\"assets/pokemon/11.png\" alt=\"\" data-id=\"11\" data-k=\"1.25\" style=\"width:85px;height:70px;transform:translate(0px, -20px)\"></div><span class=\"evo-from\" title=\"Caterpie\"><div class=\"sprbox \" style=\"height:26px\"><img src=\"assets/pokemon/10.png\" alt=\"\" data-id=\"10\" data-k=\"0.6\" style=\"width:40.8px;height:33.6px;transform:translate(0px, -10.2px)\"></div></span></div></div></div></div><div class=\"modal-actions solo\"><button class=\"btn gold\">Awesome!</button></div></div>",
+  "after": [
+    {
+      "uid": "mwmax548shuv11",
+      "id": 2,
+      "level": 16
+    },
+    {
+      "uid": "mwmax5489gsyfw",
+      "id": 6,
+      "level": 40
+    },
+    {
+      "uid": "mwmax548z5cher",
+      "id": 11,
+      "level": 8
+    },
+    {
+      "uid": "mwmax54888hqk7",
+      "id": 64,
+      "level": 100
+    },
+    {
+      "uid": "mwmax548s1ck6u",
+      "id": 25,
+      "level": 5
+    },
+    {
+      "uid": "mwmax549dp9kfb",
+      "id": 133,
+      "level": 40
+    }
+  ],
+  "buttonHidden": true,
+  "autoCases": {
+    "feed": {
+      "family": 10,
+      "amount": 3,
+      "fed": [
+        {
+          "uid": "mwmax6h16w5ib0",
+          "amount": 306,
+          "levels": 1,
+          "level": 7,
+          "evolve": {
+            "uid": "mwmax6h16w5ib0",
+            "from": 10,
+            "to": 11
+          },
+          "from": 0
+        },
+        {
+          "uid": "mwmax6h16yl4zz",
+          "amount": 306,
+          "levels": 1,
+          "level": 7,
+          "evolve": null,
+          "from": 0
+        }
+      ]
+    },
+    "candy": {
+      "levels": 1,
+      "evolve": {
+        "uid": "mwmax6h15vmiow",
+        "from": 4,
+        "to": 5
+      }
+    },
+    "methods": {
+      "feed": "function zt(t,n,o=Ss(Yt())){const d=o.filter(H=>Pt(H.id)===t&&!dt(H)),w=d.map(H=>{const I=H.xp/ve(H.level,H),U=Math.round(Vt(H)*n/d.length),oa=Ct(H,U);return{uid:H.uid,amount:U,levels:oa.levels,level:H.level,evolve:u.team.includes(H.uid)?oa.evolve:null,from:I}});return{family:t,amount:n,fed:w}}",
+      "candy": "function ua(t,n,o){const d=Xa(t);if(!d||Fs(n)<=0||ra(d))return null;let w;if(n===\"rare-candy\"){if(dt(d))return null;w=jt(d)}else if(s.EXP_CANDIES[n]){if(dt(d))return null;const H=An(n);w={...Ct(d,H),amount:H}}else{const H=O(d).find(oa=>oa.item===n&&(o==null||oa.to===o));if(!H)return null;const I=d.id,U=cs(t,H.to);w={levels:0,evolve:{uid:t,from:I,to:H.to,forced:!0,done:!0,shell:U}}}return Is(n,-1),G(),w}"
+    }
+  },
+  "source": {
+    "checkedAt": "2026-11-17T17:15:18.709Z",
+    "build": "663564f3c2",
+    "bootSha256": "582507e63ff69e037d04dadb5710c262f6d2f595a759cfebfee0bd806a1d76dc",
+    "files": [
+      {
+        "key": "app",
+        "url": "https://pokecatch-online.pages.dev/bundle/app.c2b61ea28c.js",
+        "file": "app.c2b61ea28c.js",
+        "sha256": "c2b61ea28c0335d02aa8b394c7d25d289e64f70ea4d272907221f12a81ba207b"
+      },
+      {
+        "key": "css",
+        "url": "https://pokecatch-online.pages.dev/bundle/app.fba7bd13f9.css",
+        "file": "app.fba7bd13f9.css",
+        "sha256": "fba7bd13f9a9668e3f91affd6bf6531a1c8c641eef8a71d0179af21374ac9e33"
+      },
+      {
+        "key": "en",
+        "url": "https://pokecatch-online.pages.dev/bundle/lang-en.f739a4353c.js",
+        "file": "lang-en.f739a4353c.js",
+        "sha256": "f739a4353c6487fec971ac80577e7bf01b801f5057f3d5b0479ecd82a9634a9d"
+      }
+    ],
+    "note": "Only changed app, CSS and English text downloaded; cached index reused. No moves/chapter synchronization."
+  },
+  "methods": {
+    "xe": "async function xe(){const $=V();if(!$.length||!await x($.length>1?e(\"Faire évoluer {n} Pokémon ?\",{n:$.length}):e(\"Faire évoluer 1 Pokémon ?\"),e(\"Évoluer\"),\"gold\"))return;const R=[];let qe=0;for(const ta of V()){const Ia=ta.id;let ft,Lt=!1;for(;ft=B.levelEvolution(ta);){Lt||=!B.S.dex[ft.to];const Kt=B.evolveMon(ta.uid,ft.to);if(!Kt)break;qe+=Kt.shell?1:0}ta.id!==Ia&&R.push({from:Ia,to:ta.id,shiny:ta.shiny,isNew:Lt})}B.save(),a.Sfx?.upgrade?.(2),a.App.refresh(),sa();const wa=(ta,Ia)=>`<div class=\"oc-tile evo-recap${ta.isNew?\" is-new\":\"\"}\" style=\"animation-delay:${Ia*60}ms\">${ta.isNew?'<span class=\"new\">NEW</span>':\"\"}\n      ${ae(ta.to,ta.shiny,1.25,56)}<span class=\"evo-from\" title=\"${Y(B.DEX[ta.from].name)}\">${ae(ta.from,ta.shiny,.6,26)}</span></div>`,ba=R.filter(ta=>ta.isNew).length,Ue=`<div class=\"dc-head\"><h2>${e(\"Évolutions\")}</h2><div class=\"dc-sum\"><button class=\"dc-x\" aria-label=\"${e(\"Fermer\")}\"><i class=\"dc-x-ic\"></i></button></div></div>\n      <div class=\"oc-sec\"><h4>${R.length>1?e(\"{n} Pokémon ont évolué\",{n:R.length}):e(\"1 Pokémon a évolué\")}<em>${ba?e(\"<b>{n}</b> nouveaux au Pokédex\",{n:ba}):\"\"}</em></h4>\n        <div class=\"oc-grid\">${R.map(wa).join(\"\")}</div></div>`;He({className:\"dexcard-modal oc-modal\",body:Ue,actions:[{label:e(\"Super !\"),cls:\"gold\"}],onOpen:(ta,Ia)=>{s(\".dc-x\",ta).onclick=()=>Ia(null)}}),qe&&z(e(\"+{n} {item}\",{n:qe,item:Y(a.UI.itemName(\"shed-shell\"))}),a.UI.itemSrc(\"shed-shell\"),\"reward\")}",
+    "sa": "function sa(){const $=V().length,R=s(\"#pc-evo-all\");R.hidden=!$,a.UI.morph(R,`▲ <span class=\"full\">${e(\"Tout faire évoluer ({n})\",{n:$})}</span><span class=\"short\">${$}</span>`),R.title=e(\"Fait évoluer d'un coup les Pokémon prêts à évoluer par niveau\"),s(\"#pc-search\").value!==oe.q&&(s(\"#pc-search\").value=oe.q);for(const ta of[\"shiny\",\"evo\"])s(\"#pc-\"+ta).classList.toggle(\"on\",oe[ta]);const qe=new Set([...B.ownedMons(),...B.tradingMons()].map(ta=>Pe(ta.id)));a.UI.morph(s(\"#pc-region-pop\"),h().filter(ta=>qe.has(ta.key)||oe.regions.has(ta.key)).map(ta=>`<button data-v=\"${ta.key}\">${L(ta)}</button>`).join(\"\")),s(\"#pc-region-dd\").hidden=qe.size<2&&!oe.regions.size;for(const[ta,Ia,ft]of[[\"type\",oe.types,e(\"Types\")],[\"region\",oe.regions,e(\"Régions\")]]){s(`#pc-${ta}-btn`).classList.toggle(\"on\",Ia.size>0),s(`#pc-${ta}-btn`).firstChild.textContent=Ia.size?`${ft} (${Ia.size}) `:ft+\" \";for(const Lt of s(`#pc-${ta}-pop`).children)Lt.classList.toggle(\"on\",Ia.has(Lt.dataset.v))}const wa=\"<i>✕</i>\",ba=[],Ue=Ee.matches;oe.q.trim()&&!Ue&&ba.push(`<button class=\"pill\" data-clear=\"q\">« ${Y(oe.q.trim())} »${wa}</button>`);for(const ta of oe.types)ba.push(`<button class=\"pill type-pill\" data-clear=\"type:${ta}\">${m(ta)}${wa}</button>`);for(const ta of h().filter(Ia=>oe.regions.has(Ia.key)))ba.push(`<button class=\"pill type-pill\" data-clear=\"region:${ta.key}\">${L(ta)}${wa}</button>`);oe.shiny&&!Ue&&ba.push(`<button class=\"pill\" data-clear=\"shiny\"><i class=\"shiny-ico\"></i> ${e(\"Chromatiques\")}${wa}</button>`),oe.evo&&ba.push(`<button class=\"pill\" data-clear=\"evo\">${e(\"Peut évoluer\")}${wa}</button>`),ba.length>1&&ba.push(`<button class=\"pill clear\" data-clear=\"all\">${e(\"Tout effacer\")}</button>`),le(oe.types.size+oe.regions.size+oe.evo),a.UI.morph(s(\"#pc-active\"),ba.join(\"\")),s(\"#pc-active\").hidden=!ba.length}",
+    "A": "A=$=>$.item&&$.item!==\"link-cable\"&&B.S.items[$.item]>0",
+    "ce": "ce=$=>!!B.levelEvolution($)||(a.EVOLUTIONS[$.id]||[]).some(A)&&B.itemEvolutions($).some(A)"
+  }
+}

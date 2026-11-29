@@ -13,10 +13,10 @@ test('Kanto caps follow native unlocked progress, including saved badges and rep
  assert.equal(currentLevelCap({badges:['earth-badge']}),75);
  assert.equal(currentLevelCap({completedChapters:['kanto-14']}),100);
 });
-test('reaching the progress cap bounds excess EXP without reviving or downgrading owned Pokemon',()=>{
+test('reaching the progress cap clears excess EXP without reviving or downgrading owned Pokemon',()=>{
  const store=createGameStore(),a={...createPokemonInstance(4,19,false,store.runtime),currentHp:0};
  const capped=gainExperience(a,Number.MAX_SAFE_INTEGER,20);
- assert.equal(capped.level,20);assert.equal(capped.exp,capped.expToNextLevel-1);assert.equal(capped.currentHp,0);assert.equal(capped.uid,a.uid);assert.equal(experiencePercent(capped,20),100);
+ assert.equal(capped.level,20);assert.equal(capped.exp,0);assert.equal(capped.currentHp,0);assert.equal(capped.uid,a.uid);assert.equal(experiencePercent(capped,20),100);
  const legacy=createPokemonInstance(130,100,false,store.runtime);assert.equal(gainExperience(legacy,600,20),legacy);
 });
 test('a PC Buddy at the current cap gets no EXP or candy; completing Brock permits its native bonus again',()=>{

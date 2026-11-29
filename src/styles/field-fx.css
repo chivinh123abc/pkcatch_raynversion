@@ -1,0 +1,10 @@
+/* Native actor sizing; field FX are allowed to finish before changing the encounter. */
+.game-shell .battle-mon::before { content:none; }
+.game-shell .battle-stage .capture-trainer { pointer-events:none; z-index:70; translate:-50% 0; transform:none; }
+.game-shell .battle-stage .capture-trainer img { display:block; width:calc(var(--trainer-width,40px) * var(--k)); height:calc(var(--trainer-height,69px) * var(--k)); max-width:none; max-height:none; transform:scaleX(-1); }
+.game-shell .battle-stage .capture-trainer::before { content:""; position:absolute; bottom:2%; left:50%; width:50%; height:8%; transform:translateX(-50%); border-radius:50%; background:#0004; }
+.game-shell .battle-stage .ti-ball,.game-shell .battle-stage .tball { z-index:30; }
+.game-shell .battle-stage .xp-pop.dup,body>.xp-pop.xp-page { animation:none; }
+.game-shell .battle-stage .rail-xp { animation:fieldXpIn 260ms ease-out both,fieldXpOut calc(260ms / var(--xp-pace,1)) cubic-bezier(.5,0,.9,.6) calc(260ms + 380ms / var(--xp-pace,1)) forwards; }
+@keyframes fieldXpIn { 0% { transform:translate(-30%,-50%) scale(.3);opacity:0; } 60% { transform:translate(0,-50%) scale(1.2);opacity:1; } 100% { transform:translate(0,-50%) scale(1);opacity:1; } }
+@keyframes fieldXpOut { from { transform:translate(0,-50%) scale(1);opacity:1; } to { transform:translate(calc(-50% - var(--tile) / 2 - 8px),-50%) scale(.35);opacity:.2; } }

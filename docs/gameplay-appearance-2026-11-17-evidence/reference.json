@@ -1,0 +1,2823 @@
+{
+  "source": {
+    "checkedAt": "2026-11-17T02:11:12.005Z",
+    "build": "1a16948eef",
+    "bootSha256": "f15e8cc1fd1247dde65d18bcf02b4d58190fcdd59246cb7e8765faa1779337d9",
+    "files": [
+      {
+        "key": "app",
+        "url": "https://pokecatch-online.pages.dev/bundle/app.17255d8d2e.js",
+        "file": "app.17255d8d2e.js",
+        "sha256": "17255d8d2e14859c34f27540f0f09c3841cefb27662fdb08950c9ba9faceadc7"
+      },
+      {
+        "key": "css",
+        "url": "https://pokecatch-online.pages.dev/bundle/app.32d3974492.css",
+        "file": "app.32d3974492.css",
+        "sha256": "32d3974492f51b0d8cd791978053e9fe1a718ddc35c56024a3be10ec5bf46a6c"
+      },
+      {
+        "key": "en",
+        "url": "https://pokecatch-online.pages.dev/bundle/lang-en.0a73092722.js",
+        "file": "lang-en.0a73092722.js",
+        "sha256": "0a730927225b37a30fe8f5ab7ecee40b55189fdb1cddb92ca53488916887dbc8"
+      }
+    ],
+    "note": "Only changed app, CSS and English text downloaded; cached index reused. No moves/chapter synchronization."
+  },
+  "scenes": {
+    "resolve": "function Sa(Ye,aa=a.Game?.S?.adv?.chapter){if(!Ye)return null;if(Ye.type===\"heal\"||Ye.kind===\"heal\"||Ye.bg===\"pokecenter\")return s[50];if(Ye.scene!=null&&s[Ye.scene])return s[Ye.scene];{const u=Ye.zone!=null&&a.LegendZones?.get(Ye.zone)?.arena;if(u&&s[u])return s[u]}const We=Ye.region&&a.STORY?.firstChapterOf?.(Ye.region),x=a.STORY?.CHAPTERS[We>=0?We:aa];if(x?.reg===\"sinnoh\"){const u={\"Route 201\":\"sinnoh-route-201\",\"Route 202\":\"sinnoh-route-202\",\"Route 203\":\"sinnoh-route-203\",\"Route 204\":\"sinnoh-route-204\",\"Route 205\":\"sinnoh-route-205\",\"Route 206\":\"sinnoh-route-206\",\"Route 207\":\"sinnoh-route-207\",\"Route 208\":\"sinnoh-route-208\",\"Route 209\":\"sinnoh-route-209\",\"Route 210\":\"sinnoh-route-210\",\"Route 211\":\"sinnoh-route-211\",\"Route 212\":\"sinnoh-route-212\",\"Route 213\":\"sinnoh-route-213\",\"Route 214\":\"sinnoh-route-214\",\"Route 215\":\"sinnoh-route-215\",\"Route 216\":\"sinnoh-route-216\",\"Route 217\":\"sinnoh-route-217\",\"Route 218\":\"sinnoh-route-218\",\"Route 219\":\"sinnoh-route-219\",\"Chenal 220\":\"sinnoh-chenal-220\",\"Route 221\":\"sinnoh-route-221\",\"Route 222\":\"sinnoh-route-222\",\"Chenal 223\":\"sinnoh-chenal-223\",\"Route 224\":\"sinnoh-route-224\",\"Route 225\":\"sinnoh-route-225\",\"Chenal 226\":\"sinnoh-chenal-226\",\"Route 227\":\"sinnoh-route-227\",\"Route 228\":\"sinnoh-route-228\",\"Route 229\":\"sinnoh-route-229\",\"Chenal 230\":\"sinnoh-chenal-230\",\"Route 210 sud\":\"sinnoh-route-210-sud\",\"Route 212 nord\":\"sinnoh-route-212-nord\",\"Lac Vérité\":\"sinnoh-lac-verite\",\"Lac Courage\":\"sinnoh-lac-courage\",\"Café Cabane\":\"sinnoh-route-210-sud\",\"Route 210 (sud)\":\"sinnoh-route-210-sud\",\"Route 212 (nord)\":\"sinnoh-route-212-nord\",\"Lac Savoir\":\"sinnoh-lac-savoir\",\"Lac Courage asséché\":\"sinnoh-lac-courage-asseche\",\"Entrée de Charbourg\":\"sinnoh-entree-charbourg\",\"Mine de Charbourg\":\"sinnoh-mine-charbourg\",\"Chemin Rocheux\":\"sinnoh-chemin-rocheux\",\"Pré de Floraville\":\"sinnoh-pre-floraville\",\"Les Éoliennes\":\"sinnoh-eoliennes\",\"Forêt Vestigion\":\"sinnoh-foret-vestigion\",\"Vieux Château\":\"sinnoh-vieux-chateau\",\"Grotte Revêche\":\"sinnoh-grotte-reveche\",\"Mont Couronné\":\"sinnoh-mont-couronne-interieur\",\"Colonnes Lances\":\"sinnoh-colonnes-lances\",\"Grand Marais\":\"sinnoh-grand-marais\",\"Ruines de Bonville\":\"sinnoh-ruines-bonville\",\"Tour Perdue\":\"sinnoh-tour-perdue\",\"Forge Fuego\":\"sinnoh-forge-fuego\",\"Île de Fer\":\"sinnoh-ile-fer\",\"Route Victoire\":\"sinnoh-route-victoire\",\"Chemin Source\":\"sinnoh-chemin-source\",\"Source Adieu\":\"sinnoh-source-adieu\",\"Grotte Retour\":\"sinnoh-grotte-retour\",\"Temple de Frimapic\":\"sinnoh-temple-frimapic\",\"Mont Abrupt\":\"sinnoh-mont-abrupt\",\"Souterrains de Sinnoh\":\"sinnoh-souterrains-sinnoh\",\"Square Paisible\":\"sinnoh-square-paisible\",\"Jardin Trophée\":\"sinnoh-jardin-trophee\",\"Manoir Pokémon\":\"sinnoh-manoir-pokemon\",\"Tunnel du Ruinemaniac\":\"sinnoh-tunnel-ruinemaniac\",\"Laboratoire du Professeur Sorbier\":\"sinnoh-laboratoire-sorbier\",\"Musée Minier de Charbourg\":\"sinnoh-musee-minier-charbourg\",\"Bibliothèque de Joliberges\":\"sinnoh-bibliotheque-joliberges\",\"Pokémontre S.A.\":\"sinnoh-pokemontre-sa\",\"Bâtiment Galaxie de Vestigion\":\"sinnoh-batiment-galaxie-vestigion\",\"Hangar Galaxie\":\"sinnoh-hangar-galaxie\",\"QG Galaxie de Voilaroc\":\"sinnoh-qg-galaxie-voilaroc\",\"Salle de Concours d’Unionpolis\":\"sinnoh-salle-concours-unionpolis\",\"Arène de Charbourg\":\"sinnoh-arene-charbourg\",\"Arène de Vestigion\":\"sinnoh-arene-vestigion\",\"Arène de Voilaroc\":\"sinnoh-arene-voilaroc\",\"Arène de Verchamps\":\"sinnoh-arene-verchamps\",\"Arène d’Unionpolis\":\"sinnoh-arene-unionpolis\",\"Arène de Joliberges\":\"sinnoh-arene-joliberges\",\"Arène de Frimapic\":\"sinnoh-arene-frimapic\",\"Arène de Rivamar\":\"sinnoh-arene-rivamar\",\"Salle d’Aaron\":\"sinnoh-conseil-aaron\",\"Salle de Terry\":\"sinnoh-conseil-terry\",\"Salle d’Adrien\":\"sinnoh-conseil-adrien\",\"Salle de Lucio\":\"sinnoh-conseil-lucio\",\"Salle de Cynthia\":\"sinnoh-salle-cynthia\",\"Panthéon de Sinnoh\":\"sinnoh-pantheon-sinnoh\",\"Hall de la Ligue de Sinnoh\":\"sinnoh-hall-ligue-sinnoh\",\"Tour de Combat\":\"sinnoh-tour-combat\",\"Mont Couronné enneigé\":\"sinnoh-mont-couronne-neige\",\"Monde Distorsion\":\"sinnoh-monde-distorsion\",\"Île Pleine Lune\":\"sinnoh-ile-pleine-lune\",\"Île Nouvellelune\":\"sinnoh-ile-nouvellelune\",\"Passage Marin\":\"sinnoh-passage-marin\",\"Paradis Fleuri\":\"sinnoh-paradis-fleuri\",\"Salle Originelle\":\"sinnoh-salle-originelle\",\"Colonnes Lances avec portail\":\"sinnoh-colonnes-lances-portail\",\"Caverne Vérité\":\"sinnoh-caverne-verite\",\"Caverne Courage\":\"sinnoh-caverne-courage\",\"Caverne Savoir\":\"sinnoh-caverne-savoir\",\"Ruines de Célestia\":\"sinnoh-ruines-celestia\",\"Parc des Amis\":\"sinnoh-parc-amis\",\"Hôtel Grand Lac\":\"sinnoh-hotel-grand-lac\",\"Phare Panorama\":\"sinnoh-phare-panorama\",\"Pension de Bonville\":\"sinnoh-pension-bonville\",\"Maison du joueur à Bonaugure\":\"sinnoh-maison-joueur-bonaugure\",\"École des Dresseurs de Féli-Cité\":\"sinnoh-ecole-dresseurs-felicite\",\"Féli-Télé\":\"sinnoh-feli-tele\",\"Grand Magasin de Voilaroc\":\"sinnoh-grand-magasin-voilaroc\",\"Usine de Combat\":\"sinnoh-usine-combat\",\"Scène de Combat\":\"sinnoh-scene-combat\",\"Castel de Combat\":\"sinnoh-castel-combat\",\"Arcade de Combat\":\"sinnoh-arcade-combat\",\"Villa de l’Aire de Détente\":\"sinnoh-villa-aire-detente\",\"Club Rubans\":\"sinnoh-club-rubans\",\"Café Combat\":\"sinnoh-cafe-combat\",\"Restaurant Sept Étoiles\":\"sinnoh-restaurant-sept-etoiles\",\"Auberge du Marin\":\"sinnoh-auberge-marin\",\"Île de Fer (extérieur)\":\"sinnoh-ile-fer-exterieur\",\"Café Cabane (intérieur)\":\"sinnoh-cafe-cabane-interieur\",\"Sanctuaire d’Unionpolis\":\"sinnoh-sanctuaire-unionpolis\",\"Ruines Pic Roche\":\"sinnoh-ruines-pic-roche\",\"Ruines Iceberg\":\"sinnoh-ruines-iceberg\",\"Ruines de Fer\":\"sinnoh-ruines-fer\",\"Tour Sacrée\":\"sinnoh-tour-sacree\",\"Rive Lac Vérité\":\"sinnoh-rive-lac-verite\",\"Rive Lac Courage\":\"sinnoh-rive-lac-courage\",\"Rive Lac Savoir\":\"sinnoh-rive-lac-savoir\",\"Zone de Combat\":\"sinnoh-zone-combat-esplanade\"}[Ye.name||Ye.zone];if(u)return s[u]}if(x?.reg===\"sinnoh\"&&Ye.name===\"Ligue Pokémon\")return s[\"sinnoh-ligue-pokemon\"];if(x?.reg===\"unova\"){const r=/^Salle( 4)?$/.test(Ye.name||\"\")&&{Anis:\"unys-salle-anis\",Pieris:\"unys-salle-pieris\",Percila:\"unys-salle-percila\",Kunz:\"unys-salle-kunz\"}[x.steps.find(te=>te.kind===\"gym\")?.leader]||j[Ye.name||Ye.zone];if(r!=null)return s[r]||null}if(/^Salle(?: [1-4])?$/.test(Ye.name||\"\")&&x?.league&&x.reg===\"johto\"){const r={Clément:\"johto-ligue-clement\",Koga:\"johto-ligue-koga\",Aldo:\"johto-ligue-aldo\",Marion:\"johto-ligue-marion-v2\",Peter:\"johto-maitre-peter\"}[x.steps.find(te=>te.kind===\"gym\")?.leader];if(r)return s[r]||null}if(/^Salle [1-4]$/.test(Ye.name||\"\")&&x?.league&&!x.reg)return s[V[x.steps.find(u=>u.kind===\"gym\")?.leader]]||null;const B={\"Labo du Prof. Orme\":\"labo-orme\",\"Assistant du Prof. Orme\":\"labo-orme\",\"Tour Chétiflor\":\"tour-chetiflor\",\"Ruines d'Alpha\":\"ruines-alpha\",\"Puits Ramoloss\":\"puits-ramoloss\",\"Parc Naturel\":\"parc-naturel\",\"Route 29\":\"prairies\",\"Routes 30-31\":\"prairies\",\"Routes 45-46\":\"sentier-montagne\",\"Route 26\":\"sentier-montagne\",\"Route 27\":\"sentier-montagne\"};if(x?.reg===\"johto\"&&B[Ye.name])return s[\"johto-\"+B[Ye.name]];if(x?.reg===\"johto\"&&Ye.name===\"Pension de la Route 34\")return s[63];const Aa={\"Repaire Rocket\":\"repaire-rocket\",\"Repaire Rocket B2\":\"repaire-rocket\",\"Sous-sol\":\"sous-sol-doublonville\",\"Maison d'Irisia\":\"maison-irisia\",Sommet:\"sommet-mont-argente\",\"Sommet du Mont Argenté\":\"sommet-mont-argente\"};if((x?.reg===\"johto\"||/^(Sommet|Sommet du Mont Argenté)$/.test(Ye.name||\"\"))&&Aa[Ye.name])return s[\"johto-\"+Aa[Ye.name]];const De={\"Route 32\":\"prairies\",\"Route 33\":\"prairies\",\"Route 34\":\"prairies\",\"Route 35\":\"prairies\",\"Route 36\":\"prairies\",\"Route 37\":\"prairies\",\"Route 38\":\"prairies\",\"Route 39\":\"prairies\",\"Route 43\":\"prairies\",\"Route 42\":\"sentier-montagne\",\"Route 44\":\"sentier-montagne\",\"Routes 40-41\":\"cote\"};return x?.reg===\"johto\"&&De[Ye.name||Ye.zone]?s[\"johto-\"+De[Ye.name||Ye.zone]]:s[ee[Ye.name||Ye.zone]]||null}",
+    "css": "function ka(Ye,aa){const We=Sa(Ye,aa);if(We)return`url(${We.src})`;const x=Ye?.bg||\"prairie\";return`url(${(s[ne[x]]||s[ne[Ye?.fallback]]||s[1]).src})`}",
+    "chapters": [
+      {
+        "index": 0,
+        "heals": [
+          {
+            "name": "Jadielle",
+            "rawKind": "heal",
+            "bg": "town",
+            "scene": {
+              "src": "assets/bg/scenes/40-jadielle-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-08/40-jadielle-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "name": "Argenta",
+            "rawKind": "heal",
+            "bg": "town",
+            "scene": {
+              "src": "assets/bg/scenes/41-argenta-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-09/41-argenta-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ],
+        "nodes": [
+          {
+            "type": "heal",
+            "name": "Jadielle",
+            "bg": "pokecenter",
+            "ch": 0,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "type": "heal",
+            "name": "Argenta",
+            "bg": "pokecenter",
+            "ch": 0,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "type": "item",
+            "name": "Musée d'Argenta",
+            "bg": "town",
+            "ch": 0,
+            "scene": {
+              "src": "assets/bg/scenes/56-musee-argenta-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-12/56-musee-argenta-710x400.png"
+            }
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "heals": [
+          {
+            "name": "Azuria",
+            "rawKind": "heal",
+            "bg": "town",
+            "scene": {
+              "src": "assets/bg/scenes/42-azuria-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-09/42-azuria-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "name": "Azuria",
+            "rawKind": "heal",
+            "bg": "town",
+            "scene": {
+              "src": "assets/bg/scenes/42-azuria-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-09/42-azuria-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ],
+        "nodes": [
+          {
+            "type": "item",
+            "name": "Mont Sélénite",
+            "bg": "cave",
+            "ch": 1,
+            "scene": {
+              "src": "assets/bg/scenes/15-grotte-sombre-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-03/15-grotte-sombre-710x400.png"
+            }
+          },
+          {
+            "type": "heal",
+            "name": "Azuria",
+            "bg": "pokecenter",
+            "ch": 1,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "type": "item",
+            "name": "Pont Pépite",
+            "bg": "lake",
+            "ch": 1,
+            "scene": {
+              "src": "assets/bg/scenes/05-pont-pepite-v2-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-01/05-pont-pepite-v2-710x400.png"
+            }
+          },
+          {
+            "type": "item",
+            "name": "Pont Pépite",
+            "bg": "lake",
+            "ch": 1,
+            "scene": {
+              "src": "assets/bg/scenes/05-pont-pepite-v2-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-01/05-pont-pepite-v2-710x400.png"
+            }
+          },
+          {
+            "type": "heal",
+            "name": "Azuria",
+            "bg": "pokecenter",
+            "ch": 1,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "heals": [
+          {
+            "name": "Carmin sur Mer",
+            "rawKind": "heal",
+            "bg": "pier",
+            "scene": {
+              "src": "assets/bg/scenes/43-carmin-port-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-09/43-carmin-port-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "name": "Carmin sur Mer",
+            "rawKind": "heal",
+            "bg": "pier",
+            "scene": {
+              "src": "assets/bg/scenes/43-carmin-port-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-09/43-carmin-port-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ],
+        "nodes": [
+          {
+            "type": "item",
+            "name": "Route 6",
+            "bg": "prairie",
+            "ch": 2,
+            "scene": {
+              "src": "assets/bg/scenes/04-berge-riviere-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-01/04-berge-riviere-710x400.png"
+            }
+          },
+          {
+            "type": "heal",
+            "name": "Carmin sur Mer",
+            "bg": "pokecenter",
+            "ch": 2,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "type": "item",
+            "name": "Océane",
+            "bg": "pier",
+            "ch": 2,
+            "scene": {
+              "src": "assets/bg/scenes/52-oceane-interieur-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-11/52-oceane-interieur-710x400.png"
+            }
+          },
+          {
+            "type": "heal",
+            "name": "Carmin sur Mer",
+            "bg": "pokecenter",
+            "ch": 2,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "heals": [
+          {
+            "name": "Lavanville",
+            "rawKind": "heal",
+            "bg": "town",
+            "scene": {
+              "src": "assets/bg/scenes/44-lavanville-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-09/44-lavanville-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "name": "Céladopole",
+            "rawKind": "heal",
+            "bg": "town",
+            "scene": {
+              "src": "assets/bg/scenes/45-celadopole-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-09/45-celadopole-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ],
+        "nodes": [
+          {
+            "type": "item",
+            "name": "Grotte",
+            "bg": "cave",
+            "ch": 3,
+            "scene": {
+              "src": "assets/bg/scenes/15-grotte-sombre-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-03/15-grotte-sombre-710x400.png"
+            }
+          },
+          {
+            "type": "item",
+            "name": "Grotte",
+            "bg": "cave",
+            "ch": 3,
+            "scene": {
+              "src": "assets/bg/scenes/15-grotte-sombre-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-03/15-grotte-sombre-710x400.png"
+            }
+          },
+          {
+            "type": "heal",
+            "name": "Lavanville",
+            "bg": "pokecenter",
+            "ch": 3,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "type": "heal",
+            "name": "Céladopole",
+            "bg": "pokecenter",
+            "ch": 3,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "heals": [
+          {
+            "name": "Lavanville",
+            "rawKind": "heal",
+            "bg": "town",
+            "scene": {
+              "src": "assets/bg/scenes/44-lavanville-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-09/44-lavanville-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "name": "Parmanie",
+            "rawKind": "heal",
+            "bg": "town",
+            "scene": {
+              "src": "assets/bg/scenes/47-parmanie-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-10/47-parmanie-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "name": "Parmanie",
+            "rawKind": "heal",
+            "bg": "town",
+            "scene": {
+              "src": "assets/bg/scenes/47-parmanie-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-10/47-parmanie-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ],
+        "nodes": [
+          {
+            "type": "item",
+            "name": "Tour Pokémon",
+            "bg": "cave",
+            "ch": 4,
+            "scene": {
+              "src": "assets/bg/scenes/16-tour-pokemon-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-04/16-tour-pokemon-710x400.png"
+            }
+          },
+          {
+            "type": "item",
+            "name": "Tour Pokémon",
+            "bg": "cave",
+            "ch": 4,
+            "scene": {
+              "src": "assets/bg/scenes/16-tour-pokemon-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-04/16-tour-pokemon-710x400.png"
+            }
+          },
+          {
+            "type": "heal",
+            "name": "Lavanville",
+            "bg": "pokecenter",
+            "ch": 4,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "type": "item",
+            "name": "Route 14-15",
+            "bg": "prairie",
+            "ch": 4,
+            "scene": {
+              "src": "assets/bg/scenes/07-prairie-cotiere-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-02/07-prairie-cotiere-710x400.png"
+            }
+          },
+          {
+            "type": "heal",
+            "name": "Parmanie",
+            "bg": "pokecenter",
+            "ch": 4,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "type": "item",
+            "name": "Parc Safari",
+            "bg": "forest",
+            "ch": 4,
+            "scene": {
+              "src": "assets/bg/scenes/17-safari-prairie-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-04/17-safari-prairie-710x400.png"
+            }
+          },
+          {
+            "type": "item",
+            "name": "Parc Safari",
+            "bg": "forest",
+            "ch": 4,
+            "scene": {
+              "src": "assets/bg/scenes/17-safari-prairie-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-04/17-safari-prairie-710x400.png"
+            }
+          },
+          {
+            "type": "heal",
+            "name": "Parmanie",
+            "bg": "pokecenter",
+            "ch": 4,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "heals": [
+          {
+            "name": "Céladopole",
+            "rawKind": "heal",
+            "bg": "town",
+            "scene": {
+              "src": "assets/bg/scenes/45-celadopole-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-09/45-celadopole-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "name": "Safrania",
+            "rawKind": "heal",
+            "bg": "town",
+            "scene": {
+              "src": "assets/bg/scenes/46-safrania-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-10/46-safrania-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "name": "Safrania",
+            "rawKind": "heal",
+            "bg": "town",
+            "scene": {
+              "src": "assets/bg/scenes/46-safrania-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-10/46-safrania-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ],
+        "nodes": [
+          {
+            "type": "heal",
+            "name": "Céladopole",
+            "bg": "pokecenter",
+            "ch": 5,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "type": "item",
+            "name": "Repaire Rocket",
+            "bg": "cave",
+            "ch": 5,
+            "scene": {
+              "src": "assets/bg/scenes/22-repaire-rocket-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-05/22-repaire-rocket-710x400.png"
+            }
+          },
+          {
+            "type": "item",
+            "name": "Repaire Rocket",
+            "bg": "cave",
+            "ch": 5,
+            "scene": {
+              "src": "assets/bg/scenes/22-repaire-rocket-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-05/22-repaire-rocket-710x400.png"
+            }
+          },
+          {
+            "type": "heal",
+            "name": "Safrania",
+            "bg": "pokecenter",
+            "ch": 5,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "type": "item",
+            "name": "Sylphe SARL",
+            "bg": "town",
+            "ch": 5,
+            "scene": {
+              "src": "assets/bg/scenes/23-sylphe-sarl-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-05/23-sylphe-sarl-710x400.png"
+            }
+          },
+          {
+            "type": "item",
+            "name": "Sylphe SARL 7e",
+            "bg": "town",
+            "ch": 5,
+            "scene": {
+              "src": "assets/bg/scenes/23-sylphe-sarl-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-05/23-sylphe-sarl-710x400.png"
+            }
+          },
+          {
+            "type": "heal",
+            "name": "Safrania",
+            "bg": "pokecenter",
+            "ch": 5,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ]
+      },
+      {
+        "index": 6,
+        "heals": [
+          {
+            "name": "Centrale",
+            "rawKind": "heal",
+            "bg": "cave",
+            "scene": {
+              "src": "assets/bg/scenes/19-centrale-abandonnee-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-04/19-centrale-abandonnee-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "name": "Cramois'Île",
+            "rawKind": "heal",
+            "bg": "beach",
+            "scene": {
+              "src": "assets/bg/scenes/48-cramois-ile-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-10/48-cramois-ile-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "name": "Cramois'Île",
+            "rawKind": "heal",
+            "bg": "beach",
+            "scene": {
+              "src": "assets/bg/scenes/48-cramois-ile-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-10/48-cramois-ile-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ],
+        "nodes": [
+          {
+            "type": "heal",
+            "name": "Centrale",
+            "bg": "pokecenter",
+            "ch": 6,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "type": "item",
+            "name": "Îles Écume",
+            "bg": "cave",
+            "ch": 6,
+            "scene": {
+              "src": "assets/bg/scenes/20-iles-ecume-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-05/20-iles-ecume-v2-710x400.png"
+            }
+          },
+          {
+            "type": "heal",
+            "name": "Cramois'Île",
+            "bg": "pokecenter",
+            "ch": 6,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "type": "item",
+            "name": "Manoir Pokémon",
+            "bg": "cave",
+            "ch": 6,
+            "scene": {
+              "src": "assets/bg/scenes/21-manoir-pokemon-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-05/21-manoir-pokemon-710x400.png"
+            }
+          },
+          {
+            "type": "heal",
+            "name": "Cramois'Île",
+            "bg": "pokecenter",
+            "ch": 6,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ]
+      },
+      {
+        "index": 7,
+        "heals": [
+          {
+            "name": "Bourg Palette",
+            "rawKind": "heal",
+            "bg": "town",
+            "scene": {
+              "src": "assets/bg/scenes/39-bourg-palette-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-08/39-bourg-palette-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "name": "Jadielle",
+            "rawKind": "heal",
+            "bg": "town",
+            "scene": {
+              "src": "assets/bg/scenes/40-jadielle-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-08/40-jadielle-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "name": "Jadielle",
+            "rawKind": "heal",
+            "bg": "town",
+            "scene": {
+              "src": "assets/bg/scenes/40-jadielle-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-08/40-jadielle-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ],
+        "nodes": [
+          {
+            "type": "item",
+            "name": "Route 21",
+            "bg": "pier",
+            "ch": 7,
+            "scene": {
+              "src": "assets/bg/scenes/10-pleine-mer-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-02/10-pleine-mer-710x400.png"
+            }
+          },
+          {
+            "type": "item",
+            "name": "Route 21",
+            "bg": "pier",
+            "ch": 7,
+            "scene": {
+              "src": "assets/bg/scenes/10-pleine-mer-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-02/10-pleine-mer-710x400.png"
+            }
+          },
+          {
+            "type": "heal",
+            "name": "Bourg Palette",
+            "bg": "pokecenter",
+            "ch": 7,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "type": "heal",
+            "name": "Jadielle",
+            "bg": "pokecenter",
+            "ch": 7,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "type": "item",
+            "name": "Route 22",
+            "bg": "prairie",
+            "ch": 7,
+            "scene": {
+              "src": "assets/bg/scenes/04-berge-riviere-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-01/04-berge-riviere-710x400.png"
+            }
+          },
+          {
+            "type": "heal",
+            "name": "Jadielle",
+            "bg": "pokecenter",
+            "ch": 7,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ]
+      },
+      {
+        "index": 8,
+        "heals": [
+          {
+            "name": "Route Victoire",
+            "rawKind": "heal",
+            "bg": "cave",
+            "scene": {
+              "src": "assets/bg/scenes/24-route-victoire-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-05/24-route-victoire-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "name": "Route Victoire",
+            "rawKind": "heal",
+            "bg": "cave",
+            "scene": {
+              "src": "assets/bg/scenes/24-route-victoire-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-05/24-route-victoire-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ],
+        "nodes": [
+          {
+            "type": "heal",
+            "name": "Route Victoire",
+            "bg": "pokecenter",
+            "ch": 8,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          },
+          {
+            "type": "item",
+            "name": "Route Victoire",
+            "bg": "cave",
+            "ch": 8,
+            "scene": {
+              "src": "assets/bg/scenes/24-route-victoire-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-05/24-route-victoire-710x400.png"
+            }
+          },
+          {
+            "type": "heal",
+            "name": "Route Victoire",
+            "bg": "pokecenter",
+            "ch": 8,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ]
+      },
+      {
+        "index": 9,
+        "heals": [
+          {
+            "name": "Plateau Indigo",
+            "rawKind": "heal",
+            "bg": "mountain",
+            "scene": {
+              "src": "assets/bg/scenes/49-plateau-indigo-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-10/49-plateau-indigo-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ],
+        "nodes": [
+          {
+            "type": "heal",
+            "name": "Plateau Indigo",
+            "bg": "pokecenter",
+            "ch": 9,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ]
+      },
+      {
+        "index": 10,
+        "heals": [
+          {
+            "name": "Plateau Indigo",
+            "rawKind": "heal",
+            "bg": "mountain",
+            "scene": {
+              "src": "assets/bg/scenes/49-plateau-indigo-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-10/49-plateau-indigo-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ],
+        "nodes": [
+          {
+            "type": "heal",
+            "name": "Plateau Indigo",
+            "bg": "pokecenter",
+            "ch": 10,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ]
+      },
+      {
+        "index": 11,
+        "heals": [
+          {
+            "name": "Plateau Indigo",
+            "rawKind": "heal",
+            "bg": "mountain",
+            "scene": {
+              "src": "assets/bg/scenes/49-plateau-indigo-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-10/49-plateau-indigo-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ],
+        "nodes": [
+          {
+            "type": "heal",
+            "name": "Plateau Indigo",
+            "bg": "pokecenter",
+            "ch": 11,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ]
+      },
+      {
+        "index": 12,
+        "heals": [
+          {
+            "name": "Plateau Indigo",
+            "rawKind": "heal",
+            "bg": "mountain",
+            "scene": {
+              "src": "assets/bg/scenes/49-plateau-indigo-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-10/49-plateau-indigo-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ],
+        "nodes": [
+          {
+            "type": "heal",
+            "name": "Plateau Indigo",
+            "bg": "pokecenter",
+            "ch": 12,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ]
+      },
+      {
+        "index": 13,
+        "heals": [
+          {
+            "name": "Plateau Indigo",
+            "rawKind": "heal",
+            "bg": "mountain",
+            "scene": {
+              "src": "assets/bg/scenes/49-plateau-indigo-710x400.webp",
+              "indoor": false,
+              "source": "output/imagegen/production-lot-10/49-plateau-indigo-710x400.png"
+            },
+            "heal": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ],
+        "nodes": [
+          {
+            "type": "heal",
+            "name": "Plateau Indigo",
+            "bg": "pokecenter",
+            "ch": 13,
+            "scene": {
+              "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+              "indoor": true,
+              "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "appearance": {
+    "390": {
+      "shell": {
+        "selector": "#app",
+        "text": "\n    \n      \n        \n        Red#3841Pokédex 0 / 151\n      ",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "20px",
+          "font-weight": "500",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(238, 241, 248)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "trainer-name": {
+        "selector": ".side-name",
+        "text": "Red",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 15\", system-ui, sans-serif",
+          "font-size": "24px",
+          "font-weight": "400",
+          "line-height": "24px",
+          "letter-spacing": "normal",
+          "color": "rgb(238, 241, 248)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "trainer-tag": {
+        "selector": ".side-tag",
+        "text": "#3841",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "20px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(238, 241, 248)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "dex-label": {
+        "selector": ".tb-dexl",
+        "text": "Pokédex ",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "16px",
+          "font-weight": "500",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(154, 163, 187)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "dex-value": {
+        "selector": ".side-dex",
+        "text": "0 / 151",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "16px",
+          "font-weight": "500",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(238, 241, 248)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "wallet": {
+        "selector": ".side-wallet .side-money b",
+        "text": "3,000 ₽",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "20px",
+          "font-weight": "900",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(238, 241, 248)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "wallet-amount": {
+        "selector": "#money",
+        "text": "3,000",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "18px",
+          "font-weight": "900",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(238, 241, 248)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "save": {
+        "selector": ".tb-save .l",
+        "text": "Save",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "18px",
+          "font-weight": "600",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(195, 201, 216)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "settings": {
+        "selector": "#options-btn",
+        "text": "⚙",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "18px",
+          "font-weight": "600",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(195, 201, 216)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "chapter-region": {
+        "selector": ".side-chap .ac-t small",
+        "text": "Kanto · Chapter 1",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "16px",
+          "font-weight": "500",
+          "line-height": "18.4px",
+          "letter-spacing": "normal",
+          "color": "rgb(154, 163, 187)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "chapter-name": {
+        "selector": ".side-chap .ac-t b",
+        "text": "Boulder Badge",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 15\", system-ui, sans-serif",
+          "font-size": "20px",
+          "font-weight": "400",
+          "line-height": "23px",
+          "letter-spacing": "normal",
+          "color": "rgb(238, 241, 248)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "chapter-step": {
+        "selector": ".side-chap-foot>span:first-child",
+        "text": "Step 1 / 18 · 0 %",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "16px",
+          "font-weight": "500",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(154, 163, 187)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "chapter-level": {
+        "selector": ".side-chap-foot>span:last-child",
+        "text": "Lv. 14–20",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "16px",
+          "font-weight": "500",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(154, 163, 187)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "menu": {
+        "selector": ".side-nav>button:not(.active) .l",
+        "text": "Progress",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "21.8px",
+          "font-weight": "600",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(195, 201, 216)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "active-menu": {
+        "selector": ".side-nav>button.active .l",
+        "text": "Adventure",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "18px",
+          "font-weight": "600",
+          "line-height": "normal",
+          "letter-spacing": "0.84px",
+          "color": "rgb(255, 255, 255)",
+          "text-shadow": "oklch(0.402285 0.230417 2.66113) 2px 2px 0px",
+          "text-transform": "uppercase"
+        }
+      },
+      "weather": {
+        "selector": ".sb-pill",
+        "text": "☀️15:24🏠",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "18px",
+          "font-weight": "500",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "clock": {
+        "selector": ".sb-clock",
+        "text": "15:24",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "18px",
+          "font-weight": "600",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "rail-level": {
+        "selector": ".tr-lv",
+        "text": "Lv. 5",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "14px",
+          "font-weight": "700",
+          "line-height": "15.4px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)",
+          "text-shadow": "rgb(27, 27, 34) -1px -1px 0px, rgb(27, 27, 34) 1px -1px 0px, rgb(27, 27, 34) -1px 1px 0px, rgb(27, 27, 34) 1px 1px 0px, rgb(27, 27, 34) 0px 1px 0px, rgb(27, 27, 34) 0px -1px 0px, rgb(27, 27, 34) 1px 0px 0px, rgb(27, 27, 34) -1px 0px 0px",
+          "text-transform": "none"
+        }
+      },
+      "battle-log": {
+        "selector": ".battle-log",
+        "text": "",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "18px",
+          "font-weight": "500",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(34, 34, 34)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "speed-on": {
+        "selector": "#speed-btns button.on",
+        "text": "×1",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "16px",
+          "font-weight": "700",
+          "line-height": "normal",
+          "letter-spacing": "0.96px",
+          "color": "rgb(255, 255, 255)",
+          "text-shadow": "oklch(0.402285 0.230417 2.66113) 2px 2px 0px",
+          "text-transform": "uppercase"
+        }
+      },
+      "speed-off": {
+        "selector": "#speed-btns button:not(.on)",
+        "text": "×2",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "16px",
+          "font-weight": "700",
+          "line-height": "normal",
+          "letter-spacing": "0.8px",
+          "color": "rgb(207, 213, 228)",
+          "text-shadow": "none",
+          "text-transform": "uppercase"
+        }
+      },
+      "found-heading": {
+        "selector": ".zone-head>b",
+        "text": "Found here",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 15\", system-ui, sans-serif",
+          "font-size": "24px",
+          "font-weight": "400",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(238, 241, 248)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "found-place": {
+        "selector": ".zone-head>.muted",
+        "text": "Route 1",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "16px",
+          "font-weight": "500",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(154, 163, 187)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "found-count": {
+        "selector": ".zone-count",
+        "text": "0/3",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "18px",
+          "font-weight": "700",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 203, 5)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "found-fold": {
+        "selector": ".zone-head>.fold",
+        "text": "▾",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(154, 163, 187)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "found-percent": {
+        "selector": ".zone-pct",
+        "text": "45%",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "14px",
+          "font-weight": "700",
+          "line-height": "14px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "condition": {
+        "selector": ".zone-cond:not(.off)>span:first-child",
+        "text": "☀️Day",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "16px",
+          "font-weight": "600",
+          "line-height": "normal",
+          "letter-spacing": "1.28px",
+          "color": "rgb(238, 241, 248)",
+          "text-shadow": "none",
+          "text-transform": "uppercase"
+        }
+      },
+      "condition-off": {
+        "selector": ".zone-cond.off>span:first-child",
+        "text": "🌧️Rain",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "16px",
+          "font-weight": "600",
+          "line-height": "normal",
+          "letter-spacing": "1.28px",
+          "color": "rgb(154, 163, 187)",
+          "text-shadow": "none",
+          "text-transform": "uppercase"
+        }
+      },
+      "condition-icon": {
+        "selector": ".zone-cond-ic",
+        "text": "☀️",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "14px",
+          "font-weight": "600",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(238, 241, 248)",
+          "text-shadow": "none",
+          "text-transform": "uppercase"
+        }
+      },
+      "condition-now": {
+        "selector": ".zone-cond-now",
+        "text": "now",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "14px",
+          "font-weight": "600",
+          "line-height": "normal",
+          "letter-spacing": "0.56px",
+          "color": "rgb(26, 26, 26)",
+          "text-shadow": "none",
+          "text-transform": "uppercase"
+        }
+      },
+      "hud-name": {
+        "selector": "#enemy-hud .row b",
+        "text": "Youngster",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 15\", system-ui, sans-serif",
+          "font-size": "14px",
+          "font-weight": "400",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(27, 27, 34)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "news": {
+        "selector": ".newsbar",
+        "text": "",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "18px",
+          "font-weight": "500",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(238, 241, 248)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      }
+    },
+    "1440": {
+      "shell": {
+        "selector": "#app",
+        "text": "\n    \n      \n        \n        Red#3841Pokédex 0 / 151\n      ",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "20px",
+          "font-weight": "500",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(238, 241, 248)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "trainer-name": {
+        "selector": ".side-name",
+        "text": "Red",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 15\", system-ui, sans-serif",
+          "font-size": "24px",
+          "font-weight": "400",
+          "line-height": "24px",
+          "letter-spacing": "normal",
+          "color": "rgb(238, 241, 248)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "trainer-tag": {
+        "selector": ".side-tag",
+        "text": "#3841",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "20px",
+          "font-weight": "400",
+          "line-height": "20px",
+          "letter-spacing": "normal",
+          "color": "rgb(238, 241, 248)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "dex-label": {
+        "selector": ".tb-dexl",
+        "text": "Pokédex ",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "16px",
+          "font-weight": "500",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(154, 163, 187)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "dex-value": {
+        "selector": ".side-dex",
+        "text": "0 / 151",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "16px",
+          "font-weight": "500",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(238, 241, 248)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "wallet": {
+        "selector": ".side-wallet .side-money b",
+        "text": "3,000 ₽",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "20px",
+          "font-weight": "900",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(238, 241, 248)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "wallet-amount": {
+        "selector": "#money",
+        "text": "3,000",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "18px",
+          "font-weight": "900",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(238, 241, 248)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "save": {
+        "selector": ".tb-save .l",
+        "text": "Save",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "18px",
+          "font-weight": "600",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(195, 201, 216)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "settings": {
+        "selector": "#options-btn",
+        "text": "⚙",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "18px",
+          "font-weight": "600",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(195, 201, 216)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "chapter-region": {
+        "selector": ".side-chap .ac-t small",
+        "text": "Kanto · Chapter 1",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "16px",
+          "font-weight": "500",
+          "line-height": "18.4px",
+          "letter-spacing": "normal",
+          "color": "rgb(154, 163, 187)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "chapter-name": {
+        "selector": ".side-chap .ac-t b",
+        "text": "Boulder Badge",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 15\", system-ui, sans-serif",
+          "font-size": "20px",
+          "font-weight": "400",
+          "line-height": "23px",
+          "letter-spacing": "normal",
+          "color": "rgb(238, 241, 248)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "chapter-step": {
+        "selector": ".side-chap-foot>span:first-child",
+        "text": "Step 1 / 18 · 0 %",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "16px",
+          "font-weight": "500",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(154, 163, 187)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "chapter-level": {
+        "selector": ".side-chap-foot>span:last-child",
+        "text": "Lv. 14–20",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "16px",
+          "font-weight": "500",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(154, 163, 187)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "menu": {
+        "selector": ".side-nav>button:not(.active) .l",
+        "text": "Progress",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "21.8px",
+          "font-weight": "600",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(195, 201, 216)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "active-menu": {
+        "selector": ".side-nav>button.active .l",
+        "text": "Adventure",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "22px",
+          "font-weight": "600",
+          "line-height": "normal",
+          "letter-spacing": "1.2px",
+          "color": "rgb(255, 255, 255)",
+          "text-shadow": "oklch(0.402285 0.230417 2.66113) 2px 2px 0px",
+          "text-transform": "uppercase"
+        }
+      },
+      "weather": {
+        "selector": ".sb-pill",
+        "text": "☀️15:24🏠",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "18px",
+          "font-weight": "500",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "clock": {
+        "selector": ".sb-clock",
+        "text": "15:24",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "18px",
+          "font-weight": "600",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "rail-level": {
+        "selector": ".tr-lv",
+        "text": "Lv. 5",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "14px",
+          "font-weight": "700",
+          "line-height": "15.4px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)",
+          "text-shadow": "rgb(27, 27, 34) -1px -1px 0px, rgb(27, 27, 34) 1px -1px 0px, rgb(27, 27, 34) -1px 1px 0px, rgb(27, 27, 34) 1px 1px 0px, rgb(27, 27, 34) 0px 1px 0px, rgb(27, 27, 34) 0px -1px 0px, rgb(27, 27, 34) 1px 0px 0px, rgb(27, 27, 34) -1px 0px 0px",
+          "text-transform": "none"
+        }
+      },
+      "battle-log": {
+        "selector": ".battle-log",
+        "text": "",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "18px",
+          "font-weight": "500",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(34, 34, 34)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "speed-on": {
+        "selector": "#speed-btns button.on",
+        "text": "×1",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "16px",
+          "font-weight": "700",
+          "line-height": "normal",
+          "letter-spacing": "0.96px",
+          "color": "rgb(255, 255, 255)",
+          "text-shadow": "oklch(0.402285 0.230417 2.66113) 2px 2px 0px",
+          "text-transform": "uppercase"
+        }
+      },
+      "speed-off": {
+        "selector": "#speed-btns button:not(.on)",
+        "text": "×2",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "16px",
+          "font-weight": "700",
+          "line-height": "normal",
+          "letter-spacing": "0.8px",
+          "color": "rgb(207, 213, 228)",
+          "text-shadow": "none",
+          "text-transform": "uppercase"
+        }
+      },
+      "found-heading": {
+        "selector": ".zone-head>b",
+        "text": "Found here",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 15\", system-ui, sans-serif",
+          "font-size": "24px",
+          "font-weight": "400",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(238, 241, 248)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "found-place": {
+        "selector": ".zone-head>.muted",
+        "text": "Route 1",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "16px",
+          "font-weight": "500",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(154, 163, 187)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "found-count": {
+        "selector": ".zone-count",
+        "text": "0/3",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "18px",
+          "font-weight": "700",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 203, 5)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "found-fold": {
+        "selector": ".zone-head>.fold",
+        "text": "▾",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "14px",
+          "font-weight": "500",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(154, 163, 187)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "found-percent": {
+        "selector": ".zone-pct",
+        "text": "45%",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "14px",
+          "font-weight": "700",
+          "line-height": "14px",
+          "letter-spacing": "normal",
+          "color": "rgb(255, 255, 255)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "condition": {
+        "selector": ".zone-cond:not(.off)>span:first-child",
+        "text": "☀️Day",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "16px",
+          "font-weight": "600",
+          "line-height": "normal",
+          "letter-spacing": "1.28px",
+          "color": "rgb(238, 241, 248)",
+          "text-shadow": "none",
+          "text-transform": "uppercase"
+        }
+      },
+      "condition-off": {
+        "selector": ".zone-cond.off>span:first-child",
+        "text": "🌧️Rain",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "16px",
+          "font-weight": "600",
+          "line-height": "normal",
+          "letter-spacing": "1.28px",
+          "color": "rgb(154, 163, 187)",
+          "text-shadow": "none",
+          "text-transform": "uppercase"
+        }
+      },
+      "condition-icon": {
+        "selector": ".zone-cond-ic",
+        "text": "☀️",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "14px",
+          "font-weight": "600",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(238, 241, 248)",
+          "text-shadow": "none",
+          "text-transform": "uppercase"
+        }
+      },
+      "condition-now": {
+        "selector": ".zone-cond-now",
+        "text": "now",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "14px",
+          "font-weight": "600",
+          "line-height": "normal",
+          "letter-spacing": "0.56px",
+          "color": "rgb(26, 26, 26)",
+          "text-shadow": "none",
+          "text-transform": "uppercase"
+        }
+      },
+      "hud-name": {
+        "selector": "#enemy-hud .row b",
+        "text": "Youngster",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 15\", system-ui, sans-serif",
+          "font-size": "16px",
+          "font-weight": "400",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(27, 27, 34)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      },
+      "news": {
+        "selector": ".newsbar",
+        "text": "",
+        "style": {
+          "font-synthesis": "none",
+          "font-family": "\"Jersey 10\", system-ui, sans-serif",
+          "font-size": "18px",
+          "font-weight": "500",
+          "line-height": "normal",
+          "letter-spacing": "normal",
+          "color": "rgb(238, 241, 248)",
+          "text-shadow": "none",
+          "text-transform": "none"
+        }
+      }
+    }
+  },
+  "text": [
+    {
+      "tag": "EM",
+      "id": "",
+      "cls": "side-dex",
+      "text": "0 / 151",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "16px",
+        "font-weight": "500",
+        "line-height": "normal",
+        "letter-spacing": "normal",
+        "color": "rgb(238, 241, 248)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "B",
+      "id": "",
+      "cls": "",
+      "text": "3,000 ₽",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "20px",
+        "font-weight": "900",
+        "line-height": "normal",
+        "letter-spacing": "normal",
+        "color": "rgb(238, 241, 248)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "money",
+      "cls": "",
+      "text": "3,000",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "18px",
+        "font-weight": "900",
+        "line-height": "normal",
+        "letter-spacing": "normal",
+        "color": "rgb(238, 241, 248)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "options-btn",
+      "cls": "side-opt side-gear",
+      "text": "⚙",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "18px",
+        "font-weight": "600",
+        "line-height": "normal",
+        "letter-spacing": "normal",
+        "color": "rgb(195, 201, 216)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "l",
+      "text": "Adventure",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "18px",
+        "font-weight": "600",
+        "line-height": "normal",
+        "letter-spacing": "0.84px",
+        "color": "rgb(255, 255, 255)",
+        "text-shadow": "oklch(0.402285 0.230417 2.66113) 2px 2px 0px",
+        "text-transform": "uppercase",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SMALL",
+      "id": "",
+      "cls": "",
+      "text": "Kanto · Chapter 1",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "18.4px",
+        "letter-spacing": "normal",
+        "color": "rgb(154, 163, 187)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "B",
+      "id": "",
+      "cls": "",
+      "text": "Boulder Badge",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 15\", system-ui, sans-serif",
+        "font-size": "17px",
+        "font-weight": "400",
+        "line-height": "19.55px",
+        "letter-spacing": "normal",
+        "color": "rgb(238, 241, 248)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "ac-lvl",
+      "text": "Lv. 14–20",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "normal",
+        "letter-spacing": "normal",
+        "color": "rgb(154, 163, 187)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "ac-car",
+      "text": "▾",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "13px",
+        "font-weight": "400",
+        "line-height": "normal",
+        "letter-spacing": "normal",
+        "color": "rgb(154, 163, 187)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "tl-zone",
+      "cls": "tl-zone",
+      "text": "Professor Oak's Lab",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "18px",
+        "font-weight": "500",
+        "line-height": "normal",
+        "letter-spacing": "normal",
+        "color": "rgb(154, 163, 187)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "tl-node misc current",
+      "text": "?",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "20px",
+        "font-weight": "700",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "color": "rgba(0, 0, 0, 0)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "tl-node misc ",
+      "text": "?",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "20px",
+        "font-weight": "700",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "color": "rgb(238, 241, 248)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "tl-node misc ",
+      "text": "?",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "20px",
+        "font-weight": "700",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "color": "rgb(238, 241, 248)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "B",
+      "id": "tl-count",
+      "cls": "tl-count",
+      "text": "1/18",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "18px",
+        "font-weight": "600",
+        "line-height": "normal",
+        "letter-spacing": "normal",
+        "color": "rgb(255, 203, 5)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "B",
+      "id": "",
+      "cls": "",
+      "text": "Youngster",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 15\", system-ui, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "normal",
+        "letter-spacing": "normal",
+        "color": "rgb(27, 27, 34)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "",
+      "text": "☀️",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "18px",
+        "font-weight": "500",
+        "line-height": "normal",
+        "letter-spacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "sb-clock",
+      "text": "15:24",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "18px",
+        "font-weight": "600",
+        "line-height": "normal",
+        "letter-spacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "",
+      "text": "🏠",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "18px",
+        "font-weight": "500",
+        "line-height": "normal",
+        "letter-spacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "tr-lv",
+      "text": "Lv. 5",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "14px",
+        "font-weight": "700",
+        "line-height": "15.4px",
+        "letter-spacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "text-shadow": "rgb(27, 27, 34) -1px -1px 0px, rgb(27, 27, 34) 1px -1px 0px, rgb(27, 27, 34) -1px 1px 0px, rgb(27, 27, 34) 1px 1px 0px, rgb(27, 27, 34) 0px 1px 0px, rgb(27, 27, 34) 0px -1px 0px, rgb(27, 27, 34) 1px 0px 0px, rgb(27, 27, 34) -1px 0px 0px",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "tr-lv",
+      "text": "Lv. 5",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "14px",
+        "font-weight": "700",
+        "line-height": "15.4px",
+        "letter-spacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "text-shadow": "rgb(27, 27, 34) -1px -1px 0px, rgb(27, 27, 34) 1px -1px 0px, rgb(27, 27, 34) -1px 1px 0px, rgb(27, 27, 34) 1px 1px 0px, rgb(27, 27, 34) 0px 1px 0px, rgb(27, 27, 34) 0px -1px 0px, rgb(27, 27, 34) 1px 0px 0px, rgb(27, 27, 34) -1px 0px 0px",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "tr-lv",
+      "text": "Lv. 5",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "14px",
+        "font-weight": "700",
+        "line-height": "15.4px",
+        "letter-spacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "text-shadow": "rgb(27, 27, 34) -1px -1px 0px, rgb(27, 27, 34) 1px -1px 0px, rgb(27, 27, 34) -1px 1px 0px, rgb(27, 27, 34) 1px 1px 0px, rgb(27, 27, 34) 0px 1px 0px, rgb(27, 27, 34) 0px -1px 0px, rgb(27, 27, 34) 1px 0px 0px, rgb(27, 27, 34) -1px 0px 0px",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "tr-lv",
+      "text": "Lv. 5",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "14px",
+        "font-weight": "700",
+        "line-height": "15.4px",
+        "letter-spacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "text-shadow": "rgb(27, 27, 34) -1px -1px 0px, rgb(27, 27, 34) 1px -1px 0px, rgb(27, 27, 34) -1px 1px 0px, rgb(27, 27, 34) 1px 1px 0px, rgb(27, 27, 34) 0px 1px 0px, rgb(27, 27, 34) 0px -1px 0px, rgb(27, 27, 34) 1px 0px 0px, rgb(27, 27, 34) -1px 0px 0px",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "tr-lv",
+      "text": "Lv. 5",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "14px",
+        "font-weight": "700",
+        "line-height": "15.4px",
+        "letter-spacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "text-shadow": "rgb(27, 27, 34) -1px -1px 0px, rgb(27, 27, 34) 1px -1px 0px, rgb(27, 27, 34) -1px 1px 0px, rgb(27, 27, 34) 1px 1px 0px, rgb(27, 27, 34) 0px 1px 0px, rgb(27, 27, 34) 0px -1px 0px, rgb(27, 27, 34) 1px 0px 0px, rgb(27, 27, 34) -1px 0px 0px",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "tr-lv",
+      "text": "Lv. 5",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "14px",
+        "font-weight": "700",
+        "line-height": "15.4px",
+        "letter-spacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "text-shadow": "rgb(27, 27, 34) -1px -1px 0px, rgb(27, 27, 34) 1px -1px 0px, rgb(27, 27, 34) -1px 1px 0px, rgb(27, 27, 34) 1px 1px 0px, rgb(27, 27, 34) 0px 1px 0px, rgb(27, 27, 34) 0px -1px 0px, rgb(27, 27, 34) 1px 0px 0px, rgb(27, 27, 34) -1px 0px 0px",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "on",
+      "text": "×1",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "16px",
+        "font-weight": "700",
+        "line-height": "normal",
+        "letter-spacing": "0.96px",
+        "color": "rgb(255, 255, 255)",
+        "text-shadow": "oklch(0.402285 0.230417 2.66113) 2px 2px 0px",
+        "text-transform": "uppercase",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "",
+      "text": "×2",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "16px",
+        "font-weight": "700",
+        "line-height": "normal",
+        "letter-spacing": "0.8px",
+        "color": "rgb(207, 213, 228)",
+        "text-shadow": "none",
+        "text-transform": "uppercase",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "",
+      "text": "×3",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "16px",
+        "font-weight": "700",
+        "line-height": "normal",
+        "letter-spacing": "0.8px",
+        "color": "rgb(207, 213, 228)",
+        "text-shadow": "none",
+        "text-transform": "uppercase",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "B",
+      "id": "",
+      "cls": "",
+      "text": "Found here",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 15\", system-ui, sans-serif",
+        "font-size": "24px",
+        "font-weight": "400",
+        "line-height": "normal",
+        "letter-spacing": "normal",
+        "color": "rgb(238, 241, 248)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "info-tip",
+      "text": "iFound hereThe zone's wild Pokémon: the % is their share of encounters",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "0px",
+        "font-weight": "700",
+        "line-height": "0px",
+        "letter-spacing": "normal",
+        "color": "rgba(0, 0, 0, 0)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgb(37, 42, 61)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "muted",
+      "text": "Route 1",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "16px",
+        "font-weight": "500",
+        "line-height": "normal",
+        "letter-spacing": "normal",
+        "color": "rgb(154, 163, 187)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "zone-count ",
+      "text": "0/3",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "18px",
+        "font-weight": "700",
+        "line-height": "normal",
+        "letter-spacing": "normal",
+        "color": "rgb(255, 203, 5)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "fold",
+      "text": "▾",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "14px",
+        "font-weight": "500",
+        "line-height": "normal",
+        "letter-spacing": "normal",
+        "color": "rgb(154, 163, 187)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "zone-pct",
+      "text": "45%",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "14px",
+        "font-weight": "700",
+        "line-height": "14px",
+        "letter-spacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0.6)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "",
+      "text": "☀️Day",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "16px",
+        "font-weight": "600",
+        "line-height": "normal",
+        "letter-spacing": "1.28px",
+        "color": "rgb(238, 241, 248)",
+        "text-shadow": "none",
+        "text-transform": "uppercase",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "zone-cond-ic",
+      "text": "☀️",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "14px",
+        "font-weight": "600",
+        "line-height": "normal",
+        "letter-spacing": "normal",
+        "color": "rgb(238, 241, 248)",
+        "text-shadow": "none",
+        "text-transform": "uppercase",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "zone-cond-now",
+      "text": "now",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "14px",
+        "font-weight": "600",
+        "line-height": "normal",
+        "letter-spacing": "0.56px",
+        "color": "rgb(26, 26, 26)",
+        "text-shadow": "none",
+        "text-transform": "uppercase",
+        "opacity": "1",
+        "background-color": "rgb(255, 203, 5)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "zone-pct",
+      "text": "55%",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "14px",
+        "font-weight": "700",
+        "line-height": "14px",
+        "letter-spacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0.6)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "",
+      "text": "🌧️Rain",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "16px",
+        "font-weight": "600",
+        "line-height": "normal",
+        "letter-spacing": "1.28px",
+        "color": "rgb(154, 163, 187)",
+        "text-shadow": "none",
+        "text-transform": "uppercase",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "zone-cond-ic",
+      "text": "🌧️",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "14px",
+        "font-weight": "600",
+        "line-height": "normal",
+        "letter-spacing": "normal",
+        "color": "rgb(154, 163, 187)",
+        "text-shadow": "none",
+        "text-transform": "uppercase",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "cls": "zone-pct",
+      "text": "6%",
+      "style": {
+        "font-synthesis": "none",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "font-size": "14px",
+        "font-weight": "700",
+        "line-height": "14px",
+        "letter-spacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "text-shadow": "none",
+        "text-transform": "none",
+        "opacity": "1",
+        "background-color": "rgba(0, 0, 0, 0.6)"
+      }
+    }
+  ],
+  "shellHtml": {
+    ".topbar": "<header class=\"topbar\" id=\"topbar\">\n      <button class=\"tb-prof\" id=\"trainer-btn\" title=\"Trainer Card\">\n        <span class=\"tr-face side-av\" data-frame=\"base\"><span class=\"tr-win\"><img src=\"assets/trainers/still/red.png\" alt=\"\"></span><i class=\"fr\"></i></span>\n        <span class=\"tb-who\"><b><span class=\"side-name\">Red</span><small class=\"tag side-tag\">#3841</small></b><small><span class=\"tb-dexl\">Pokédex </span><em class=\"side-dex\">0 / 151</em></small></span>\n      <span class=\"tc-new\">NEW</span></button>\n      <div class=\"side-wallet\"><div class=\"side-money\" title=\"Pokédollars\"><small class=\"wallet-reg\" hidden=\"\"></small><b><span id=\"money\">3,000</span> ₽</b></div><div class=\"side-money tb-cur\" data-cur=\"coin\" title=\"Coins\"><img src=\"assets/ui/coin-case.png\" alt=\"\"><b>0</b></div><div class=\"side-money tb-cur\" data-cur=\"bp\" hidden=\"\" title=\"Battle Points\"><img src=\"assets/items/point-card.png\" alt=\"\"><b>0</b></div><div class=\"side-money tb-cur\" data-cur=\"shard\" hidden=\"\" title=\"Shards\"><img src=\"assets/items/event-shard.png\" alt=\"\"><b>0</b></div></div>\n      <span class=\"tb-sep\"></span>\n      <div class=\"tb-acts\"><span class=\"tb-online\" id=\"tb-online\" hidden=\"\"></span><button class=\"tb-save\" id=\"save-btn\" title=\"Sign in (Options) to save your game online. It stays saved on this device.\" aria-label=\"Save\" data-state=\"off\"><img src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMiAxMiIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPgogIDwhLS0gU2F2ZSBidXR0b24gKHRvcCBiYXIpOiBhIDEyIHB4IGZsb3BweSBkaXNrLCBkcmF3biB4MiAtLT4KICA8cGF0aCBmaWxsPSIjMWIxYjIyIiBkPSJNMCAwaDExdjFoMXYxMUgweiIvPgogIDxwYXRoIGZpbGw9IiMzZDZmZDgiIGQ9Ik0xIDFoOXYxaDF2OUgxeiIvPgogIDxwYXRoIGZpbGw9IiM2Zjk3ZWEiIGQ9Ik0xIDFoMXYxMEgxeiIvPgogIDxwYXRoIGZpbGw9IiNjOGNjZDYiIGQ9Ik0zIDFoNXY0SDN6Ii8+CiAgPHBhdGggZmlsbD0iIzFiMWIyMiIgZD0iTTYgMmgxdjJINnoiLz4KICA8cGF0aCBmaWxsPSIjZjRmNWY4IiBkPSJNMiA2aDh2NUgyeiIvPgogIDxwYXRoIGZpbGw9IiNiOGJkYzkiIGQ9Ik0zIDdoNnYxSDN6TTMgOWg2djFIM3oiLz4KPC9zdmc+Cg==\" alt=\"\"><span class=\"l\">Save</span><i class=\"dot\" aria-hidden=\"true\"></i></button><button class=\"side-opt side-gear\" id=\"options-btn\" title=\"Options\" aria-label=\"Options\">⚙<span class=\"new\" aria-hidden=\"true\"></span></button><button class=\"side-opt side-adm\" id=\"admin-btn\" title=\"Mode admin\" hidden=\"\"><img class=\"pn-ic\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA9klEQVRYhe2VsQ2DMBBFPQrzZAzKrOEVGIGSMi2lR3BLSUmZ1tE/5aOLZYgUO6bxSU9IAe4/HyYY06pVq1YZ1XVdAJcFh+cSts2FaiI6mKyDCWExcvybyFlwimIiqeAdFabDIdb3NyFL5DD4DQKOgp1zsjfANA2/SeAma+8CQ9FYmgcvMJBYaz/C9SSyBAAaMViTmg5EtFgRgXWed44EOCFQVABNGD76cQcrxTOOf+e5IgLeP6QJG+tVAj2ZlFyWAMIJd/eZACVwLcJJ1quoRbAq7vSUAEeug4v+IcUi8W4vHvxNBMSjrvpRosDln+Xqwa1atSpZL9eGg7iwhOzlAAAAAElFTkSuQmCC\" alt=\"Mode admin\"></button></div>\n    </header>",
+    ".side": "<aside class=\"side\" id=\"side\">\n      <button class=\"adv-trigger side-chap\" id=\"side-chapter\" title=\"Choose an adventure\" style=\"--c: #9a8b6a;\"><span class=\"side-chap-top\"><span class=\"ac-bdg\"><span class=\"pbadge \" style=\"--z:2;background-image:url(assets/badges/frlg-1.png);background-position:calc(-16px * var(--z) * 0) 0\"></span></span>\n      <span class=\"ac-t\"><small>Kanto · Chapter 1</small><b>Boulder Badge</b></span><span class=\"ac-car\">▾</span></span>\n      <span class=\"side-gauge\"><i style=\"width:0%\"></i></span>\n      <span class=\"side-chap-foot\"><span>Step 1 / 18 · <b>0 %</b></span><span>Lv. 14–20</span></span></button>\n      <nav class=\"side-nav\" id=\"tabs\">\n        <button data-screen=\"adventure\" class=\"active\"><span class=\"ic\"><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAyUlEQVRYw+2WuxHDIBAFVQptqAXCC90KIS04VHitECpUShmkz4mRTxbybw489vBmNt7VdxiGvr6+X5wxBiWaiXEei1QNeSSWxNOoH7HKlystIzbyvOV5gFrEVwN2z/2NR6AS8eqLdyT/j4DJfi6frEKAJdpEWKKVI3GWWyKdAAlzAAAwB1iiolSi8iU4529XLXYvkzjn9f4DcU4AAOf87g6UxHFOYA66f0MZkYlzKqIqlxHM4VCaxVXkMiKHlGh+Lmh+IOnr66uxC/l3fuTHPGsLAAAAAElFTkSuQmCC\" alt=\"\"></span><span class=\"l\">Adventure</span></button>\n        <button data-screen=\"map\"><span class=\"ic\"><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACsUlEQVR4Ae1WK3TiUBAd9qygLnKzikjqyKquRLKuXVXWIcGBa2XXgWslMlXbukVG4gquyLiCA0ccnTthch4hIXTpnhqGQzLve+/M3PdOCqVSiT7SPn0kOLCPBI4Z+PwGEa6MuQXDP8jdtwQrt16n/t9n8ofPADTJHERg7wy0zx7JWYypdV9RQCVxUDb2IbDqNk8UVN7OTS162/fkNywlgr43k9mHAM0mRA7/WosKWdU7mk8vhQAenb4r/oj8LDJKMJVcngZWNWcRg8FxqUoOR5409Ff7C2p6DdEKjwNYtLNLN3kE6NSx6azs0G+Ofl6ex7ggAVAYosc/4MwMgimNFj0h0XkIZLwY/DRJSZ8+dhHYih6LAFQutnV9DAxwtUnYE9d/vKbb2piCeUDF4FsqiZ0aSEavqXctJsCVGTGQCYxxkHOtF5qEm8IFI5BIWhYBUT7Ep3ZhzzhaiqMHCZfaNCr2GCyKuP7lRaYDHNFfWWMaDgOyy9Eu9dYSzoYYM0uAReeNqPbNyytJNQAADACN8CTkFHP6MWb2R5BE/mBKUyMQ7dd3GoGVd7udPhOgXFxyJpYiNmgCBuGhD6bR9wdDaSOTadFjMI0Ahc4T2e4TtQYVqp7f0GT2i7zZVwFQYLQRPQzlgfr/xdI0UGj8OJXziw0B6BnKB7DUei1C+Ojj08rW3YoeQu7627XHbFgaAfQXRp4nJJgMNy1yH665xpzKda1VhKi7EOJZqgv7O/ENYcsNis12WSHno9S8RtUnvWCSG5vnHmMQX+cuO3rMycoAxmDmkYn97oWTSSZ0/hDNo/Ouxy/aKv2Zl4H0VZu9Qkazgizg2OLSyVK+ufw9COh+QgQfLjCQiPSzkUWdG7/fkwA2jUuzRojLFiMmnDwNJKbnNnMBkzukXkTJSf+zfSRwzMArIiAgOotmDIgAAAAASUVORK5CYII=\" alt=\"\"></span><span class=\"l\" style=\"font-size: 21.8px;\">Progress</span></button>\n        <button data-screen=\"team\"><span class=\"ic\"><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABwklEQVRYw+2WQUsCQRTH/SqChzz2VTzuXRI8Bn2CyMihOnjoC4S3CG0zg4IOWR0UQtgO1YoZ7cFlB0mY42veW2fZ1rW0poJY4YfsODv/37ydWScFAKm/JJUIJAJzdZp8wm3ZTBaifHbPtwSiwUIIGDUtGJ23CTHgUyLaBMLhfOgQGI4STr4IYggkgHDOp6qhRQAHdQYOeK5LwVwGjy/kzDnQt7tSoHbP9cDu2XNLfFkAg1FCQW0TAUSrAA7Wf7Bl6TkJBBIR/N+8haqwkACiBGbjh2sXYK8CKrfdYHCsRhQUtO8tYnUoYDmT1iewv81IwHDHJKAqEiUnd8Je7wlyJaZXAEPZ5gasbzE4vLwGQ84wTJELWGt3qQ/SOG7ofQSq9C25E1CiXCq9g8k2RPXTLtB/tBfi/wpgeY36Mxi1PpGv2YS6/j2ByeIrdF6gKLcgXf+kQPOk6S+wOwuMA8uXiEEtwrLcCdp3AUrUbiySUEFRsA9ydmrqFehctaCyu0Mh5pEZBClM0yTofSG3o9ZHgKTlWw0lVEDc7FmZBYLa/47DpyGcXTTccRyoVquxxzOtR7JZ58Hsks9H9yXH8kQgEYjjDXdN6CIjGpLVAAAAAElFTkSuQmCC\" alt=\"\"></span><span class=\"l\" style=\"font-size: 21.7px;\">Team/PC</span></button>\n        <button data-screen=\"pokedex\"><span class=\"ic\"><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABtElEQVR4nO2VPUvDUBSGT6IIIlj8Ilu5IhSROkqto1Un5y4dHKSTIOju5A8QBKfi4OBS/AV2EoQqdrOUUhBCJ4NfVBRB1Mp721uS6k2aXJzMAyEhh+R9zuXkhigk5L+jqb6AMdaU1UzT1P5UgDHWvEotEU3PkHWU5/eMtXSnPnew7ymhK4VvbPJwqlbISMSpcVrktZNSiZ9Rd1shoCmFVyvOAmRs1DJblFmYdF0FLWh4ulim+TeLZgf6aXl8wiGBYBDbyZJ1WabVl1uphBY0HEAAXAwalP18cIrYqO3mpCuhq4RHhyP8ANfvH5R++qLC/Z2fnkhX6VwgZECub8whgu4jK8ngAswjvFtEABERbtVvggkwH+Hd5JPxTvj66JB0CHWv8ML5Wecehs0NUUc4NiavcKmA/TvHZGPC7SG/idSfG77DpQKAf8vtjQUS+RH9h4gIDdK5p0AEk1ut8EFyExES24sp3+GuAngRdjE3EeyCQTsXaLIC5uDw8ZVfG9Gp1jkR5yKx473Wf6C97fYy7b4FgPiTyUSASjjo6QGZCFAJ71lAJgJUwn0LdIsAlfCQkBCswDe/MhmAnRUJdgAAAABJRU5ErkJggg==\" alt=\"\"></span><span class=\"l\" style=\"font-size: 21.7px;\">Pokédex</span></button>\n        <div class=\"nav-grp\" data-grp=\"activities\">\n          <button class=\"nav-grp-h\" aria-expanded=\"false\" aria-controls=\"nav-grp-activities\"><span class=\"ic\"><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABgUlEQVR4nO2WL2zCQBTGvxJEJcjKypOHRCI3B24WCQ47ubnhQCKZA7fKys618hznVsnc6rq8R9t0W4BrIVuW9JdcXvv65/vuvbumQENDQ8MFSClTGn8mvtulPH7diMzE38Y36WLxcpERq4647wf48JdFLpEzjt1uwnEw6HOMosi6qgEpZbrZhNBaw36eHkTkBMNoia2cQAjBOdd1OY5GvbNGrKoz3+9tON1VkY+fXmH3BJJQcSxXpVyRYybaVWYeBlP0JBAEpYt9G0oLiL6G2PpFWneG0BpQSp18d6tK2Uk8jA55OqZBCNfjYzV0oQFuB0Hiq9X9yRa0TMVNibK1YCJOWCY9L0jmcJwO4vj9y72UIzhvz+B5npE40T631ezSNstFcsEyuThVy1T8qAFivaYFJbic4vGWc+puwVHr+c8H7BmUMp+5UQsAYDx+4HM2ku393EgZ054bGzhnhJZlkhmpK05U+hB9N5J/DadhXEu8koFjRurO/H//CzQ0NOCKfAKxwe34x3A2rAAAAABJRU5ErkJggg==\" alt=\"\"></span><span class=\"l\" style=\"font-size: 21.8px;\">Activities</span><span class=\"nav-chev\" aria-hidden=\"true\"></span></button>\n          <div class=\"nav-grp-in\" id=\"nav-grp-activities\" inert=\"\"><div>\n            <b class=\"nav-grp-t\">Activities</b>\n            <button data-screen=\"pension\"><span class=\"ic\"><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAw0lEQVRYw+2VvQ2DMBSEGcWrZA3WYAzalBkhZVpKyqxBmRUcTvDQYT0ljc9RpHfSSciF73s/yF0XCoVC/6qUUmY3D8+vx+ZdzSAQNMxjnpbpBIBvOYSFm48urAYQzqQQuNyCjg7sNigZwGnujrkzEohvANIx4ML5PnwM5bPlea0LYQDWYp6/t5ASgHEFuNx6F6IMB2x1AISzvaoRbJbsQQmBUA62Lsn+Ag7najlcBsDL6FlavfcKlgDNX8WfPsehUKim3sl5viRG5JaPAAAAAElFTkSuQmCC\" alt=\"\"></span>",
+    ".tl-rail": "<div class=\"tl-rail\"><span class=\"tl-zone\" id=\"tl-zone\">Professor Oak's Lab</span><div class=\"timeline\" id=\"timeline\" data-key=\"0||gift,wild,wild,wild,heal,wild,wild,wild,trainer,wild,trainer,wild,wild,item,heal,item,trainer,gym\"><span class=\"tl-node misc current\" title=\"Professor Oak's Lab · Gift\">?</span><i class=\"tl-link\"></i><span class=\"tl-node wild \" title=\"Route 1 · Wild Pokémon\"><img class=\"tl-grass\" src=\"assets/ui/tallgrass-icon.png\" alt=\"\"></span><i class=\"tl-link\"></i><span class=\"tl-node wild \" title=\"Route 1 · Wild Pokémon\"><img class=\"tl-grass\" src=\"assets/ui/tallgrass-icon.png\" alt=\"\"></span><i class=\"tl-link\"></i><span class=\"tl-node wild \" title=\"Route 1 · Wild Pokémon\"><img class=\"tl-grass\" src=\"assets/ui/tallgrass-icon.png\" alt=\"\"></span><i class=\"tl-link\"></i><span class=\"tl-node heal \" title=\"Viridian City · Pokémon Center\"><img src=\"assets/ui/pokecenter.png\" alt=\"\"></span><i class=\"tl-link\"></i><span class=\"tl-node wild \" title=\"Route 2 · Wild Pokémon\"><img class=\"tl-grass\" src=\"assets/ui/tallgrass-icon.png\" alt=\"\"></span><i class=\"tl-link\"></i><span class=\"tl-node wild \" title=\"Route 2 · Wild Pokémon\"><img class=\"tl-grass\" src=\"assets/ui/tallgrass-icon.png\" alt=\"\"></span><i class=\"tl-link\"></i><span class=\"tl-node wild \" title=\"Viridian Forest · Wild Pokémon\"><img class=\"tl-grass\" src=\"assets/ui/tallgrass-icon.png\" alt=\"\"></span><i class=\"tl-link\"></i><span class=\"tl-node fight \" title=\"Viridian Forest · Trainer\"></span><i class=\"tl-link\"></i><span class=\"tl-node wild \" title=\"Viridian Forest · Wild Pokémon\"><img class=\"tl-grass\" src=\"assets/ui/tallgrass-icon.png\" alt=\"\"></span><i class=\"tl-link\"></i><span class=\"tl-node fight \" title=\"Viridian Forest · Trainer\"></span><i class=\"tl-link\"></i><span class=\"tl-node wild \" title=\"Viridian Forest · Wild Pokémon\"><img class=\"tl-grass\" src=\"assets/ui/tallgrass-icon.png\" alt=\"\"></span><i class=\"tl-link\"></i><span class=\"tl-node wild \" title=\"Viridian Forest · Wild Pokémon\"><img class=\"tl-grass\" src=\"assets/ui/tallgrass-icon.png\" alt=\"\"></span><i class=\"tl-link\"></i><span class=\"tl-node misc \" title=\"Viridian Forest · Item\">?</span><i class=\"tl-link\"></i><span class=\"tl-node heal \" title=\"Pewter City · Pokémon Center\"><img src=\"assets/ui/pokecenter.png\" alt=\"\"></span><i class=\"tl-link\"></i><span class=\"tl-node misc \" title=\"Pewter Museum · Item\">?</span><i class=\"tl-link\"></i><span class=\"tl-node fight \" title=\"Pewter Gym · Trainer\"></span><i class=\"tl-link\"></i><span class=\"tl-node gym \" title=\"Pewter Gym · Gym — Brock\"><span class=\"pbadge \" style=\"--z:3;background-image:url(assets/badges/frlg-1.png);background-position:calc(-16px * var(--z) * 0) 0\"></span></span><b class=\"tl-cursor\" data-x=\"30\" style=\"left: 30px;\"></b></div><b class=\"tl-count\" id=\"tl-count\">1/18</b></div>",
+    ".battle-log": "<div class=\"battle-log\" id=\"battle-log\"></div>",
+    ".zone-head": "<div class=\"zone-head foldable\" role=\"button\" tabindex=\"0\" aria-expanded=\"true\"><b>Found here</b><button type=\"button\" class=\"info-tip\" aria-label=\"Info\">i<span class=\"bag-tip info-tip-box\" role=\"tooltip\"><b>Found here</b><p>The zone's wild Pokémon: the % is their share of encounters, \"???\" the ones you've never seen. Some only show up at a certain time, weather or day. Your team throws a Poké Ball on its own at every species you're missing.</p></span></button><span class=\"muted\">Route 1</span>\n        <span class=\"zone-count \">0/3</span><span class=\"fold\" aria-hidden=\"true\">▾</span></div>",
+    ".scene-bar": "<div class=\"scene-bar\" id=\"scene-bar\"><span class=\"sb-pill\" title=\"Day 15:24 · Indoors\"><span data-cond=\"day\">☀️</span><span class=\"sb-clock\">15:24</span><span class=\"sb-sep\"></span><span>🏠</span></span></div>"
+  }
+}

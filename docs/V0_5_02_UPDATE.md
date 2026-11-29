@@ -1,5 +1,7 @@
 # Đối chiếu changelog v0.5.02 — 16/11/2026
 
+**Lưu ý 19/11/2026:** đây là báo cáo lịch sử cho build b05. [Đợt learnset Kanto mới](KANTO_LEARNSETS_2026_11_19_REVIEW.md) dùng snapshot663564f3c2, đã thay dữ liệu/cách chọn chiêu production và drawer; quy tắc cấp/recharge bên dưới không còn là kỳ vọng kiểm tra cho nguồn mới. Engine/catalog vẫn pin riêng.
+
 Nguồn: changelog người dùng cung cấp, khớp [bản English đã lưu](live-update-2026-11-16/changelog-latest.json). Snapshot v0.5.02 BUILD `b05c8cc201`, app `c0081498f2`; [manifest/hash nguồn](live-update-2026-11-16/manifest.json). Tái sử dụng snapshot đã tải, không tải lại bundle/asset. Đây là trạng thái từng mục, không phải tuyên bố toàn bộ clone đã lên v0.5.02.
 
 ## Phạm vi áp dụng

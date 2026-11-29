@@ -1,0 +1,36 @@
+{
+  "build": "663564f3c2",
+  "cssSha256": "fba7bd13f9a9668e3f91affd6bf6531a1c8c641eef8a71d0179af21374ac9e33",
+  "appSha256": "c2b61ea28c0335d02aa8b394c7d25d289e64f70ea4d272907221f12a81ba207b",
+  "nativeMarkup": "class=\"btn small outline dc-shiny${h?\" on\":\"\"}\" title=\"${e(\"Version chromatique\")}\" aria-label=\"${e(\"Version chromatique\")}\" aria-pressed=\"${h}\">${a.UI.shinyIc()}</button>`);V.onclick=()=>{h=!h,s(\".art\",le)?.replaceWith(y(a.UI.artImg(oe,h,{cls:\"spr\",center:!0}))),V.classList.toggle(\"on\",h),V.setAttribute(\"aria-pressed\",h),Ie()},le.appendChild(V)}if(z.S.dex[o",
+  "nativeRules": [
+    ".dc-hero .dc-shiny{position:absolute;z-index:2;right:var(--s2);bottom:var(--s2);width:32px;height:32px;min-height:0;padding:0;background:var(--panel-2)}",
+    ".dc-hero .dc-shiny .shiny-mk{width:18px;height:18px;vertical-align:0;opacity:.5;filter:grayscale(.6);transition:opacity var(--ease),filter var(--ease)}",
+    ".dc-hero .dc-shiny:hover .shiny-mk{opacity:.85;filter:none}",
+    ".dc-hero .dc-shiny.on{border-color:var(--yellow);background:color-mix(in srgb,var(--yellow) 12%,var(--panel-2))}",
+    ".dc-hero .dc-shiny.on .shiny-mk{opacity:1;filter:none}",
+    ".px :is(.btn.ghost,.btn.outline,.mp-go.ghost):not(#_){--bc: var(--panel-2);color:var(--text);text-shadow:none;--b-hi: oklch(from var(--panel-2) min( calc(l + .06) , .99) c h);--b-lo: oklch(from var(--panel-2) calc(l - .12) c h);--sh: rgba(0, 0, 0, .9)}",
+    ".px :is(.btn.ghost,.btn.outline,.mp-go.ghost):not(#_){--b-hi: color-mix(in srgb, var(--panel-2) 92%, #fff);--b-lo: color-mix(in srgb, var(--panel-2) 72%, #000);--sh: rgba(0, 0, 0, .9)}"
+  ],
+  "tailwindUtility": [
+    ".outline{outline-style:solid}"
+  ],
+  "pixelOutlineDefinitions": [
+    {
+      "selector": ".px,.px .px-grid",
+      "polygon": "polygon(evenodd, -48px -48px, -2px -2px, calc(3 * var(--u)) -2px, calc(3 * var(--u)) var(--u), var(--u) var(--u), var(--u) calc(2 * var(--u)), var(--u) calc(2 * var(--u)), var(--u) calc(3 * var(--u)), -2px calc(3 * var(--u)), -2px -2px, -48px -48px, calc(100% + 48px) -48px, calc(100% + 2px) -2px, calc(100% - calc(3 * var(--u))) -2px, calc(100% - calc(3 * var(--u))) var(--u), calc(100% - var(--u)) var(--u), calc(100% - var(--u)) calc(2 * var(--u)), calc(100% - var(--u)) calc(2 * var(--u)), calc(100% - var(--u)) calc(3 * var(--u)), calc(100% + 2px) calc(3 * var(--u)), calc(100% + 2px) -2px, calc(100% + 48px) -48px, calc(100% + 48px) calc(100% + 48px) , calc(100% + 2px) calc(100% + 2px) , calc(100% - calc(3 * var(--u))) calc(100% + 2px) , calc(100% - calc(3 * var(--u))) calc(100% - var(--u)), calc(100% - var(--u)) calc(100% - var(--u)), calc(100% - var(--u)) calc(100% - calc(2 * var(--u))), calc(100% - var(--u)) calc(100% - calc(2 * var(--u))), calc(100% - var(--u)) calc(100% - calc(3 * var(--u))), calc(100% + 2px) calc(100% - calc(3 * var(--u))), calc(100% + 2px) calc(100% + 2px) , calc(100% + 48px) calc(100% + 48px) , -48px calc(100% + 48px) , -2px calc(100% + 2px) , calc(3 * var(--u)) calc(100% + 2px) , calc(3 * var(--u)) calc(100% - var(--u)), var(--u) calc(100% - var(--u)), var(--u) calc(100% - calc(2 * var(--u))), var(--u) calc(100% - calc(2 * var(--u))), var(--u) calc(100% - calc(3 * var(--u))), -2px calc(100% - calc(3 * var(--u))), -2px calc(100% + 2px) , -48px calc(100% + 48px) )"
+    },
+    {
+      "rule": ".px :is(.btn.ghost,.btn.outline,.mp-go.ghost):not(#_){--bc: var(--panel-2);color:var(--text);text-shadow:none;--b-hi: oklch(from var(--panel-2) min( calc(l + .06) , .99) c h);--b-lo: oklch(from var(--panel-2) calc(l - .12) c h);--sh: rgba(0, 0, 0, .9)}",
+      "condition": null
+    },
+    {
+      "rule": ".px .btn.outline:not(#_){--bc: var(--panel)}",
+      "condition": null
+    },
+    {
+      "rule": ".px :is(.btn.ghost,.btn.outline,.mp-go.ghost):not(#_){--b-hi: color-mix(in srgb, var(--panel-2) 92%, #fff);--b-lo: color-mix(in srgb, var(--panel-2) 72%, #000);--sh: rgba(0, 0, 0, .9)}",
+      "condition": "not (color: oklch(from red min(calc(l + .1),.97) calc(c*1.1) calc(h + 8) / .5))"
+    }
+  ]
+}

@@ -27,6 +27,7 @@ for(const width of [1440,390,320])test(`Buddy inspect matches native sections an
  await expect(dialog.locator('.buddy-sum')).toContainText('Buddy · +30% battle EXP · EXP bonus every 5 KOs');
  await expect(dialog.getByRole('button',{name:'Use exp-candy-s',exact:true})).toBeDisabled();
  await expect(dialog.locator('.dc-bud-gauge')).toHaveAttribute('aria-label','Buddy 2 of 5 KOs');
+ await dialog.evaluate(el=>Promise.all(el.getAnimations().filter(a=>a.effect?.getTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{}))));
  const box=await dialog.boundingBox();expect(box!.x).toBeGreaterThanOrEqual(0);expect(box!.x+box!.width).toBeLessThanOrEqual(width);
  expect(box!.width).toBe(nativeGeometry[width].width);
  if(width===1440)await expect(dialog.locator('.dc-head h2')).toHaveCSS('font-size','28px');

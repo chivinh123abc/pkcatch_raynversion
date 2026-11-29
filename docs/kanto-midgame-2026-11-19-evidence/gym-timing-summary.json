@@ -1,0 +1,89 @@
+[
+  {
+    "boss": "surge",
+    "speed": 1,
+    "attacks": 13,
+    "betweenFirstAndLastAttackMs": 27746,
+    "stages": [
+      "intro",
+      "sendout",
+      "sendout",
+      "sendout",
+      "victory"
+    ],
+    "money": 189994
+  },
+  {
+    "boss": "surge",
+    "speed": 2,
+    "attacks": 13,
+    "betweenFirstAndLastAttackMs": 14395,
+    "stages": [
+      "intro",
+      "sendout",
+      "sendout",
+      "sendout",
+      "victory"
+    ],
+    "money": 189994
+  },
+  {
+    "boss": "surge",
+    "speed": 3,
+    "attacks": 13,
+    "betweenFirstAndLastAttackMs": 11673,
+    "stages": [
+      "intro",
+      "sendout",
+      "sendout",
+      "sendout",
+      "victory"
+    ],
+    "money": 189994
+  },
+  {
+    "boss": "erika",
+    "speed": 1,
+    "attacks": 30,
+    "betweenFirstAndLastAttackMs": 61583,
+    "stages": [
+      "intro",
+      "sendout",
+      "sendout",
+      "sendout",
+      "sendout",
+      "victory"
+    ],
+    "money": 304249
+  },
+  {
+    "boss": "erika",
+    "speed": 2,
+    "attacks": 30,
+    "betweenFirstAndLastAttackMs": 31460,
+    "stages": [
+      "intro",
+      "sendout",
+      "sendout",
+      "sendout",
+      "sendout",
+      "victory"
+    ],
+    "money": 304249
+  },
+  {
+    "boss": "erika",
+    "speed": 3,
+    "attacks": 30,
+    "betweenFirstAndLastAttackMs": 25624,
+    "stages": [
+      "intro",
+      "sendout",
+      "sendout",
+      "sendout",
+      "sendout",
+      "victory"
+    ],
+    "money": 304249
+  }
+]

@@ -1,0 +1,258 @@
+{
+  "starter": 4,
+  "speed": 2,
+  "seed": 42,
+  "complete": false,
+  "ticks": 240000,
+  "virtualMs": 25692200,
+  "heals": 896,
+  "whiteouts": 449,
+  "milestones": [
+    {
+      "chapter": "kanto-2",
+      "at": 1800001692200,
+      "cap": 24,
+      "badges": [
+        "boulder-badge"
+      ],
+      "team": [
+        {
+          "id": 25,
+          "level": 24
+        },
+        {
+          "id": 2,
+          "level": 24
+        },
+        {
+          "id": 70,
+          "level": 24
+        },
+        {
+          "id": 20,
+          "level": 24
+        },
+        {
+          "id": 22,
+          "level": 24
+        },
+        {
+          "id": 12,
+          "level": 24
+        }
+      ]
+    },
+    {
+      "chapter": "kanto-3",
+      "at": 1800001709500,
+      "cap": 30,
+      "badges": [
+        "boulder-badge",
+        "cascade-badge"
+      ],
+      "team": [
+        {
+          "id": 25,
+          "level": 24
+        },
+        {
+          "id": 2,
+          "level": 24
+        },
+        {
+          "id": 70,
+          "level": 24
+        },
+        {
+          "id": 20,
+          "level": 24
+        },
+        {
+          "id": 22,
+          "level": 24
+        },
+        {
+          "id": 12,
+          "level": 24
+        }
+      ]
+    }
+  ],
+  "captures": [
+    69,
+    56,
+    43,
+    52,
+    96,
+    104
+  ],
+  "evolutions": [
+    {
+      "from": 74,
+      "to": 75,
+      "level": 25
+    },
+    {
+      "from": 50,
+      "to": 51,
+      "level": 26
+    }
+  ],
+  "rosterChanges": [
+    {
+      "chapter": "kanto-3",
+      "step": 12,
+      "party": [
+        {
+          "id": 50,
+          "level": 11
+        },
+        {
+          "id": 74,
+          "level": 24
+        },
+        {
+          "id": 70,
+          "level": 24
+        },
+        {
+          "id": 2,
+          "level": 24
+        },
+        {
+          "id": 20,
+          "level": 24
+        },
+        {
+          "id": 22,
+          "level": 24
+        }
+      ]
+    },
+    {
+      "chapter": "kanto-3",
+      "step": 27,
+      "party": [
+        {
+          "id": 51,
+          "level": 27
+        },
+        {
+          "id": 50,
+          "level": 28
+        },
+        {
+          "id": 75,
+          "level": 30
+        },
+        {
+          "id": 70,
+          "level": 30
+        },
+        {
+          "id": 2,
+          "level": 30
+        },
+        {
+          "id": 20,
+          "level": 30
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    "kanto-2:badge",
+    "kanto-3:grass",
+    "kanto-3:red",
+    "kanto-3:question",
+    "kanto-3:center"
+  ],
+  "moves": {
+    "psywave": 56,
+    "magical-leaf": 534,
+    "confusion": 45,
+    "water-pulse": 9,
+    "electro-ball": 9,
+    "bug-bite": 3,
+    "trailblaze": 109,
+    "crunch": 131,
+    "take-down": 3426,
+    "covet": 1276,
+    "aerial-ace": 217,
+    "swift": 512,
+    "acid-spray": 6699,
+    "icicle-spear": 927,
+    "ice-fang": 5066,
+    "water-gun": 152,
+    "acid": 568,
+    "horn-attack": 3,
+    "rollout": 5,
+    "low-kick": 6,
+    "pluck": 937,
+    "rock-tomb": 1474,
+    "brine": 981,
+    "bubble-beam": 1,
+    "magnitude": 3955,
+    "grassy-glide": 5034,
+    "poison-jab": 7,
+    "tackle": 307,
+    "peck": 216,
+    "venoshock": 4359,
+    "slam": 15,
+    "scratch": 7,
+    "fury-swipes": 1314,
+    "psybeam": 492,
+    "bite": 8,
+    "stomping-tantrum": 71
+  },
+  "state": {
+    "chapter": "kanto-3",
+    "step": 9,
+    "node": "red",
+    "phase": "attack",
+    "log": "Ivysaur used Venoshock!",
+    "cap": 30,
+    "badges": [
+      "boulder-badge",
+      "cascade-badge"
+    ],
+    "completed": [
+      "kanto-1",
+      "kanto-2"
+    ],
+    "team": [
+      {
+        "id": 51,
+        "level": 30,
+        "hp": 97
+      },
+      {
+        "id": 50,
+        "level": 30,
+        "hp": 73
+      },
+      {
+        "id": 75,
+        "level": 30,
+        "hp": 92
+      },
+      {
+        "id": 70,
+        "level": 30,
+        "hp": 0
+      },
+      {
+        "id": 2,
+        "level": 30,
+        "hp": 91
+      },
+      {
+        "id": 20,
+        "level": 30,
+        "hp": 116
+      }
+    ],
+    "pcCount": 38
+  },
+  "watchdogs": []
+}

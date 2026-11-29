@@ -1,0 +1,223 @@
+{
+  "starter": 1,
+  "speed": 3,
+  "seed": 42,
+  "complete": false,
+  "ticks": 240000,
+  "virtualMs": 24000000,
+  "heals": 1072,
+  "whiteouts": 532,
+  "milestones": [
+    {
+      "chapter": "kanto-1",
+      "at": 1800000000000,
+      "cap": 20,
+      "badges": [],
+      "team": [
+        {
+          "id": 1,
+          "level": 5
+        }
+      ]
+    },
+    {
+      "chapter": "kanto-2",
+      "at": 1800000258000,
+      "cap": 24,
+      "badges": [
+        "boulder-badge"
+      ],
+      "team": [
+        {
+          "id": 2,
+          "level": 17
+        },
+        {
+          "id": 20,
+          "level": 20
+        },
+        {
+          "id": 17,
+          "level": 20
+        },
+        {
+          "id": 11,
+          "level": 12
+        },
+        {
+          "id": 15,
+          "level": 13
+        },
+        {
+          "id": 14,
+          "level": 18
+        }
+      ]
+    }
+  ],
+  "captures": [
+    19,
+    16,
+    10,
+    13,
+    25,
+    12,
+    21,
+    129,
+    41,
+    74,
+    22,
+    46,
+    23,
+    27,
+    118,
+    35,
+    69,
+    39,
+    63,
+    54,
+    64,
+    70,
+    43,
+    48,
+    44,
+    5
+  ],
+  "evolutions": [
+    {
+      "from": 10,
+      "to": 11,
+      "level": 7
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "level": 7
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "level": 18
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "level": 10
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "level": 17
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "level": 16
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "level": 20
+    }
+  ],
+  "nodes": [
+    "kanto-1:grass",
+    "kanto-1:question",
+    "kanto-1:center",
+    "kanto-1:red",
+    "kanto-1:badge",
+    "kanto-2:grass",
+    "kanto-2:red",
+    "kanto-2:gift",
+    "kanto-2:center",
+    "kanto-2:question",
+    "kanto-2:badge"
+  ],
+  "moves": {
+    "tackle": 257,
+    "vine-whip": 12,
+    "bug-bite": 2608,
+    "gust": 52,
+    "poison-sting": 8,
+    "rollout": 29,
+    "scratch": 49,
+    "razor-leaf": 72,
+    "bulldoze": 28,
+    "bite": 14,
+    "swift": 118,
+    "cut": 9,
+    "quick-attack": 10,
+    "confusion": 874,
+    "twineedle": 1,
+    "rock-tomb": 28,
+    "take-down": 11427,
+    "pluck": 5205,
+    "magnitude": 57,
+    "wing-attack": 857,
+    "aerial-ace": 237,
+    "crunch": 2045,
+    "poison-tail": 150,
+    "fury-attack": 215,
+    "magical-leaf": 6185,
+    "acid-spray": 891,
+    "stored-power": 160,
+    "ice-fang": 5291,
+    "psybeam": 2090,
+    "peck": 339,
+    "venoshock": 448,
+    "psywave": 240,
+    "mud-shot": 9,
+    "water-pulse": 64,
+    "acid": 317,
+    "ember": 4,
+    "bubble-beam": 3
+  },
+  "state": {
+    "chapter": "kanto-2",
+    "step": 17,
+    "node": "red",
+    "phase": "intro",
+    "log": "Beauty Lina wants to battle! Beauty Lina sends out Sandshrew!",
+    "cap": 24,
+    "badges": [
+      "boulder-badge"
+    ],
+    "completed": [
+      "kanto-1"
+    ],
+    "team": [
+      {
+        "id": 2,
+        "level": 24,
+        "hp": 88
+      },
+      {
+        "id": 20,
+        "level": 24,
+        "hp": 11
+      },
+      {
+        "id": 17,
+        "level": 24,
+        "hp": 0
+      },
+      {
+        "id": 11,
+        "level": 24,
+        "hp": 86
+      },
+      {
+        "id": 15,
+        "level": 24,
+        "hp": 97
+      },
+      {
+        "id": 14,
+        "level": 24,
+        "hp": 82
+      }
+    ],
+    "pcCount": 27
+  },
+  "watchdogs": []
+}

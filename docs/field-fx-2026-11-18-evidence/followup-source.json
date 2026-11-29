@@ -1,0 +1,10 @@
+{
+  "engineFile": "src/utils/captureFxEngine.ts",
+  "engineSha256": "f15925aa188419a08e412442d965d62b53c963e7a98de893426d39b0f51c106d",
+  "failureRunOff": "ill:\"forwards\"}),await f(L),await fe(me,[{transform:J+\"scale(1)\"},{transform:J+\"scale(1.25,.75)\",offset:.6},{transform:J+\"scale(1.2,.8)\"}],160,{fill:\"forwards\",easing:\"ease-out\"}),await je.runOff(me,1,(Je,ct)=>fe(me,[{transform:J+\"scale(1.2,.8)\"},{transform:`translateX(${Je*.15}px) ${J}scale(1.4,.85)`,offset:.2},{transform:`translateX(${Je}px) ${J}scale(1.6,.8)`}],ct,{fill:\"forwards\",easing:\"cubic-bezier(.5,0,.9,.6)\"}),Ie(340)),await f(Ie(300))}return await fe(Z,[{opacity:1},{opacity:0}],120),j=!0,V.success}finally{clearInterval(at.btnWatch),ft=!1,at.end();for(const E of St)E.cancel();me.style.filter=N.",
+  "nativeShadowRules": [
+    ".ally:before{content:\"\";position:absolute;bottom:4%;left:50%;width:46%;height:10%;transform:translate(-50%);border-radius:50%;background:#0000004d}",
+    ".enemy:before{content:\"\";position:absolute;bottom:4%;left:50%;width:46%;height:10%;transform:translate(-50%);border-radius:50%;background:#0000004d}"
+  ],
+  "note": "Pinned CaptureFX failure already owns sprint. Native pseudo shadows must not duplicate explicit clone shadow."
+}

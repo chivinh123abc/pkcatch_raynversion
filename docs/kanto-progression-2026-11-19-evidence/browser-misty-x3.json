@@ -1,0 +1,407 @@
+{
+  "chapter": "kanto-3",
+  "money": 93847,
+  "badges": [
+    "boulder-badge",
+    "cascade-badge"
+  ],
+  "completed": [
+    "kanto-1",
+    "kanto-2"
+  ],
+  "party": [
+    {
+      "uid": "25-1800000120600-1937",
+      "id": 25,
+      "level": 23,
+      "hp": 72
+    },
+    {
+      "uid": "1-1800000000000-3",
+      "id": 2,
+      "level": 24,
+      "hp": 92
+    },
+    {
+      "uid": "69-1800000454200-7183",
+      "id": 70,
+      "level": 24,
+      "hp": 97
+    },
+    {
+      "uid": "19-1800000000000-4",
+      "id": 20,
+      "level": 24,
+      "hp": 89
+    },
+    {
+      "uid": "21-1800000304900-4735",
+      "id": 22,
+      "level": 24,
+      "hp": 97
+    },
+    {
+      "uid": "12-1800000122800-1980",
+      "id": 12,
+      "level": 24,
+      "hp": 92
+    }
+  ],
+  "moves": [
+    {
+      "at": 1438.1000000238419,
+      "type": "psychic",
+      "target": "player",
+      "damage": 22,
+      "moveName": "Psywave",
+      "moveKey": "psywave",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 6
+    },
+    {
+      "at": 2005,
+      "type": "grass",
+      "target": "enemy",
+      "damage": 75,
+      "moveName": "Magical Leaf",
+      "moveKey": "magical-leaf",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 12
+    },
+    {
+      "at": 2706.400000035763,
+      "type": "psychic",
+      "target": "player",
+      "damage": 22,
+      "moveName": "Psywave",
+      "moveKey": "psywave",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 18
+    },
+    {
+      "at": 3275.800000011921,
+      "type": "grass",
+      "target": "enemy",
+      "damage": 74,
+      "moveName": "Magical Leaf",
+      "moveKey": "magical-leaf",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 24
+    },
+    {
+      "at": 5298,
+      "type": "grass",
+      "target": "enemy",
+      "damage": 70,
+      "moveName": "Magical Leaf",
+      "moveKey": "magical-leaf",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 39
+    },
+    {
+      "at": 5998.600000023842,
+      "type": "psychic",
+      "target": "player",
+      "damage": 23,
+      "moveName": "Confusion",
+      "moveKey": "confusion",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 45
+    },
+    {
+      "at": 6581.900000035763,
+      "type": "grass",
+      "target": "enemy",
+      "damage": 72,
+      "moveName": "Magical Leaf",
+      "moveKey": "magical-leaf",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 51
+    },
+    {
+      "at": 7283.600000023842,
+      "type": "psychic",
+      "target": "player",
+      "damage": 22,
+      "moveName": "Confusion",
+      "moveKey": "confusion",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 57
+    },
+    {
+      "at": 7867.199999988079,
+      "type": "grass",
+      "target": "enemy",
+      "damage": 78,
+      "moveName": "Magical Leaf",
+      "moveKey": "magical-leaf",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 63
+    },
+    {
+      "at": 10332.600000023842,
+      "type": "water",
+      "target": "player",
+      "damage": 55,
+      "moveName": "Water Pulse",
+      "moveKey": "water-pulse",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 78
+    },
+    {
+      "at": 10771.199999988079,
+      "type": "electric",
+      "target": "enemy",
+      "damage": 28,
+      "moveName": "Electro Ball",
+      "moveKey": "electro-ball",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 84
+    },
+    {
+      "at": 11388,
+      "type": "water",
+      "target": "player",
+      "damage": 56,
+      "moveName": "Water Pulse",
+      "moveKey": "water-pulse",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 90
+    },
+    {
+      "at": 13367.900000035763,
+      "type": "water",
+      "target": "player",
+      "damage": 39,
+      "moveName": "Water Pulse",
+      "moveKey": "water-pulse",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 101
+    },
+    {
+      "at": 13798.800000011921,
+      "type": "bug",
+      "target": "enemy",
+      "damage": 28,
+      "moveName": "Bug Bite",
+      "moveKey": "bug-bite",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 107
+    },
+    {
+      "at": 14367.199999988079,
+      "type": "water",
+      "target": "player",
+      "damage": 33,
+      "moveName": "Water Pulse",
+      "moveKey": "water-pulse",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 113
+    },
+    {
+      "at": 14806.800000011921,
+      "type": "bug",
+      "target": "enemy",
+      "damage": 26,
+      "moveName": "Bug Bite",
+      "moveKey": "bug-bite",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 119
+    },
+    {
+      "at": 15374.5,
+      "type": "water",
+      "target": "player",
+      "damage": 39,
+      "moveName": "Water Pulse",
+      "moveKey": "water-pulse",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 125
+    },
+    {
+      "at": 17334.600000023842,
+      "type": "psychic",
+      "target": "player",
+      "damage": 65,
+      "moveName": "Psywave",
+      "moveKey": "psywave",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 136
+    },
+    {
+      "at": 19452.5,
+      "type": "psychic",
+      "target": "player",
+      "damage": 94,
+      "moveName": "Psywave",
+      "moveKey": "psywave",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 147
+    },
+    {
+      "at": 20027.5,
+      "type": "grass",
+      "target": "enemy",
+      "damage": 41,
+      "moveName": "Trailblaze",
+      "moveKey": "trailblaze",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 153
+    },
+    {
+      "at": 20520.80000001192,
+      "type": "psychic",
+      "target": "player",
+      "damage": 98,
+      "moveName": "Psywave",
+      "moveKey": "psywave",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 159
+    },
+    {
+      "at": 22619.30000001192,
+      "type": "water",
+      "target": "player",
+      "damage": 40,
+      "moveName": "Water Pulse",
+      "moveKey": "water-pulse",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 170
+    },
+    {
+      "at": 23056.80000001192,
+      "type": "impact",
+      "target": "enemy",
+      "damage": 36,
+      "moveName": "Crunch",
+      "moveKey": "crunch",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 176
+    },
+    {
+      "at": 23625.100000023842,
+      "type": "water",
+      "target": "player",
+      "damage": 40,
+      "moveName": "Water Pulse",
+      "moveKey": "water-pulse",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 182
+    },
+    {
+      "at": 24071.5,
+      "type": "impact",
+      "target": "enemy",
+      "damage": 39,
+      "moveName": "Crunch",
+      "moveKey": "crunch",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 188
+    },
+    {
+      "at": 24646.5,
+      "type": "water",
+      "target": "player",
+      "damage": 61,
+      "moveName": "Water Pulse",
+      "moveKey": "water-pulse",
+      "speed": 2.5,
+      "miss": false,
+      "crit": true,
+      "key": 194
+    },
+    {
+      "at": 26730.400000035763,
+      "type": "water",
+      "target": "player",
+      "damage": 41,
+      "moveName": "Water Pulse",
+      "moveKey": "water-pulse",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 205
+    },
+    {
+      "at": 27172.400000035763,
+      "type": "impact",
+      "target": "enemy",
+      "damage": 32,
+      "moveName": "Take Down",
+      "moveKey": "take-down",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 211
+    }
+  ],
+  "phases": [
+    {
+      "at": 1284.199999988079,
+      "stage": "intro"
+    },
+    {
+      "at": 4742.699999988079,
+      "stage": "sendout"
+    },
+    {
+      "at": 9345.699999988079,
+      "stage": "sendout"
+    },
+    {
+      "at": 27561,
+      "stage": "victory"
+    }
+  ],
+  "watchdogs": []
+}

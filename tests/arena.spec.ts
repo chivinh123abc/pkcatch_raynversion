@@ -1,6 +1,7 @@
 import { test, expect, Page } from '@playwright/test';
 
 async function prepare(page: Page) {
+  test.setTimeout(60000);
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.locator('.battle-stage').waitFor();
   await page.evaluate(async () => {

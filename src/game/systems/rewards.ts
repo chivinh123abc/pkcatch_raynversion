@@ -10,14 +10,16 @@ import { rollChapterLoot, kantoLeagueXp } from '../domain/kantoRewards';
 import type { ActiveTrainerState } from '../domain/GameState';
 import type { GameState } from '../domain/GameState';
 import type { SystemContext } from './context';
+import {encounterName} from '../domain/encounterVeil';
 export function grantKnockoutReward({ runtime, set, get }: SystemContext, enemy: PokemonInstance, isTrainer: boolean) {
     if (get().awardedEnemyUids.includes(enemy.uid)) return false;
     return runtime.commitReward('ko:' + enemy.uid, () => {
+        const beforeLevels=new Map([...get().party,...get().pcBox].map(mon=>[mon.uid,mon.level]));
         const battleExp = calcBattleExp(enemy, isTrainer, get().berryBuffs.pinap > 0) * (get().activeTrainer?.league?kantoLeagueXp:1);
         set(state => {
             const cap=currentLevelCap(state);
             const result = applyExpToParty(state.party, state.activePartyIndex, battleExp, state.buddy.uid, cap);
-            let party = result.party.map((mon, index) => index === state.activePartyIndex ? { ...mon, wins: (mon.wins || 0) + 1 } : mon);
+            let party = result.party.map((mon, index) => index === state.activePartyIndex&&!enemy.veiled ? { ...mon, wins: (mon.wins || 0) + 1 } : mon);
             let pcBox = state.pcBox;
             const buddyMon = [...party, ...pcBox].find(mon => mon.uid === state.buddy.uid);
             let buddy = state.buddy;
@@ -33,8 +35,10 @@ export function grantKnockoutReward({ runtime, set, get }: SystemContext, enemy:
                     if (gain?.active) result.activeGain += amount;
                 }
             }
-            return { buddy, pcBox, awardedEnemyUids: [...state.awardedEnemyUids, enemy.uid], party, sidebarExpPopup: `+${result.activeGain.toLocaleString()} XP`, sidebarExpPopups: result.gains, battleLog: getPokemonSpecies(enemy.speciesId).name + ' fainted!' };
+            const gains=Object.fromEntries(Object.entries(result.gains).map(([uid,gain])=>[uid,{...gain,speed:gameplaySpeed(state.gameSpeed)}]));
+            return { buddy, pcBox, awardedEnemyUids: [...state.awardedEnemyUids, enemy.uid], party, sidebarExpPopup: `+${result.activeGain.toLocaleString()} XP`, sidebarExpPopups: gains, battleLog: encounterName(enemy) + ' fainted!' };
         });
+        get().queueLevelEvolutions([...get().party,...get().pcBox].filter(mon=>mon.level>(beforeLevels.get(mon.uid)||mon.level)).map(mon=>mon.uid));
         get().saveGame(true);
     });
 }

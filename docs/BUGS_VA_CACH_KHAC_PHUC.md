@@ -1,6 +1,6 @@
 # Các bug đã gặp và cách khắc phục
 
-Cập nhật: **16/11/2026**. Sổ này tổng hợp lỗi đã gặp trong quá trình làm bản clone, cách xử lý và cách kiểm tra để tránh tái diễn. Chỉ ghi lỗi và sai lệch đã được báo cáo; không đưa danh sách tính năng mới vào đây.
+Cập nhật: **17/11/2026**. Sổ này tổng hợp lỗi đã gặp trong quá trình làm bản clone, cách xử lý và cách kiểm tra để tránh tái diễn. Chỉ ghi lỗi và sai lệch đã được báo cáo; không đưa danh sách tính năng mới vào đây.
 
 **Cách đọc trạng thái:** “Đã sửa” là đã có thay đổi và kiểm tra trong phạm vi nêu ở tài liệu dẫn nguồn, không có nghĩa toàn bộ game đã giống100%. “Cần rà tiếp” là phần vẫn còn giới hạn đã biết. Các số kiểm tra ở từng báo cáo thuộc từng đợt, không cộng dồn thành một lần chạy mới.
 
@@ -333,6 +333,179 @@ Cập nhật: **16/11/2026**. Sổ này tổng hợp lỗi đã gặp trong quá
 - **Nguyên nhân:** runtime đã chuyển nodeType=center nhưng Arena chỉ đọc scene theo currentStep; cursor chỉ về đầu sau heal nên renderer vẫn lấy node cũ.
 - **Sửa:** nodeType=center chọn nền Pokémon Center native và tiêu đề khu vực phù hợp; sau heal trở lại scene tuyến. Giữ callback/timer/request heal và checkpoint hiện có.
 - **Kiểm tra:** normal heal và defeat heal có Center, đổi speed không restart FX, completion lặp không advance hai lần, hồi HP rồi trở về tuyến. [Nguồn và báo cáo](PROGRESS_HEAL_REVIEW.md).
+
+### BUG-46 — Title lệch bố cục, font, viền và Pokémon trang trí
+
+- **Tái hiện/nguyên nhân:** New game/Continue bị đẩy lên bởi padding140px; font/nút và mask pixel thiếu; outline utility tạo viền trắng. Pool Sinnoh cũ không còn đúng live; resolver ID>556 không dùng ảnh local mới.
+- **Đã sửa:** căn geometry/font/mask theo native mới; pool143 Unova,286 PNG thường/shiny và bounds; adapter visual có cleanup, resolver local đầy đủ. Không mở vùng gameplay hoặc giả đăng nhập.
+- **Kiểm tra:** title1440/390 geometry/mask/font, ảnh68px, capture/respawn/reduced/cleanup. [Nguồn và báo cáo](UI_RUNTIME_2026_11_17_REVIEW.md).
+
+### BUG-47 — Idle đứng yên hoặc scale sai phần tử
+
+- **Nguyên nhân:** thiếu pen-idle native tại image, một số outer wrapper đã có animation gây chồng scale; thiếu stagger rail/mini.
+- **Đã sửa:** scale độc lập2,4s/origin đúng, sáu delay lệch0,4s; KO/reduced tắt, không ghi đè translate/flip.
+- **Kiểm tra:** computed animation Team/mini/rail/Arena và reduced motion; background update giữ DOM. [Báo cáo](UI_RUNTIME_2026_11_17_REVIEW.md).
+
+### BUG-48 — Duplicate hiện +0 family XP
+
+- **Nguyên nhân:** popup luôn tạo dù cả family đạt cap và giá trị thưởng thực bằng0.
+- **Đã sửa:** dùng native notice family at max level, bỏ popup0; giữ EXP thật/cap, không tự tăng thưởng. Khi nhận được EXP dùng thông báo có số thật.
+- **Kiểm tra:** core capped-family giữ EXP và không có floating0; chuỗi native lưu riêng trong bằng chứng. [Báo cáo](UI_RUNTIME_2026_11_17_REVIEW.md).
+
+### BUG-49 — Badge thông báo không có hiệu ứng native
+
+- **Nguyên nhân:** badge dùng style tĩnh thay vì entry/hop và glow/inset native.
+- **Đã sửa:** entry0,35s/hop2,4s, delay Team0,5/Dex1,1; cập nhật count không remount. Không đổi điều kiện NEW hoặc thêm marker từng ô.
+- **Kiểm tra:** animation computed, màu/bóng, identity khi count đổi và xóa khi mở collection. [Báo cáo](UI_RUNTIME_2026_11_17_REVIEW.md).
+
+### BUG-50 — Chuyển PC ra đội bị chặn hoặc sai thời điểm
+
+- **Nguyên nhân:** chỉ dựa HTML drag, thiếu touch-hold; dùng chung đội chọn/đội trên đường và chặn thay đổi khi runtime đang bận.
+- **Đã sửa:** pointer6px/touch260ms, swipe8px hủy hold; pending UID tách lựa chọn và party thực. Center/whiteout/chapter áp dụng, save/reload giữ lựa chọn, capture/gift không tạo actor thứ7. Không thêm nút tự dựng. Khi port phát hiện preventDefault làm mất focus nguồn; chủ động focus trước capture đã sửa.
+- **Kiểm tra:** core đang attack/cancel/save/load/capture; browser mouse swap→reload→Center→rail, CDP touch→mini và swipe; Buddy đóng inspect trả focus ở ba viewport. [Báo cáo](UI_RUNTIME_2026_11_17_REVIEW.md).
+
+### BUG-51 — Trainer đứng trên sân suốt trận
+
+- **Nguyên nhân:** Arena render chỉ dựa activeTrainer, chưa có nhánh kết thúc sau send-out đầu.
+- **Đã sửa:** sau tung đối thủ chờ250/pace rồi rời sân380/pace theo native; không hiện lại khi đổi Pokémon giữa trận. Chỉ trở lại trong victory.
+- **Kiểm tra:** intro/send-out x1/x2/x3, không có trainer DOM sau khi combat mở, đổi speed/collection không restart. [Nguồn/báo cáo](TRAINER_ROUTE_2026_11_17_REVIEW.md).
+
+### BUG-52 — Thắng trainer chuyển node quá nhanh
+
+- **Nguyên nhân:** dùng timeout800/pace, thiếu trainer quay lại, banner vào/giữ/ra và bước rời sân native.
+- **Đã sửa:** request victory chờ presentation callback; trainer vào520/pace, banner300ms+900/pace+200ms, trainer ra380/pace rồi mới thu đồng đội/chuyển node. Reward guard và key/encounter/watchdog giữ chống lặp; bỏ banner thắng Gym trùng cũ.
+- **Kiểm tra:** core đợi callback, tiền/advance một lần, watchdog không nhảy lần2; browser victory ba tốc độ và kiểm khoảng giữ. Badge cinematic/SFX/recall toàn chuỗi còn giới hạn ghi trong [báo cáo](TRAINER_ROUTE_2026_11_17_REVIEW.md).
+
+### BUG-53 — Thanh route sai tỷ lệ ô, link và khung current
+
+- **Nguyên nhân:** markup tùy ý với ngoặc `[ ]`, icon/link bị utility và CSS cũ đè kích thước; line-height Tailwind1,5 và Jersey15 đậm kế thừa sai thay vì native Jersey10/normal.
+- **Đã sửa:** BattleTimeline theo DOM/CSS native, node12/18/22px, link16×4 không margin, cursor14 hoặc frame30; mask/padding/zone/count đúng nguồn. Reset line-height về normal, adapter flex theo parent React; không chỉ tăng chiều cao rail.
+- **Kiểm tra:** computed geometry1440/390, cursor theo loại node, route giữ current trong viewport và không kéo document/collection về đầu. [Nguồn/báo cáo](TRAINER_ROUTE_2026_11_17_REVIEW.md).
+
+### BUG-54 — Màn chính khác font/độ đậm/màu dù title đã khớp
+
+- **Nguyên nhân:** file Jersey10/15 trùng native, nhưng phần tử trong gameplay còn dùng font/weight/line-height/color kế thừa từ CSS cũ. Summary còn bị override14/22px thay vì16/20px; HUD/menu/log/header dùng nhóm font chưa đúng vai trò.
+- **Đã sửa:** ánh xạ32 nhóm chữ trên topbar, left panel, sân và right panel theo computed native1440/390; CSS sinh có guard và target đủ specificity. Không đổi title hoặc thêm UI/chức năng.
+- **Kiểm tra:**32 nhóm × các property typography/text color ở2 viewport không còn diff; hồi quy màn chính và collection do root shared có thay đổi kế thừa. [Nguồn/báo cáo](GAMEPLAY_APPEARANCE_2026_11_17.md).
+
+### BUG-55 — Dấu ? trước Center rơi quà trên nền trong Center
+
+- **Nguyên nhân:** collector đổi type=item nhưng giữ kind=heal; SCENES native vẫn nhận là heal. townScene snapshot sai được dùng cho bước5/16 Chương1.
+- **Đã sửa:** collector chuẩn hóa cả kind/type; correction có source/hash dùng nền40-Jadielle và41-Argenta ngoài phố, indoor=false. Hai bước6/17 heal tiếp theo vẫn dùng nền50-Center. Không đổi node index/checkpoint hoặc callback/drop/reward.
+- **Kiểm tra:** core bảo vệ hai city item/Center và tổng20 node; browser đổi speed khi drop vẫn ở phố, finish drop mới vào Center. [Nguồn/báo cáo](GAMEPLAY_APPEARANCE_2026_11_17.md).
+
+### BUG-56 — Rare Candy đổi level trên inspect trước khi thanh EXP chạy
+
+- **Nguyên nhân:** UI lấy trực tiếp level/EXP mới từ store, không có lớp presentation vượt từng vòng EXP như native monDetail.gn.
+- **Đã sửa:** giữ commit item/save một lần, tách displayed level/fill; easing quartic và duration/catch-up native, hủy RAF khi đóng/đổi Pokémon. Không trì hoãn model hoặc thưởng lại.
+- **Kiểm tra:** click một/liên tiếp ba Rare Candy, thanh đi lên trước khi level đổi, quantity đúng; core cap/save giữ nguyên. [Nguồn và báo cáo](DEX_CANDY_2026_11_17_REVIEW.md).
+
+### BUG-57 — Thẻ Pokédex thiếu thao tác native, nơi xuất hiện và dấu X
+
+- **Nguyên nhân:** clone chỉ dùng thẻ cơ bản, chưa nối onOpen của Pokédex; nút đóng ghi ký tự trong khi CSS chờ i.dc-x-ic.
+- **Đã sửa:** shiny preview/khởi tạo từ bộ lọc Shinies, See my Pokémon+level chọn đúng UID/variant, Where Kanto151 loài và mở đúng Progress preview, replay cho năm legendary đã bắt. X dùng icon native ở Dex/owned inspect; không thêm NEW/Shiny fresh-tag khi chỉ preview.
+- **Lỗi phát hiện khi kiểm tra cinematic:** adapter phải giữ kiểu Animation của helper native, chỉ đọc/wrap finished khi caller yêu cầu; đọc sớm tạo rejection thừa khi Mewtwo cancel animation nội bộ. Đã sửa và chạy năm natural completion +hai ca đóng giữa chừng, **7/7 đạt**.
+- **Kiểm tra:** browse/preview/mine/X, Where không đổi encounter/chapter, năm cinematic mở/đóng và natural completion. Trong triển khai phát hiện effect focus mới chạy trước lúc lưu focus nguồn; đã bỏ effect trùng/sắp lại và Buddy ba viewport đạt. Sáu stat track cũng đã đo bằng nhau; không gộp phần màu khác nhau do stat/shiny thành bug. [Nguồn, giới hạn và báo cáo](DEX_CANDY_2026_11_17_REVIEW.md).
+
+### BUG-58 — Sort PC thiếu tiêu chí phụ, thường/shiny cùng loài bị chen cách xa
+
+- **Nguyên nhân:** comparator chỉ so tên/tier/level và đảo mọi mode đồng loạt; Stats dùng tổng stat theo level thay vì base total/shiny như native.
+- **Đã sửa:** comparator native theo từng mode, thêm Dex/level tie-break, Stats làm tròn base total×shiny; Recent mới trước, Custom giữ thứ tự lưu.
+- **Kiểm tra:** unit+browser nhóm loài ở rarity/number/name. Level/Stats/Recent vẫn ưu tiên giá trị thật; không ép gom shiny trái native. Không đổi party/PC/preset/NEW/save. [Nguồn và báo cáo](DEX_CANDY_2026_11_17_REVIEW.md).
+
+### BUG-59 — Top bar còn nút cũ, chapter card sai cấu trúc và Found here bị kéo cao
+
+- **Biểu hiện:** Save còn nhãn dài/bo góc, Options dùng ký tự gear, chapter card thiếu caret và bố trí padding/gauge khác native; box Found here chiếm hết chiều cao trống bên phải.
+- **Nguyên nhân:** top bar chưa áp dụng selector nút pixel vừa cập nhật ở build663564f3c2; chapter card dùng utility markup riêng; adapter ép zone-box height100%.
+- **Đã sửa:** trích CSS top bar có hash guard và icon native, Save40×40; chapter card dùng side-chap-top/gauge/foot, badge/caret/gap/padding nguồn; box phải height auto, giữ giới hạn scroll/panel ngoài. Không phóng toàn app: khung ngoài desktop đã đo trùng ở cùng CSS viewport.
+- **Kiểm tra và giới hạn:** geometry tám viewport, Save/styles và hồi quy panel/collection/Progress; kết quả cuối và phần chưa triển khai ở [báo cáo](SHELL_2026_11_18_REVIEW.md). Không nhập engine/chapter, không đổi save. Support chỉ được native thêm theo cấu hình; không thêm thanh toán giả vào clone.
+
+### BUG-60 — Khoảng cách icon/chữ và trạng thái nhóm Activities lệch native
+
+- **Nguyên nhân:** menu dùng lẫn icon wrapper32px với icon trần20px, padding/gap riêng cho mục con; Activities không có cây nav-grp/open và nhãn bị gán màu cố định. Battle Tower được tự đặt vào Activities dù bản nguồn không có.
+- **Đã sửa:** ic/l chung, padding12/gap12, submenu có indent18/viền2/gap4, chữ sáng khi open và hover riêng, chevron border quay; inert khi đóng, giữ preference desktop native. Mục con44px hoặc38px ở desktop thấp theo media query nguồn; bỏ mục không có trong nguồn hiện tại, dùng khóa/opacity native.
+- **Kiểm tra:** đối chiếu geometry/màu trực tiếp native desktop/tablet, compact1366×768, mobile drawer; hồi quy collection/NEW/scroll/Progress. Hash bốn icon trùng nguồn. [Báo cáo, nguồn và giới hạn](NAVIGATION_2026_11_18_REVIEW.md). Chưa triển khai gameplay activities hoặc mobile bottom sheet native đầy đủ; không reset save.
+
+### BUG-61 — Kết thúc encounter trước khi thu Pokémon, thiếu flee và thay actor quá sớm
+
+- **Tái hiện:** hạ Pokémon hoang dã, bắt thành công/thất bại hoặc ally KO/trainer gửi con tiếp theo; clone chuyển node/đổi sprite trước khi chuỗi thu bóng hoàn tất.
+- **Nguyên nhân:** timer chuyển ngắn độc lập với renderer; capture fail không chạy native flee; actor bị thay trước callback recall.
+- **Đã sửa:** field operation có key/epoch và callback một lần, giữ actor tới hết recall về rail; flee/victory/recall/hero/queue nối đúng thứ tự. Entry transition hoàn tất trước pop/send, không chồng dither cũ. Headless ACK field, renderer chỉ bật sau khi vào gameplay để không chạy FX trên title hydration.
+- **Kiểm tra:** x1/x2/x3, catch mới/duplicate, fail, ally KO/trainer replacement, stale callback và reward một lần. [Nguồn, timing, kết quả và giới hạn](FIELD_FX_2026_11_18_REVIEW.md). Whiteout/nhánh encounter đặc biệt chưa hoàn thiện hết.
+
+### BUG-62 — x3 mất đoạn hiệu ứng, EXP quá nhanh và asset lạnh chưa hiện đã kết thúc
+
+- **Nguyên nhân:** chia cả thời gian đọc cố định cho pace, watchdog ngắn theo speed, dispose layer/cancel actor animation sớm và bóng/trainer tải sau animation. Cleanup capture hoàn tất còn có thể hủy flee vừa bắt đầu.
+- **Đã sửa:** giữ duration native cố định (reveal360ms, EXP grow260ms, duplicate360/240ms, PC label1100ms); snapshot pace, watchdog30s cố định, preload/decode, tail particle và quản animation/timer theo owner. Đổi tốc độ/mở collection không restart FX; đổi encounter hủy particle/callback cũ.
+- **Kiểm tra:** EXP lifetime/frozen pace, bóng có ảnh trong chặng, chuỗi recall tự hoàn tất không watchdog, hủy trong lúc orb PC đang bay và không còn DOM ngoài sân. [Báo cáo](FIELD_FX_2026_11_18_REVIEW.md). Không thay xác suất/lượng EXP/save; SFX và EXP bar qua level còn giới hạn.
+
+### BUG-63 — Bắt thất bại khiến Pokémon giật/chạy đi hai lần
+
+- **Nguyên nhân đã xác minh:** CaptureFX.play đã có squash/runOff trong nhánh thất bại. Field fled lại reset opacity và gọi native va nên sprite đã chạy đi xuất hiện lại để chạy lần hai. Test trước chỉ kiểm stage, chưa đếm chuyển động thật.
+- **Cách sửa:** nhận diện captureRoll thất bại cùng enemy UID, giữ sprite ẩn sau CaptureFX và chuyển sang kết trận; không bỏ flee độc lập. Giữ engine pin, không sửa guard hoặc tỷ lệ bắt.
+- **Kiểm tra:** đếm sprint trên sprite ở x1/x2/x3, callback chuyển node một lần; flee độc lập vẫn chạy đúng. [Kết quả và nguồn](FIELD_FX_2026_11_18_REVIEW.md).
+
+### BUG-64 — Thu Pokémon xong còn bóng dưới chân
+
+- **Nguyên nhân đã xác minh:** Ma chỉ animate ảnh, bóng explicit là sibling; CSS native còn tạo pseudo-element bóng thứ hai trên wrapper ally/enemy của clone.
+- **Cách sửa:** chỉ giữ bóng explicit và fade theo đoạn absorption; giữ ẩn tới khi recall kết thúc, cleanup phục hồi khi actor mới xuất hiện. Áp dụng cả ally lẫn enemy, không thay bóng của trainer.
+- **Kiểm tra:** opacity sau thu ở x1/x2/x3, không còn pseudo-shadow, bóng hiện lại ở encounter sau; hồi quy sendout/cancel/trainer replacement. [Kết quả và nguồn](FIELD_FX_2026_11_18_REVIEW.md).
+
+### BUG-65 — Nút shiny trong inspect Pokédex có khung trắng và icon sai trạng thái
+
+- **Nguyên nhân:** class native `outline` va chạm Tailwind outline-style:solid; icon dùng shiny-ico thay shiny-mk nên thiếu selector size/opacity/filter; rule inspect chung gán màu trắng thay var(--text).
+- **Đã sửa:** giữ native button variant nhưng outline:revert riêng nút shiny, khôi phục color nguồn và dùng shiny-mk. Giữ outline bàn phím, không sửa focus toàn app hoặc shiny flag của Pokémon.
+- **Phản hồi tiếp/mảng đen:** so màu/icon chưa đủ; thiếu native `--r3o` làm pseudo viền có clip-path:none và palette outline bị ghi đè. Generator đã trích polygon/rule palette native riêng nút shiny; test so cả before/after (mask, clip, gradient, inset, z-index), không tắt shadow tùy ý.
+- **Kiểm tra:** so kiểu tắt/bật/icon với fixture CSS native có hash guard ở1440/390, hồi quy preview/mine/X và keyboard. [Nguồn, kết quả và giới hạn](DEX_CANDY_2026_11_17_REVIEW.md). Không đổi save/NEW.
+
+### BUG-66 — Chưa có tiến hóa thật, thiếu nút/animation và dùng nhầm dữ liệu demo
+
+- **Nguyên nhân:** inspect chỉ vẽ family; không có transaction đổi species theo edge native hoặc callback cinematic. Bảng evolvesTo demo gán level giả cho nhiều stone/trade, còn đường tìm family thiếu nhiều nhánh đá.
+- **Đã sửa:** dữ liệu evolution Kanto từ runtime native có hash, nút level/stone và native LinkFx.evolve; level commit tại reveal, stone commit/trừ item ngay như nguồn; key chặn lặp. Giữ UID/shiny/EXP/OT/HP ratio/Buddy/preset/pendingTeam, đăng ký Dex target; queue sau level-up và candy chờ bar. Family dùng cây native và gate deficit khác nhau cho thường/shiny.
+- **Trade/Link Cable:** chỉ hiện điều kiện traded, không có nút/cable item shortcut; Bag giấu cable, inventory save cũ giữ nguyên. Hook nhận trade domain tách riêng; UI/backend giao dịch người chơi chưa nối, không làm trade giả.
+- **Phát hiện bổ sung:** shiny cinematic báo reading star vì CaptureFX adapter thiếu ShinyGlint. Đã nối painter native độc lập, giữ engine pin và không cài observer toàn App gốc.
+- **Kiểm tra:** gates native, commit một lần/cancel, HP/metadata, save/load, level/stone/shiny/candy/battle desktop/mobile; [nguồn, kết quả và giới hạn](EVOLUTION_2026_11_18_REVIEW.md). Không reset save/mở vùng mới.
+
+### BUG-67 — Nút Evolve phủ màu vàng lên toàn bộ thẻ inspect
+
+- **Nguyên nhân:** khi scope CSS, generator bỏ `.px` nhưng không bỏ `:where(.px)`; rule position:relative của button không khớp. Pseudo nền gold absolute lấy containing block là modal thay vì nút.
+- **Đã sửa:** xử lý cả hai prefix trong generator, giữ rule native và pseudo trong đúng nút. Không dùng overflow/ẩn nội dung hoặc tắt nền để che lỗi.
+- **Kiểm tra:** position/paint bounds/sections/ảnh inspect trước khi bấm ở1440/390; hồi quy cinematic. Các test trước chỉ đi tới animation, chưa kiểm paint trước click. [Báo cáo và bằng chứng](EVOLUTION_2026_11_18_REVIEW.md).
+
+### BUG-68 — Thiếu Evolve all và Can evolve dùng level demo cho stone/trade
+
+- **Nguyên nhân:** collection filter vẫn dùng PokemonSpecies.evolvesTo, chưa nối batch handler native. Auto/manual không được giải thích/kiểm riêng theo nguồn EXP.
+- **Đã sửa:** gate level/đá đủ inventory/family block dùng chung native; PC hiện triangle readiness. Evolve all đếm cả đội/PC, xác nhận, snapshot UID, đi hết chuỗi cấp rồi recap; không ăn đá hoặc tiến hóa trade. EXP family thụ động ở PC không auto, candy trong inspect PC có auto sau bar; có bằng chứng runtime native cho từng nhánh.
+- **Kiểm tra:** fixture native và clone cùng kết quả, snapshot khi slot vừa được giải phóng, cancel/query/filter không đổi phạm vi batch, giữ items/UID/save, candy-PC. [Nguồn/kết quả/giới hạn](EVOLUTION_2026_11_18_REVIEW.md). Không mở trade online hoặc Link Cable.
+
+### BUG-69 — Team/PC lệch kích thước nhỏ và thanh chức năng khác native
+
+- **Tái hiện:** so cùng viewport, đội đủ/thiếu sáu con, tên shiny trên320px; PC nhiều hơn60 con; mở bộ lọc mobile.
+- **Nguyên nhân:** adapter cũ ép padding/min-width preset, line-height ô trống, label nowrap và scale PC mobile; PC phân trang60 tự thêm. Thanh PC dùng select một hệ và cấu trúc popup khác native, thiếu thứ tự CSS và Rank. Hai ảnh người dùng khác chiều rộng/vùng/level nên không dùng scale toàn trang để chữa.
+- **Đã sửa:** trích CSS native có hash, bridge preset/slot/badge/EXP/artwork/toolbar; render PC liên tục. PcToolbar dùng desktop order và mobile Sort and filter, multi-type OR, on/count/pills, đóng ngoài/Escape; Rank thiếu metadata coi0/clamp0–5. Giữ hidden thật để type popup/Evolve all0 không tự hiện do display rule.
+- **Kiểm tra/trạng thái:** số đo sáu viewport, đội một con, cuộn tới cuối/mini team, kéo thả/preset/NEW/lọc/Evolve all; [nguồn, kết quả và giới hạn](TEAM_PC_GEOMETRY_2026_11_18_REVIEW.md). Save không reset. Virtualization/hiệu năng PC hàng nghìn con và lệch learnset Vileplume20 được ghi riêng, không tuyên bố toàn màn100%.
+
+### BUG-70 — Learnset cũ, drawer lệch và battle chọn chiêu khác native
+
+- **Tái hiện:** Vileplume20 hiện Giga Drain thay Acid; kiểm cấp học chiêu trong inspect, sau Rare Candy/evolve và chiêu sử dụng trên sân. Biến đổi DEF đối thủ làm đổi lựa chọn dù native chỉ chấm theo base ATK/SPA và hệ. Magikarp1/Splash bị fallback damage50.
+- **Nguyên nhân:** selector dùng learnset snapshot b05 (145/151 loài khác nguồn663564f3c2), drawer còn dữ liệu riêng cũ. Battle dùng công thức damage có DEF hiện tại để chấm chiêu và fallback Struggle; `rollDamage` dùng `power || 50`.
+- **Đã sửa:** nguồn learnset riêng có hash/lineage, trích lại1.988 hàng drawer; Team/PC/inspect/battle dùng cùng selector động sau level/species. Score/tie/fallback theo native, power override recharge90 theo đúng snapshot; chiêu power0 không gây damage giả. Giữ engine pin b05 và save/UID.
+- **Kiểm tra:** toàn151 loài×100 cấp,116.776 battle boundary cases, data/drawer/EXP/evolve/status fallback và browser luồng thật. [Nguồn, kết quả, giới hạn](KANTO_LEARNSETS_2026_11_19_REVIEW.md); mạng live bị EACCES nên không coi snapshot đã xác nhận mới nhất. Không mở rộng toàn status engine hoặc đổi Regions/milestone.
+
+### BUG-71 — EXP dư tại trần chương bị mang sang chương tiếp theo
+
+- **Tái hiện:** Pokémon dưới cap nhận đủ EXP để chạm Lv20/Lv24; clone giữ `expToNextLevel-1`, rồi gần lên cấp ngay sau mở Gym tiếp theo. Native `Game.gainXp` đặt EXP0 ở nhánh này.
+- **Nguyên nhân:** `gainExperience` đã dùng clamp EXP tại cap như kỳ vọng cũ, không phân biệt nhánh vừa tới cap với dữ liệu Pokémon vốn đã ở/qua cap.
+- **Đã sửa:** vừa lên cap thì EXP0; giữ HP0, UID và stats đúng cấp. Trường hợp đã capped trả nguyên object/EXP như native, không dọn hoặc reset save người dùng. Không tăng EXP/damage để ép đội thắng Gym.
+- **Kiểm tra:**30 ca gainXp native của ba starter và hai cap, toàn core127/127; chín lượt kiếm EXP thật từ Lv5 tới Misty, renderer ACK mô phỏng; browser checkpoint kiếm được/FX thật theo báo cáo. [Nguồn và kết quả](KANTO_PROGRESSION_2026_11_19_REVIEW.md). Save/profile thử tách riêng, không coi timer mô phỏng là thời gian chơi thật.
+- **Rà tiếp Surge/Erika19/11:**30 ca gainXp tại cap30/38 tiếp tục khớp, toàn core132/132; không phát hiện lỗi runtime mới trong chặng này. Đã sửa cách khôi phục RNG/chọn đội của **harness kiểm tra**, không sửa luật game để ép qua. [Bằng chứng, 9 lượt mô phỏng và12 browser](KANTO_MIDGAME_2026_11_19_REVIEW.md).
+
+### BUG-72 — Ghost tại Pokémon Tower không bị che trước Silph Scope — CHƯA SỬA
+
+- **Tái hiện:** chọn Chương5 trước khi có `silph-scope`, gặp Gastly/Haunter ở Tower. Clone hiển thị loài, ghi seen và cho bắt; native có `veiled:true`, không ghi seen, không capture.
+- **Nguyên nhân xác minh:** raw template đã có veil; `src/game/data/chapterGenerator.ts` không chuyển field này sang StepNode, encounter không xử lý. Không phải thiếu dữ liệu loài/pool hoặc cần reset save.
+- **Cách sửa đã xác định, chưa triển khai:** nối gate veil qua node/encounter/checkpoint; chặn seen/capture; native KO trả HP1/fled, vẫn EXP/Buddy KO nhưng không tăng wins actor. Renderer dùng filter/waver và text native, fade700ms cố định thay capture fail/runOff. Sau Scope bỏ veil. Không tự sửa/xóa Dex đã lưu của người dùng.
+- **Bằng chứng/kiểm tra:** [báo cáo ma trận và oracle](KANTO_FINAL_DATA_2026_11_19_REVIEW.md), hai ca native có kiểm soát trước/sau Scope.6/6 ma trận dữ liệu đạt không có nghĩa BUG-72 đã sửa. Khi triển khai kiểm riêng hai nhánh và reload giữa encounter, chỉ hồi quy runtime chung bị ảnh hưởng.
 
 ## 6. Quy trình ghi thêm bug
 

@@ -22,6 +22,13 @@ export interface DamagePopupItem {
     isCrit?: boolean;
 }
 export interface GameState {
+    evolutionPresentation:{key:number;uid:string;from:number;to:number;shiny:boolean;committed:boolean}|null;
+    evolutionQueue:string[];
+    beginEvolution:(uid:string,to:number,item?:string)=>boolean;
+    commitEvolution:(key:number)=>boolean;
+    finishEvolution:(key:number)=>void;
+    queueLevelEvolutions:(uids:string[])=>void;
+    evolveAllByLevel:()=>import('./evolution').EvolutionRecap[];
     buddy: import('./buddy').BuddyState;
     setBuddy: (uid: string | null) => boolean;
     useExpCandy: (uid: string, item: string) => boolean;
@@ -41,6 +48,7 @@ export interface GameState {
     tokens: number;
     party: PokemonInstance[];
     pcBox: PokemonInstance[];
+    pendingTeam: import('./teamSelection').PendingTeam | null;
     partyPresets: (string[] | null)[];
     activePartyPreset: number;
     selectPartyPreset: (index: number) => boolean;
@@ -86,7 +94,7 @@ export interface GameState {
     isCatchable: boolean;
     activeTrainer: ActiveTrainerState | null;
     bossIntroActive: boolean;
-    trainerPresentation: { key: number; speed: number; kind: 'trainer' | 'gym'; stage: 'intro' | 'sendout'; sendAlly: boolean; enterTrainer?: boolean } | null;
+    trainerPresentation: { key: number; speed: number; kind: 'trainer' | 'gym'; stage: 'intro' | 'sendout' | 'victory'; sendAlly: boolean; enterTrainer?: boolean } | null;
     finishTrainerIntro: (key: number) => void;
     finishTrainerPresentation: (key: number) => void;
     allyRecalling: boolean;
@@ -132,6 +140,7 @@ export interface GameState {
     sidebarExpPopups: Record<string, {
         amount: number;
         active: boolean;
+        speed?: number;
     }> | null;
     duplicatePopup: {
         text: string;
@@ -150,13 +159,16 @@ export interface GameState {
         shakes: number;
     } | null;
     finishCapturePresentation: (key: number) => void;
+    fieldPresentation: { key:number; speed:number; kind:'entry'|'wild-victory'|'caught'|'fled'|'veiled'|'duplicate'|'trainer'|'actor-recall'|'actor-send'; allyUid:string; enemyUid:string|null; actors?:('ally'|'enemy')[] } | null;
+    beginFieldPresentation: (kind:NonNullable<GameState['fieldPresentation']>['kind'],options?:{actors?:('ally'|'enemy')[];complete?:()=>void}) => void;
+    finishFieldPresentation: (key:number) => void;
     transitionTick: number;
     // Actions
     setGameSpeed: (speed: number) => void;
     setSelectedBall: (ball: BallType) => void;
     toggleAutoCatch: () => void;
     setActivePartyIndex: (idx: number) => void;
-    movePartyMember: (uid: string, direction: -1 | 1) => boolean;
+    movePartyMember: (uid: string, direction: -1 | 1, field?: boolean) => boolean;
     depositPokemon: (uid: string) => boolean;
     withdrawPokemon: (uid: string, replaceUid?: string) => boolean;
     openAdventureModal: () => void;

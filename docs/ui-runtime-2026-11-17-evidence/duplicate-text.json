@@ -1,0 +1,29 @@
+{
+  "source": "lang-en.0a73092722.js",
+  "strings": [
+    {
+      "key": "Doublon ! <b>{mon}</b> devient {n} bonbon {fam} (perdu : famille au niveau max).",
+      "value": "Duplicate! <b>{mon}</b> turns into {n} {fam} candy (lost: family at max level)."
+    },
+    {
+      "key": "Doublon ! <b>{mon}</b> devient {n} bonbons {fam} (perdus : famille au niveau max).",
+      "value": "Duplicate! <b>{mon}</b> turns into {n} {fam} candies (lost: family at max level)."
+    },
+    {
+      "key": "Doublon ! <b>{mon}</b> se change en {n} XP pour sa famille.",
+      "value": "Duplicate! <b>{mon}</b> turns into {n} EXP for its family."
+    },
+    {
+      "key": "Doublon ! <b>{mon}</b> ne rapporte rien : sa famille est au niveau max.",
+      "value": "Duplicate! <b>{mon}</b> gives nothing: its family is at max level."
+    },
+    {
+      "key": "Doublon : +{n} XP pour la famille {fam}",
+      "value": "Duplicate: +{n} EXP for the {fam} family"
+    },
+    {
+      "key": "Doublon : famille {fam} au niveau max",
+      "value": "Duplicate: {fam} family at max level"
+    }
+  ]
+}

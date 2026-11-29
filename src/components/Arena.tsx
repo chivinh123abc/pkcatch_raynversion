@@ -1,8 +1,11 @@
 import { currentChapter as getCurrentChapter } from '../game/data/chapterSelectors';
 import { gameplaySpeed } from '../game/domain/presentationTiming';
+import {encounterName} from '../game/domain/encounterVeil';
 import { BattlePartyRail } from './BattlePartyRail';
 import { BattleSprite } from './BattleSprite';
+import { BattleTimeline } from './BattleTimeline';
 import { TrainerPresentation } from './TrainerPresentation';
+import { FieldPresentation } from './FieldPresentation';
 import { railLayout } from '../game/presentation/railLayout';
 import { automaticBall } from '../game/domain/chapterOne';
 import { useArenaEffects } from '../game/presentation/useArenaEffects';
@@ -200,6 +203,7 @@ export const Arena: React.FC = () => {
     const [previousChapterId] = previousSceneKey.current.split(':', 1);
     const chapterChanged = previousChapterId !== currentChapterId;
     previousSceneKey.current = sceneKey;
+    if(useGameStore.getState().fieldPresentation?.kind==='entry')return;
 
     if (!arenaRef.current) return;
     runDitherTransition(arenaRef.current, {
@@ -217,6 +221,7 @@ export const Arena: React.FC = () => {
       return;
     }
     prevTransitionTick.current = transitionTick;
+    if(useGameStore.getState().fieldPresentation?.kind==='entry')return;
     if (!arenaRef.current) return;
     runDitherTransition(arenaRef.current, {
       color: '#0b0d14',
@@ -236,124 +241,7 @@ export const Arena: React.FC = () => {
 
   return (
     <div className="battle-column flex-1 flex flex-col gap-2.5 min-w-0 font-game">
-      {/* 1. Authentic Top Step Timeline Rail matching Poke'Catch Gameplay Video */}
-      <div className="battle-timeline bg-[#141624] border border-[#212536] rounded-2xl px-4 py-2 flex items-center justify-between text-xs select-none shadow-md">
-        <span className="font-extrabold text-white text-sm shrink-0 mr-3">
-          {currentZoneTitle}
-        </span>
-
-        {/* Timeline Rail Container with scrollbars strictly disabled */}
-        <div
-          ref={railContainerRef}
-          className="flex-1 flex items-center justify-center overflow-x-hidden py-1 select-none scrollbar-none no-scrollbar"
-          onWheel={(e) => {
-            if (railContainerRef.current) {
-              railContainerRef.current.scrollLeft += e.deltaY || e.deltaX;
-            }
-          }}
-          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-        >
-          <div className="flex items-center">
-            {steps.map((node, idx) => {
-              const isDone = node.step < currentStep;
-              const isCur = node.step === currentStep;
-              const showLink = idx < steps.length - 1;
-
-              return (
-                <React.Fragment key={node.step}>
-                  {/* Step Node with Authentic Retro Brackets '[' ']' when active */}
-                  <div
-                    ref={isCur ? activeNodeRef : null}
-                    className="relative flex items-center justify-center transition-all px-0.5"
-                    title={`Step ${node.step}: ${node.name}`}
-                  >
-                    {isCur && (
-                      <span className="font-pixel text-white text-[15px] -mr-0.5 select-none font-bold">
-                        [
-                      </span>
-                    )}
-
-                    <div
-                      className={`flex items-center justify-center p-0.5 ${
-                        isCur
-                          ? 'rounded-md bg-[#222a44]/80 shadow-[0_0_10px_rgba(255,255,255,0.6)]'
-                          : ''
-                      }`}
-                    >
-                      {node.type === 'grass' && (
-                        <img
-                          src="/assets/ui/tallgrass-icon.png"
-                          alt="Tall Grass"
-                          className={`pixel-art w-[18px] h-[16px] object-contain ${
-                            isDone ? 'opacity-40 grayscale' : 'opacity-100'
-                          }`}
-                        />
-                      )}
-
-                      {node.type === 'center' && (
-                        <img
-                          src="/assets/ui/pokecenter.png"
-                          alt="Pokémon Center"
-                          className={`pixel-art w-[20px] h-[20px] object-contain ${
-                            isDone ? 'opacity-50' : 'opacity-100'
-                          }`}
-                        />
-                      )}
-
-                      {node.type === 'question' && (
-                        <span
-                          className={`font-black text-xs px-0.5 leading-none ${
-                            isDone ? 'text-slate-500' : 'text-white'
-                          }`}
-                        >
-                          ?
-                        </span>
-                      )}
-
-                      {node.type === 'red' && (
-                        <span
-                          className={`w-2.5 h-2.5 rounded-[3px] border border-[#1b1b22] block shadow-sm ${
-                            isDone ? 'bg-[#7f1d1d] opacity-50' : 'bg-[#e3353b]'
-                          }`}
-                        />
-                      )}
-
-                      {node.type === 'badge' && (
-                        <div className="w-[20px] h-[20px] rounded-md border border-[#ffcb05] bg-[#1a1a24] flex items-center justify-center p-0.5">
-                          <img
-                            src={chapterIcon(currentChapter)}
-                            alt="Badge"
-                            className="w-3.5 h-3.5 pixel-art object-contain"
-                          />
-                        </div>
-                      )}
-                    </div>
-
-                    {isCur && (
-                      <span className="font-pixel text-white text-[15px] -ml-0.5 select-none font-bold">
-                        ]
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Connecting Link between nodes */}
-                  {showLink && (
-                    <i
-                      className={`h-0.5 sm:h-1 w-1.5 sm:w-2 transition-all duration-300 rounded-full mx-0.5 ${
-                        node.step < currentStep ? 'bg-[#22c55e]' : 'bg-[#28324a]'
-                      }`}
-                    />
-                  )}
-                </React.Fragment>
-              );
-            })}
-          </div>
-        </div>
-
-        <span className="font-black text-[#ffcb05] text-sm tabular-nums shrink-0 ml-3">
-          {currentStep}/{currentChapter.totalSteps}
-        </span>
-      </div>
+      <BattleTimeline chapter={currentChapter} currentStep={currentStep} zone={currentZoneTitle} railRef={railContainerRef} activeRef={activeNodeRef}/>
 
       {/* 2. Main Pixel Arena Stage */}
       <div
@@ -374,7 +262,7 @@ export const Arena: React.FC = () => {
         {/* Daytime / Nighttime & Weather Pills (Top Left) */}
         <div className="battle-weather absolute z-20 flex items-center text-white">
           <span aria-hidden="true">{gameClock.getHours() >= 6 && gameClock.getHours() < 18 ? '☀️' : '🌙'}</span>
-          <span className="tabular-nums">{clockLabel}</span>
+          <span className="sb-clock tabular-nums">{clockLabel}</span>
           <span className="mx-0.5 h-6 w-px bg-white/30" />
           <span aria-hidden="true">{isRaining ? '🌧️' : '⛅'}</span>
           <span className={isRaining ? 'text-sky-100' : 'text-slate-200'}>
@@ -406,13 +294,7 @@ export const Arena: React.FC = () => {
         )}
 
         <TrainerPresentation arena={arenaRef} fx={fxContainerRef} />
-
-        {nodeType === 'badge' && activeTrainer && battleLog.startsWith('Defeated ') && (
-          <div className="gym-victory-banner" aria-live="polite">
-            <strong>You defeated {currentChapter.leaderName}!</strong>
-            <span>+₽{activeTrainer.rewardMoney.toLocaleString()}</span>
-          </div>
-        )}
+        <FieldPresentation arena={arenaRef} fx={fxContainerRef} />
 
         {chapterCompleteBanner && (
           <div className="gym-chapter-banner" aria-live="polite">
@@ -464,7 +346,7 @@ export const Arena: React.FC = () => {
         ))}
 
         {/* Duplicate EXP Flying Particles (positioned directly over caught enemy at left: 78%) */}
-        {duplicatePopup && (
+        {duplicatePopup && useGameStore.getState().fieldPresentation?.kind!=='duplicate' && (
           <>
             <div
               className="xp-pop dup"
@@ -488,6 +370,7 @@ export const Arena: React.FC = () => {
               <div className="capture-trainer hero absolute left-[19%] bottom-[22%] -translate-x-1/2 flex flex-col items-center z-20 pointer-events-auto">
                 <img
                   src={`/assets/trainers/${useGameStore.getState().trainerSprite}.png`}
+                  onLoad={event=>{const img=event.currentTarget,scale=Math.min(1,80/img.naturalHeight);img.style.setProperty('--trainer-width',`${Math.round(img.naturalWidth*scale)}px`);img.style.setProperty('--trainer-height',`${Math.round(img.naturalHeight*scale)}px`);}}
                   alt="Red"
                   className="h-32 sm:h-36 w-auto object-contain pixel-art -scale-x-100"
                 />
@@ -500,7 +383,7 @@ export const Arena: React.FC = () => {
               <div
                 key={`ally-${encounter.encounterId}-${party[activePartyIndex]?.uid}`}
                 ref={playerMonRef}
-                className="battle-mon ally absolute pointer-events-auto z-10"
+                className={`battle-mon ally absolute pointer-events-auto z-10${activeMon.currentHp<=0?' ko':''}`}
                 style={{ '--sprite-top': `${spriteTop(activeMon.speciesId)}px` } as React.CSSProperties}
               >
                 <div
@@ -549,7 +432,7 @@ export const Arena: React.FC = () => {
             )}
 
             {/* OPPONENT TRAINER (During Trainer Battles: right 4%, bottom 24%) */}
-            {activeTrainer && currentChapterId !== 'special-mewtwo' && !bossIntroActive && (
+            {activeTrainer && currentChapterId !== 'special-mewtwo' && !bossIntroActive && (useGameStore.getState().trainerPresentation?.stage==='victory'||(useGameStore.getState().trainerPresentation?.stage==='sendout'&&useGameStore.getState().trainerPresentation?.enterTrainer)) && (
               <div className="trainer-slot absolute inset-0 pointer-events-none">
                 <div className="battle-opponent-trainer trainer absolute flex flex-col items-center">
                   <div className="cb-shadow-pixel z-0" />
@@ -567,10 +450,10 @@ export const Arena: React.FC = () => {
             <div
               key={`enemy-${encounter.encounterId}-${enemy?.uid}`}
               ref={enemyMonRef}
-              className="battle-mon enemy absolute pointer-events-auto z-10"
+              className={`battle-mon enemy absolute pointer-events-auto z-10${enemy?.veiled?' veiled':''}${enemy&&enemy.currentHp<=0?' ko':''}`}
               style={{ '--sprite-top': `${spriteTop(enemy?.speciesId || 16)}px` } as React.CSSProperties}
             >
-              {enemy && enemySpecies && !bossIntroActive ? (
+              {enemy && enemySpecies && !bossIntroActive && useGameStore.getState().trainerPresentation?.stage!=='victory' ? (
                 <div
                   key={enemy.uid}
                   className="relative"
@@ -605,7 +488,7 @@ export const Arena: React.FC = () => {
                   <BattleSprite
                     ref={enemySpriteRef}
                     idNumber={enemy.speciesId} shiny={enemy.isShiny}
-                    alt={enemySpecies.name}
+                    alt={encounterName(enemy)}
                     className={`battle-sprite pixel-art select-none ${
                       enemy.currentHp <= 0
                         ? isCatchSequenceActive
@@ -630,7 +513,7 @@ export const Arena: React.FC = () => {
                         </span>
                       )}
                       <span className="lvn">Lv.{enemy.level}</span>
-                      {pokedexCaught.includes(enemy.speciesId) && (
+                      {!enemy.veiled&&pokedexCaught.includes(enemy.speciesId) && (
                         <img
                           src="/assets/items/poke-ball.png"
                           alt="Caught"
@@ -674,7 +557,7 @@ export const Arena: React.FC = () => {
               <button
                 key={spd}
                 onClick={() => setGameSpeed(spd)}
-                className={`flex-1 py-1 rounded-lg text-xs font-black transition ${
+                className={`flex-1 py-1 rounded-lg text-xs font-black transition ${gameSpeed===spd?'speed-active':''} ${
                   gameSpeed === spd
                     ? 'bg-[#e3353b] text-white shadow-sm'
                     : 'text-slate-400 hover:text-white'

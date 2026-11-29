@@ -1,0 +1,408 @@
+{
+  "390": {
+    "panel": {
+      "x": 16,
+      "y": 92,
+      "width": 348,
+      "height": 438,
+      "top": 92,
+      "right": 364,
+      "bottom": 530,
+      "left": 16
+    },
+    "slots": [
+      {
+        "rect": {
+          "x": 34,
+          "y": 216,
+          "width": 93.328125,
+          "height": 169,
+          "top": 216,
+          "right": 127.328125,
+          "bottom": 385,
+          "left": 34
+        },
+        "style": [
+          {
+            "font": "500 14px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "6px"
+          },
+          {
+            "font": "500 14px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          },
+          {
+            "font": "500 14px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          },
+          {
+            "font": "700 14px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          },
+          {
+            "font": "500 16px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          },
+          {
+            "font": "500 14px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          }
+        ]
+      },
+      {
+        "rect": {
+          "x": 143.328125,
+          "y": 216,
+          "width": 93.328125,
+          "height": 169,
+          "top": 216,
+          "right": 236.65625,
+          "bottom": 385,
+          "left": 143.328125
+        },
+        "style": [
+          {
+            "font": "500 14px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "6px"
+          },
+          {
+            "font": "700 18px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          },
+          {
+            "font": "500 16px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          }
+        ]
+      },
+      {
+        "rect": {
+          "x": 252.65625,
+          "y": 216,
+          "width": 93.34375,
+          "height": 169,
+          "top": 216,
+          "right": 346,
+          "bottom": 385,
+          "left": 252.65625
+        },
+        "style": [
+          {
+            "font": "500 14px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "6px"
+          },
+          {
+            "font": "700 18px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          },
+          {
+            "font": "500 16px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          }
+        ]
+      },
+      {
+        "rect": {
+          "x": 34,
+          "y": 401,
+          "width": 93.328125,
+          "height": 111,
+          "top": 401,
+          "right": 127.328125,
+          "bottom": 512,
+          "left": 34
+        },
+        "style": [
+          {
+            "font": "500 14px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "6px"
+          },
+          {
+            "font": "700 18px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          },
+          {
+            "font": "500 16px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          }
+        ]
+      },
+      {
+        "rect": {
+          "x": 143.328125,
+          "y": 401,
+          "width": 93.328125,
+          "height": 111,
+          "top": 401,
+          "right": 236.65625,
+          "bottom": 512,
+          "left": 143.328125
+        },
+        "style": [
+          {
+            "font": "500 14px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "6px"
+          },
+          {
+            "font": "700 18px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          },
+          {
+            "font": "500 16px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          }
+        ]
+      },
+      {
+        "rect": {
+          "x": 252.65625,
+          "y": 401,
+          "width": 93.34375,
+          "height": 111,
+          "top": 401,
+          "right": 346,
+          "bottom": 512,
+          "left": 252.65625
+        },
+        "style": [
+          {
+            "font": "500 14px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "6px"
+          },
+          {
+            "font": "700 18px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          },
+          {
+            "font": "500 16px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          }
+        ]
+      }
+    ]
+  },
+  "1902": {
+    "panel": {
+      "x": 296,
+      "y": 72,
+      "width": 1564,
+      "height": 308,
+      "top": 72,
+      "right": 1860,
+      "bottom": 380,
+      "left": 296
+    },
+    "slots": [
+      {
+        "rect": {
+          "x": 314,
+          "y": 152,
+          "width": 241.328125,
+          "height": 210,
+          "top": 152,
+          "right": 555.328125,
+          "bottom": 362,
+          "left": 314
+        },
+        "style": [
+          {
+            "font": "500 20px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "10px"
+          },
+          {
+            "font": "500 20px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          },
+          {
+            "font": "500 20px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          },
+          {
+            "font": "700 20px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          },
+          {
+            "font": "500 16px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          },
+          {
+            "font": "500 20px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          }
+        ]
+      },
+      {
+        "rect": {
+          "x": 571.328125,
+          "y": 152,
+          "width": 241.328125,
+          "height": 210,
+          "top": 152,
+          "right": 812.65625,
+          "bottom": 362,
+          "left": 571.328125
+        },
+        "style": [
+          {
+            "font": "500 20px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "10px"
+          },
+          {
+            "font": "700 18px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          },
+          {
+            "font": "500 16px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          }
+        ]
+      },
+      {
+        "rect": {
+          "x": 828.65625,
+          "y": 152,
+          "width": 241.328125,
+          "height": 210,
+          "top": 152,
+          "right": 1069.984375,
+          "bottom": 362,
+          "left": 828.65625
+        },
+        "style": [
+          {
+            "font": "500 20px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "10px"
+          },
+          {
+            "font": "700 18px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          },
+          {
+            "font": "500 16px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          }
+        ]
+      },
+      {
+        "rect": {
+          "x": 1085.984375,
+          "y": 152,
+          "width": 241.34375,
+          "height": 210,
+          "top": 152,
+          "right": 1327.328125,
+          "bottom": 362,
+          "left": 1085.984375
+        },
+        "style": [
+          {
+            "font": "500 20px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "10px"
+          },
+          {
+            "font": "700 18px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          },
+          {
+            "font": "500 16px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          }
+        ]
+      },
+      {
+        "rect": {
+          "x": 1343.328125,
+          "y": 152,
+          "width": 241.328125,
+          "height": 210,
+          "top": 152,
+          "right": 1584.65625,
+          "bottom": 362,
+          "left": 1343.328125
+        },
+        "style": [
+          {
+            "font": "500 20px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "10px"
+          },
+          {
+            "font": "700 18px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          },
+          {
+            "font": "500 16px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          }
+        ]
+      },
+      {
+        "rect": {
+          "x": 1600.65625,
+          "y": 152,
+          "width": 241.328125,
+          "height": 210,
+          "top": 152,
+          "right": 1841.984375,
+          "bottom": 362,
+          "left": 1600.65625
+        },
+        "style": [
+          {
+            "font": "500 20px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "10px"
+          },
+          {
+            "font": "700 18px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          },
+          {
+            "font": "500 16px \"Jersey 10\", system-ui, sans-serif",
+            "line": "normal",
+            "padding": "0px"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -32,7 +32,7 @@ try {
      r.DAYTIME.force(phase);r.WEATHER.force(weather);
      pools[phase+':'+weather]=r.Adventure.zonePool(node,index,true).map(({id,w,min,max,when,on,pct})=>({id,w,min,max,when,on,pct}));
     }
-    return {templateIndex,name:r.STORY.placeName(node),text:r.STORY.trainerLabel(step.gift?.text||step.text||''),rewardText:step.reward?.text?r.STORY.trainerLabel(step.reward.text):undefined,leader:step.leader?r.STORY.trainerLabel(step.leader):undefined,levelBand:node.lv,scene:r.SCENES?.resolve(node),townScene:step.kind==='heal'?r.SCENES?.resolve({...node,type:'item',bg:step.bg}):undefined,pools,team:step.kind==='gym'?r.STORY.gymTeam(index,step):undefined};
+    return {templateIndex,name:r.STORY.placeName(node),text:r.STORY.trainerLabel(step.gift?.text||step.text||''),rewardText:step.reward?.text?r.STORY.trainerLabel(step.reward.text):undefined,leader:step.leader?r.STORY.trainerLabel(step.leader):undefined,levelBand:node.lv,scene:r.SCENES?.resolve(node),townScene:step.kind==='heal'?r.SCENES?.resolve({...node,kind:'item',type:'item',bg:step.bg}):undefined,pools,team:step.kind==='gym'?r.STORY.gymTeam(index,step):undefined};
    });
    chapters.push({id:'kanto-'+(index+1),ace:r.STORY.aceOf(index),band:r.STORY.bandOf(index),steps,
      gymTrainers:r.Game.S.adv.nodes.filter(n=>n.gymTrainer),leagueTrainers:r.Game.S.adv.nodes.filter(n=>n.league&&n.type==='trainer').map(n=>({...n,trainer:r.STORY.trainerLabel(n.trainer)}))});

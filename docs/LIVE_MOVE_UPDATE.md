@@ -1,5 +1,7 @@
 # Cập nhật chiêu và BattleFX từ live — 16/11/2026
 
+**Cập nhật 19/11/2026:** phần dưới là lịch sử snapshot `b05c8cc201`. Learnset/selector/drawer Kanto production đã tách sang build `663564f3c2`; xem [đối chiếu mới](KANTO_LEARNSETS_2026_11_19_REVIEW.md). Hyper Beam/Giga Impact và các mốc cấp có thay đổi so với changelog cũ. Catalog/Canvas FX vẫn pin b05; không chạy sync engine để suy rằng đã đồng bộ learnset mới.
+
 Đối chiếu bổ sung theo changelog người dùng: [V0_5_02_UPDATE.md](V0_5_02_UPDATE.md). Team/PC và thẻ chi tiết hiện dùng `mainMove` theo species/level, khớp1.057 mẫu native; không còn preview chiêu cố định theo hệ. Xem báo cáo đó để phân biệt các fix đã áp dụng và phần cần vùng mới/trade/raid.
 
 Đã kiểm tra bản công khai [Poké’Catch Online](https://pokecatch-online.netlify.app/) bằng profile thử riêng, không dùng tài khoản/save người dùng. Bản quan sát: **v0.5.02**, BUILD **b05c8cc201**, bundle `app.c0081498f2.js`. [Manifest và SHA256](live-update-2026-11-16/manifest.json); [changelog mới nhất](live-update-2026-11-16/changelog-latest.json).

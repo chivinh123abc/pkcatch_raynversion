@@ -1,0 +1,80 @@
+{
+  "source": {
+    "checkedAt": "2026-11-17T17:15:18.709Z",
+    "build": "663564f3c2",
+    "bootSha256": "582507e63ff69e037d04dadb5710c262f6d2f595a759cfebfee0bd806a1d76dc",
+    "files": [
+      {
+        "key": "app",
+        "url": "https://pokecatch-online.pages.dev/bundle/app.c2b61ea28c.js",
+        "file": "app.c2b61ea28c.js",
+        "sha256": "c2b61ea28c0335d02aa8b394c7d25d289e64f70ea4d272907221f12a81ba207b"
+      },
+      {
+        "key": "css",
+        "url": "https://pokecatch-online.pages.dev/bundle/app.fba7bd13f9.css",
+        "file": "app.fba7bd13f9.css",
+        "sha256": "fba7bd13f9a9668e3f91affd6bf6531a1c8c641eef8a71d0179af21374ac9e33"
+      },
+      {
+        "key": "en",
+        "url": "https://pokecatch-online.pages.dev/bundle/lang-en.f739a4353c.js",
+        "file": "lang-en.f739a4353c.js",
+        "sha256": "f739a4353c6487fec971ac80577e7bf01b801f5057f3d5b0479ecd82a9634a9d"
+      }
+    ],
+    "note": "Only changed app, CSS and English text downloaded; cached index reused. No moves/chapter synchronization."
+  },
+  "rows": [
+    {
+      "raw": 1,
+      "pace": 1,
+      "eff": 1,
+      "contactMs": 328.4000000357628,
+      "recoveryMs": 262.30000001192093,
+      "nextAttackMs": 918.2000000476837
+    },
+    {
+      "raw": 1,
+      "pace": 1,
+      "eff": 0.5,
+      "contactMs": 347.0999999642372,
+      "recoveryMs": 715.6999999880791,
+      "nextAttackMs": 1388.699999988079
+    },
+    {
+      "raw": 2,
+      "pace": 2,
+      "eff": 1,
+      "contactMs": 180.70000004768372,
+      "recoveryMs": 133.0999999642372,
+      "nextAttackMs": 479.4000000357628
+    },
+    {
+      "raw": 2,
+      "pace": 2,
+      "eff": 0.5,
+      "contactMs": 180.20000004768372,
+      "recoveryMs": 361.2999999523163,
+      "nextAttackMs": 706
+    },
+    {
+      "raw": 4,
+      "pace": 2.5,
+      "eff": 1,
+      "contactMs": 140.80000001192093,
+      "recoveryMs": 104.69999998807907,
+      "nextAttackMs": 377.60000002384186
+    },
+    {
+      "raw": 4,
+      "pace": 2.5,
+      "eff": 0.5,
+      "contactMs": 138.39999997615814,
+      "recoveryMs": 285.30000001192093,
+      "nextAttackMs": 555.3999999761581
+    }
+  ],
+  "step": 650,
+  "adventureStep": "()=>Bs()?bs():[]"
+}

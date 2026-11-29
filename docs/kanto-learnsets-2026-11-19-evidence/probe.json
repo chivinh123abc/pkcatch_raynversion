@@ -1,0 +1,284 @@
+{
+  "source": {
+    "checkedAt": "2026-11-17T17:15:18.709Z",
+    "build": "663564f3c2",
+    "bootSha256": "582507e63ff69e037d04dadb5710c262f6d2f595a759cfebfee0bd806a1d76dc",
+    "files": [
+      {
+        "key": "app",
+        "url": "https://pokecatch-online.pages.dev/bundle/app.c2b61ea28c.js",
+        "file": "app.c2b61ea28c.js",
+        "sha256": "c2b61ea28c0335d02aa8b394c7d25d289e64f70ea4d272907221f12a81ba207b"
+      },
+      {
+        "key": "css",
+        "url": "https://pokecatch-online.pages.dev/bundle/app.fba7bd13f9.css",
+        "file": "app.fba7bd13f9.css",
+        "sha256": "fba7bd13f9a9668e3f91affd6bf6531a1c8c641eef8a71d0179af21374ac9e33"
+      },
+      {
+        "key": "en",
+        "url": "https://pokecatch-online.pages.dev/bundle/lang-en.f739a4353c.js",
+        "file": "lang-en.f739a4353c.js",
+        "sha256": "f739a4353c6487fec971ac80577e7bf01b801f5057f3d5b0479ecd82a9634a9d"
+      }
+    ],
+    "note": "Only changed app, CSS and English text downloaded; cached index reused. No moves/chapter synchronization."
+  },
+  "build": "663564f3c2",
+  "functions": {
+    "learnOf": "function ta(t){return[...y[t.id].learnAll]}",
+    "mainMove": "function Lt(t){const n=y[t.id];let o=null,d=-1,w=null;for(const[I,U]of ta(t)){if(I>t.level||(w=U,s.MOVE_BLACKLIST.includes(U)))continue;const oa=a.MOVES[U];if(!oa)continue;const Na=R(U);if(Na<=0)continue;const Ha=Na*Ue(U)/100*(n.types.includes(oa.type)?1.5:1)*Ia(n,oa);Ha>d&&(d=Ha,o=U)}if(!o&&!w)return ft(\"struggle\",R(\"struggle\"));const H=o||w;return ft(H,o?R(H):0)}",
+    "bestMoveAgainst": "function Kt(t,n){const o=y[t.id];let d=null,w=-1;for(const[H,I]of ta(t)){if(H>t.level||s.MOVE_BLACKLIST.includes(I))continue;const U=a.MOVES[I];if(!U)continue;const oa=R(I);if(oa<=0)continue;let Na=1;for(const xt of n)Na*=a.TYPE_CHART[U.type]?.[xt]??1;const Ha=oa*Ue(I)/100*(o.types.includes(U.type)?1.5:1)*Na*Ia(o,U);Ha>w&&(w=Ha,d=I)}return!d||w<=0?Lt(t):ft(d,R(d))}",
+    "moveAcc": "function Ue(t){const n=R(t),[o,d,w]=s.ACC_CURVE;return n<=0?a.MOVES[t]?.acc||100:100-(100-w)*Math.min(1,Math.max(0,n-o)/(d-o))}",
+    "movePower": "function R(t){if(s.MOVE_POWER_OVERRIDES[t]!=null)return s.MOVE_POWER_OVERRIDES[t];const n=a.MOVES[t]?.power||0,o=s.MULTI_HIT[t];return o==null?n:Array.isArray(o)?o.reduce((d,w)=>d+w,0):o===\"2-5\"?n*s.MULTI_HIT_ODDS.reduce((d,w,H)=>d+w*(H+2),0):n*o}",
+    "makeMon": "function Aa(t,n,o={}){return n=Math.min(s.MAX_LEVEL,Math.max(1,n??5)),{uid:x(),id:t,level:n,xp:0,caughtAt:Date.now(),shiny:o.shiny??Math.random()<sa()}}",
+    "statsOf": "function ct(t){const n=y[t.id].stats,o=rt(t),d=nt(t),w=H=>Math.floor((Math.floor(2*n[H]*o/100)+5)*d*(t.taste?a.TASTES.mult(t.taste,H):1));return{hp:Math.floor((Math.floor(2*n.hp*o/100)+o+10)*d),atk:w(\"atk\"),def:w(\"def\"),spa:w(\"spa\"),spd:w(\"spd\"),spe:w(\"spe\")}}",
+    "evolveMon": "function cs(t,n){const o=Xa(t);if(!o)return null;const d=$(o)/Qa(o),w=o.id;o.id=n,o.hp!=null&&(o.hp=Math.round(Qa(o)*d)),$e(n,o.shiny,o.reg),u.stats.evolutions++;for(const I of[u.team,u.link?.stash?.team,...Object.values(u.eventTeams||{})])I?.includes(t)&&Mn(I,t);const H=(a.EVOLUTIONS[w]||[]).some(I=>I.item===\"shed-shell\"&&I.to!==n);return H&&Is(\"shed-shell\"),G(),{uid:t,from:w,to:n,shell:H}}",
+    "nextMoveUnlock": "function qs(t){const n=Lt(t);for(const[o]of y[t.id].learnAll){if(o<=t.level)continue;const d=Lt({...t,level:o});if(d.key!==n.key)return{level:o,move:d}}return null}"
+  },
+  "vileplume": {
+    "raw": [
+      [
+        0,
+        "petal-blizzard"
+      ],
+      [
+        45,
+        "sludge-wave"
+      ]
+    ],
+    "all": [
+      [
+        1,
+        "absorb",
+        43
+      ],
+      [
+        1,
+        "growth",
+        43
+      ],
+      [
+        5,
+        "acid",
+        43
+      ],
+      [
+        8,
+        "sweet-scent",
+        43
+      ],
+      [
+        12,
+        "mega-drain",
+        44
+      ],
+      [
+        17,
+        "poison-powder",
+        44
+      ],
+      [
+        21,
+        "magical-leaf",
+        43
+      ],
+      [
+        23,
+        "lucky-chant",
+        43
+      ],
+      [
+        25,
+        "venoshock",
+        43
+      ],
+      [
+        30,
+        "stun-spore",
+        44
+      ],
+      [
+        35,
+        "petal-blizzard",
+        45
+      ],
+      [
+        38,
+        "grassy-terrain",
+        44
+      ],
+      [
+        39,
+        "sleep-powder",
+        44
+      ],
+      [
+        39,
+        "natural-gift",
+        43
+      ],
+      [
+        43,
+        "giga-drain",
+        44
+      ],
+      [
+        44,
+        "moonlight",
+        44
+      ],
+      [
+        48,
+        "toxic",
+        44
+      ],
+      [
+        53,
+        "moonblast",
+        44
+      ],
+      [
+        57,
+        "sludge-bomb",
+        43
+      ],
+      [
+        61,
+        "sludge-wave",
+        45
+      ],
+      [
+        66,
+        "petal-dance",
+        44
+      ],
+      [
+        85,
+        "leaf-storm",
+        43
+      ]
+    ],
+    "learn": [
+      [
+        1,
+        "absorb",
+        43
+      ],
+      [
+        1,
+        "growth",
+        43
+      ],
+      [
+        5,
+        "acid",
+        43
+      ],
+      [
+        8,
+        "sweet-scent",
+        43
+      ],
+      [
+        12,
+        "mega-drain",
+        44
+      ],
+      [
+        17,
+        "poison-powder",
+        44
+      ],
+      [
+        21,
+        "magical-leaf",
+        43
+      ],
+      [
+        23,
+        "lucky-chant",
+        43
+      ],
+      [
+        25,
+        "venoshock",
+        43
+      ],
+      [
+        30,
+        "stun-spore",
+        44
+      ],
+      [
+        35,
+        "petal-blizzard",
+        45
+      ],
+      [
+        38,
+        "grassy-terrain",
+        44
+      ],
+      [
+        39,
+        "sleep-powder",
+        44
+      ],
+      [
+        39,
+        "natural-gift",
+        43
+      ],
+      [
+        43,
+        "giga-drain",
+        44
+      ],
+      [
+        44,
+        "moonlight",
+        44
+      ],
+      [
+        48,
+        "toxic",
+        44
+      ],
+      [
+        53,
+        "moonblast",
+        44
+      ],
+      [
+        57,
+        "sludge-bomb",
+        43
+      ],
+      [
+        61,
+        "sludge-wave",
+        45
+      ],
+      [
+        66,
+        "petal-dance",
+        44
+      ],
+      [
+        85,
+        "leaf-storm",
+        43
+      ]
+    ],
+    "main": {
+      "key": "acid",
+      "name": "Acid",
+      "type": "poison",
+      "cat": "spec",
+      "power": 40,
+      "acc": 100
+    }
+  }
+}

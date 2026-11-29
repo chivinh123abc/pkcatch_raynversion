@@ -1,0 +1,29 @@
+import ts from 'typescript';
+import fs from 'node:fs/promises';import path from 'node:path';import{createHash}from'node:crypto';import{chromium}from'@playwright/test';
+const root='scratch/live-update-2026-11-18',previous='scratch/live-update-2026-11-17',old='scratch/visual-parity/reference-2026-11-14',out='docs/evolution-2026-11-18-evidence';
+const source=JSON.parse(await fs.readFile('docs/shell-2026-11-18-evidence/source.json','utf8')),app=source.files.find(f=>f.key==='app'),css=source.files.find(f=>f.key==='css');
+let injectedApp=await fs.readFile(root+'/'+app.file,'utf8');if(createHash('sha256').update(injectedApp).digest('hex')!==app.sha256)throw Error('Unverified evolution source');
+const fxAst=ts.createSourceFile('fx',await fs.readFile('src/utils/giftLinkFxEngine.ts','utf8'),99,true),keys=new Set();function texts(n){if(ts.isCallExpression(n)&&n.expression.getText(fxAst)==='e'&&ts.isStringLiteral(n.arguments[0]))keys.add(n.arguments[0].text);ts.forEachChild(n,texts);}texts(fxAst);
+const browser=await chromium.launch({channel:'chrome',headless:true});
+try{
+ const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block'});
+ await context.addInitScript(()=>localStorage.setItem('pokecatch.lang','en'));
+ await context.route('**/*',async route=>{
+  const pathname=decodeURIComponent(new URL(route.request().url()).pathname),name=path.basename(pathname);
+  for(const file of pathname==='/'?[root+'/index.html']:[root+'/'+name,previous+'/'+name,old+'/'+name,'public'+pathname])try{
+   let body=await fs.readFile(file);if(name===app.file)body=Buffer.from(injectedApp.replace('a.App={','globalThis.__reference=a,a.App={'));
+   return route.fulfill({body,contentType:{'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.svg':'image/svg+xml'}[path.extname(file)]||'application/octet-stream'});
+  }catch{}await route.abort();
+ });
+ const page=await context.newPage();page.setDefaultTimeout(10000);await page.goto('https://pokecatch-online.pages.dev/');await page.waitForFunction(()=>window.__reference?.Title?.show);
+
+
+ await fs.mkdir(out,{recursive:true});
+ const result=await page.evaluate(()=>{const r=window.__reference,g=r.Game;document.querySelectorAll('.title-fx').forEach(e=>e.remove());document.body.classList.remove('titled');g.S.reducedAnim=true;if(g.S.adv)g.S.adv.paused=true;g.S.mons=[[1,16],[4,40],[10,8],[64,100],[25,5],[133,40]].map(([id,lv])=>g.makeMon(id,lv));g.S.team=[g.S.mons[0].uid];for(const m of g.S.mons)g.registerDex(m.id,m.shiny);r.Screens.team.init();r.App.show('team');r.Screens.team.render();return{before:g.S.mons.map(m=>({uid:m.uid,id:m.id,level:m.level,ready:g.levelEvolution(m)})),sideMons:g.sideMons().map(m=>m.uid),sideMonsSource:g.sideMons.toString()};});
+ const guide=page.getByRole('button',{name:/^got it!?$/i});if(await guide.isVisible())await guide.click();await page.waitForTimeout(200);
+ await page.evaluate(()=>window.__reference.UI.monDetail(window.__reference.Game.S.team[0]));await page.locator('.mon-card').waitFor();
+ result.inspect=await page.locator('.mon-card').evaluate(card=>{const b=card.querySelector('.evo-btn'),style=getComputedStyle(b),pseudo=getComputedStyle(b,'::after');return{position:style.position,button:b.getBoundingClientRect().toJSON(),after:{width:pseudo.width,height:pseudo.height},actions:b.parentElement.outerHTML};});await page.locator('.mon-card').screenshot({path:out+'/native-inspect-ready.png'});await page.locator('.mon-card .dc-x').click();
+ result.button={text:await page.locator('#pc-evo-all').innerText(),title:await page.locator('#pc-evo-all').getAttribute('title')};await page.locator('#pc-evo-all').click();await page.screenshot({path:out+'/native-evolve-all-confirm.png'});result.confirm=await page.locator('.modal').last().innerText();result.confirmHtml=await page.locator('.modal').last().evaluate(e=>e.outerHTML);await page.waitForTimeout(300);await page.screenshot({path:out+'/native-evolve-all-confirm.png'});await page.getByRole('button',{name:'Evolve',exact:true}).last().click();await page.locator('.oc-modal').waitFor();result.recap=await page.locator('.oc-modal').innerText();result.recapHtml=await page.locator('.oc-modal').evaluate(e=>e.outerHTML);await page.locator('.oc-modal').screenshot({path:out+'/native-evolve-all-recap.png'});result.after=await page.evaluate(()=>window.__reference.Game.S.mons.map(m=>({uid:m.uid,id:m.id,level:m.level})));result.buttonHidden=await page.locator('#pc-evo-all').evaluate(e=>e.hidden);
+ result.autoCases=await page.evaluate(()=>{const g=window.__reference.Game;g.S.mons=[g.makeMon(10,6),g.makeMon(10,6)];g.S.team=[g.S.mons[0].uid];const feed=g.feedFamily(10,3);g.S.mons=[g.makeMon(4,15)];g.S.team=[];g.addItem('rare-candy',1);const candy=g.useItem(g.S.mons[0].uid,'rare-candy');return{feed,candy,methods:{feed:g.feedFamily.toString(),candy:g.useItem.toString()}};});
+ result.source=source;const ast=ts.createSourceFile('native',injectedApp,99,true),teamAt=injectedApp.indexOf('const V=()=>B.sideMons'),functions={};function visit(n){if(ts.isFunctionDeclaration(n)&&['xe','sa'].includes(n.name?.text)&&n.pos>teamAt-200&&n.pos<teamAt+20000)functions[n.name.text]=n.getText(ast);ts.forEachChild(n,visit);}visit(ast);let scope;function locate(n){if(n.pos<=teamAt&&n.end>teamAt){if(ts.isFunctionLike(n))scope=n;ts.forEachChild(n,locate);}}locate(ast);function vars(n){if(ts.isFunctionDeclaration(n))return;if(ts.isVariableDeclaration(n)&&['A','ce'].includes(n.name.getText(ast)))functions[n.name.getText(ast)]=n.getText(ast);ts.forEachChild(n,vars);}vars(scope);result.methods=functions;await fs.writeFile(out+'/followup-native.json',JSON.stringify(result,null,2));console.log({button:result.button,confirm:result.confirm,recap:result.recap,after:result.after.map(m=>m.id),buttonHidden:result.buttonHidden});
+}finally{await browser.close();}

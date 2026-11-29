@@ -12,7 +12,7 @@ import { PanelInfo } from './PanelHeading';
 import { InventoryDialog } from './InventoryDialog';
 import { PokemonDetails } from './PokemonDetails';
 
-export function RightPanel() {
+export function RightPanel({onPreviewChapter}:{onPreviewChapter?:(chapterId:string)=>void}) {
   const { chapterRun, currentChapterId, currentStep, pokedexCaught, pokedexSeen, party, pcBox, berryBuffs, items, balls, newCatchCard } = useGameStore();
   const chapter = getCurrentChapter({currentChapterId,chapterRun});
   const [folded, setFolded] = useState(false), [bagOpen, setBagOpen] = useState(false), [detail, setDetail] = useState<number | null>(null);
@@ -24,7 +24,7 @@ export function RightPanel() {
   const species = [...new Set(found.sections.flatMap(section => section.entries.map(entry => entry.speciesId)))];
   const owned = new Set([...party,...pcBox].map(mon => mon.speciesId)), caught = new Set(pokedexCaught), seen = new Set([...pokedexSeen,...pokedexCaught]);
   const count = species.filter(id => caught.has(id) && owned.has(id)).length;
-  const inventory = Object.entries({ ...items, ...Object.fromEntries(Object.entries(balls).filter(([,quantity]) => quantity > 0)) }).filter(([,quantity]) => quantity > 0) as [string,number][];
+  const inventory = Object.entries({ ...items, ...Object.fromEntries(Object.entries(balls).filter(([,quantity]) => quantity > 0)) }).filter(([item,quantity]) => item!=='link-cable'&&quantity > 0) as [string,number][];
   const renderGroup = (section: FoundSection) => <Fragment key={section.key}>
     {section.label && <div className={`zone-cond${section.active ? ' now' : ' off'}`}><span><span className="zone-cond-ic">{section.icon}</span>{section.label}</span>{section.active && <span className="zone-cond-now">now</span>}</div>}
     <div className={`zone-grid${section.active ? '' : ' off'}`}>{section.entries.map(entry => {
@@ -51,6 +51,6 @@ export function RightPanel() {
       <div className="zone-scroll" id="found-content" hidden={folded}>{found.sections.map(renderGroup)}</div>
     </div></section>
     {bagOpen && !newCatchCard && <InventoryDialog entries={inventory} onClose={() => setBagOpen(false)} />}
-    {detail !== null && !newCatchCard && <PokemonDetails speciesId={detail} onClose={() => setDetail(null)} />}
+    {detail !== null && !newCatchCard && <PokemonDetails speciesId={detail} onClose={() => setDetail(null)} onPreviewChapter={onPreviewChapter}/>}
   </aside>;
 }

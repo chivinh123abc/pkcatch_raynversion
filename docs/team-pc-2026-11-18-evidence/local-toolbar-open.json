@@ -1,0 +1,52 @@
+{
+  ".pc-more": {
+    "x": 16,
+    "y": 662,
+    "width": 348,
+    "height": 116,
+    "top": 662,
+    "right": 364,
+    "bottom": 778,
+    "left": 16
+  },
+  "#pc-type-btn": {
+    "x": 30,
+    "y": 724,
+    "width": 149.78125,
+    "height": 40,
+    "top": 724,
+    "right": 179.78125,
+    "bottom": 764,
+    "left": 30
+  },
+  "#pc-evo": {
+    "x": 187.78125,
+    "y": 724,
+    "width": 162.21875,
+    "height": 40,
+    "top": 724,
+    "right": 350,
+    "bottom": 764,
+    "left": 187.78125
+  },
+  "#pc-sort": {
+    "x": 30,
+    "y": 676,
+    "width": 278,
+    "height": 40,
+    "top": 676,
+    "right": 308,
+    "bottom": 716,
+    "left": 30
+  },
+  "#pc-dir": {
+    "x": 316,
+    "y": 676,
+    "width": 34,
+    "height": 40,
+    "top": 676,
+    "right": 350,
+    "bottom": 716,
+    "left": 316
+  }
+}

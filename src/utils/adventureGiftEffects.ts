@@ -1,15 +1,17 @@
 import {getItemSpriteUrl,getPokemonArtUrl,getPokemonSpecies,getPokemonSpriteUrl} from '../data/pokemonData';
 import sprites from '../data/showdownSprites.json';
 import translations from '../data/giftTranslations.json';
+import evolutionReference from '../data/evolutionReference.json';
 import {TYPE_COLORS} from '../data/typeChart';
 import type {AdventureGift} from '../types/game';
 import {nativeFxRuntime} from './nativeFxRuntime';
 import {createLinkFx} from './giftLinkFxEngine';
 import {createItemFX} from './giftItemFXEngine';
 import {giftSpriteGlow} from './giftSpriteGlow';
+import {evolutionGlow,warmEvolutionArtwork} from '../game/presentation/evolutionArtwork';
 
 const esc=(text:unknown)=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
-const t=(key:string,values:Record<string,unknown>={})=>(translations[key]||key).replace(/\{(\w+)\}/g,(_,name)=>String(values[name]??`{${name}}`));
+const t=(key:string,values:Record<string,unknown>={})=>(evolutionReference.translations[key]||translations[key]||key).replace(/\{(\w+)\}/g,(_,name)=>String(values[name]??`{${name}}`));
 const types=(id:number)=>getPokemonSpecies(id).types.map(type=>`<span class="type sm" style="--tc:${TYPE_COLORS[type]};background:var(--tc)">${type}</span>`).join(' ');
 const itemName=(id:string)=>id.split('-').map(word=>word[0].toUpperCase()+word.slice(1)).join(' ');
 
@@ -51,6 +53,10 @@ export function adventureGiftEffects(signal:AbortSignal) {
  const cleanup=()=>{timers.forEach(clearTimeout);frames.forEach(cancelAnimationFrame);cleanups.forEach(fn=>fn());observer.disconnect();for(const root of roots){root.getAnimations({subtree:true}).forEach(animation=>animation.cancel());root.remove();}roots.clear();};
  signal.addEventListener('abort',cleanup,{once:true});
  return {
+  async evolve(from:number,to:number,shiny:boolean,onEvolve:()=>void){
+   active();await warmEvolutionArtwork([from,to],shiny);active();
+   const engine:any=createLinkFx({...context,a:{...a,UI:{...a.UI,spriteGlow:evolutionGlow,artSrc:(id:number,shiny:boolean,still=false)=>still?getPokemonSpriteUrl(id,shiny):getPokemonArtUrl(id,shiny)}}});await engine.evolve({from,to,shiny,onEvolve:()=>{active();onEvolve();}});active();
+  },
   async play(gift:AdventureGift,speed:number):Promise<number|string>{
    active();
    if(gift.items?.length){

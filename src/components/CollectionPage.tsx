@@ -5,29 +5,37 @@ import { useGameStore } from '../store/useGameStore';
 import { PokemonInstance, PokemonType } from '../types/game';
 import { PokemonDetails, PokemonSprite } from './PokemonDetails';
 import { collectionMove, experiencePercent, totalStats } from './collectionUtils';
+import {comparePc} from '../game/domain/pcSort';
 import { RarityGlow } from './RarityGlow';
 import { pokemonRarity } from '../game/presentation/pokemonRarity';
 import { TypeBadge } from './TypeBadge';
 import { FilterSelect } from './FilterSelect';
 import { miniTeamSpriteScale } from '../game/presentation/miniTeam';
 import { currentLevelCap } from '../game/domain/levelCap';
+import {selectedRoster} from '../game/domain/teamSelection';
+import {useCollectionDrag} from '../game/presentation/useCollectionDrag';
+import {canEvolve as readyToEvolve,levelEvolutions,type EvolutionRecap} from '../game/domain/evolution';
+import {EvolutionBatchDialog} from './EvolutionBatchDialog';
+import {PcToolbar} from './PcToolbar';
 
 type Tab = 'team' | 'pokedex';
 const regions = ['Kanto', 'Johto', 'Hoenn', 'Sinnoh', 'Unova'];
-const PAGE_SIZE = 60;
 
-export function CollectionPage({ tab }: { tab: Tab }) {
-  const { party, pcBox, buddy, pokedexSeen, pokedexCaught, newCatchCard, partyPresets, activePartyPreset,badges,completedChapters,
-    selectPartyPreset, depositPokemon, withdrawPokemon, movePartyMember, movePcPokemon } = useGameStore();
+export function CollectionPage({ tab,onPreviewChapter }: { tab: Tab;onPreviewChapter?:(chapterId:string)=>void }) {
+  const state=useGameStore();
+  const { buddy, pokedexSeen, pokedexCaught, newCatchCard, partyPresets, activePartyPreset,badges,completedChapters,
+    selectPartyPreset, depositPokemon, withdrawPokemon, movePartyMember, movePcPokemon } = state;
+  const {party,pcBox}=selectedRoster(state);
   const [query, setQuery] = useState('');
   const levelCap=currentLevelCap({badges,completedChapters});
   const [type, setType] = useState('');
+  const [pcTypes,setPcTypes]=useState<PokemonType[]>([]);
   const [status, setStatus] = useState('all');
   const [shinyOnly, setShinyOnly] = useState(false);
   const [canEvolve, setCanEvolve] = useState(false);
+  const [batch,setBatch]=useState<{count:number;rows:EvolutionRecap[]|null}|null>(null);
   const [sort, setSort] = useState('recent');
   const [descending, setDescending] = useState(true);
-  const [page, setPage] = useState(0);
   const [notice, setNotice] = useState('');
   const [pendingSwap, setPendingSwap] = useState<string | null>(null);
   const [detail, setDetail] = useState<{ id: number; uid?: string } | null>(null);
@@ -55,6 +63,7 @@ export function CollectionPage({ tab }: { tab: Tab }) {
   const caught = new Set(pokedexCaught.filter(id => id >= 1 && id <= 151));
   const seen = new Set([...pokedexSeen, ...caught]);
   const owned = [...party, ...pcBox];
+  const evolveAllCount=owned.filter(mon=>levelEvolutions(mon,owned).length>0).length;
   const shinyIds = new Set(owned.filter(mon => mon.isShiny).map(mon => mon.speciesId));
   const percent = caught.size / ALL_SPECIES.length * 100;
   const matches = (id: number) => {
@@ -62,25 +71,17 @@ export function CollectionPage({ tab }: { tab: Tab }) {
     return `${id} ${species.name}`.toLowerCase().includes(query.trim().toLowerCase()) && (!type || species.types.includes(type as PokemonType));
   };
   const box = useMemo(() => {
-    const filtered = pcBox.filter(mon => matches(mon.speciesId) && (!shinyOnly || mon.isShiny)
-      && (!canEvolve || (getPokemonSpecies(mon.speciesId).evolvesTo?.level <= mon.level)));
-    if (sort === 'custom') return descending ? filtered : filtered.reverse();
-    return filtered.sort((a, b) => {
-      const value = sort === 'name' ? getPokemonSpecies(a.speciesId).name.localeCompare(getPokemonSpecies(b.speciesId).name)
-        : sort === 'number' ? a.speciesId - b.speciesId : sort === 'level' ? a.level - b.level
-        : sort === 'rarity' ? pokemonRarity(a.speciesId).index - pokemonRarity(b.speciesId).index
-        : sort === 'stats' ? totalStats(a) - totalStats(b) : a.caughtAt - b.caughtAt;
-      return descending ? -value : value;
-    });
-  }, [pcBox, query, type, shinyOnly, canEvolve, sort, descending]);
-  const maxPage = Math.max(0, Math.ceil(box.length / PAGE_SIZE) - 1);
-  const currentPage = Math.min(page, maxPage);
+    const filtered = pcBox.filter(mon => (!query.trim() || getPokemonSpecies(mon.speciesId).name.toLowerCase().includes(query.trim().toLowerCase()) || String(mon.speciesId)===query.trim()) && (!pcTypes.length || getPokemonSpecies(mon.speciesId).types.some(t=>pcTypes.includes(t))) && (!shinyOnly || mon.isShiny)
+      && (!canEvolve || readyToEvolve(mon,owned,state.items)));
+    if (sort === 'custom') return filtered;
+    return filtered.sort((a,b)=>descending?comparePc(a,b,sort):-comparePc(a,b,sort));
+  }, [pcBox, party, state.items, query, pcTypes, shinyOnly, canEvolve, sort, descending]);
   const dex = ALL_SPECIES.filter(species => matches(species.id) && (!shinyOnly || shinyIds.has(species.id))
     && (status === 'all' || (status === 'caught' ? caught.has(species.id) : status === 'seen' ? seen.has(species.id) && !caught.has(species.id) : status === 'missing' ? !caught.has(species.id) : !seen.has(species.id))));
   const selectedMon = detail?.uid ? owned.find(mon => mon.uid === detail.uid) : undefined;
   const attempt = (action: () => boolean) => {
     const success = action();
-    setNotice(success ? 'Team updated.' : 'Wait for the current animation to finish. Keep at least one healthy Pokémon in your team.');
+    setNotice('');
     if (success) { setDetail(null); setPendingSwap(null); }
     return success;
   };
@@ -93,9 +94,10 @@ export function CollectionPage({ tab }: { tab: Tab }) {
     const direction = from < index ? 1 : -1;
     attempt(() => { for (let i = from; i !== index; i += direction) if (!movePartyMember(uid, direction)) return false; return true; });
   };
-  const types = <FilterSelect value={type} aria-label="Filter by type" onChange={event => { setType(event.target.value); setPage(0); }}><option value="">Types</option>{Object.keys(TYPE_COLORS).map(value => <option key={value}>{value}</option>)}</FilterSelect>;
-  const shiny = <button className={`chip btn small replica-shiny-filter ${shinyOnly ? 'gold' : 'ghost'}`} aria-label="Shinies" aria-pressed={shinyOnly} onClick={() => { setShinyOnly(!shinyOnly); setPage(0); }}><i className="shiny-mk" aria-hidden="true"/><span className="filter-label"> Shinies</span></button>;
-  const evolveFilter = <button className={`chip btn small replica-evolve-filter ${canEvolve ? 'gold' : 'ghost'}`} aria-pressed={canEvolve} onClick={() => { setCanEvolve(!canEvolve); setPage(0); }}>Can evolve</button>;
+  useCollectionDrag(section,tab==='team',drop=>{if(drop.zone==='team'&&drop.index!==undefined)dropOnSlot(drop.uid,drop.index);else if(drop.zone==='pc'&&drop.source==='team')attempt(()=>depositPokemon(drop.uid));else if(drop.zone==='pc'&&drop.source==='pc'&&sort==='custom'&&drop.beforeUid)attempt(()=>movePcPokemon(drop.uid,drop.beforeUid!));});
+  const types = <FilterSelect value={type} aria-label="Filter by type" onChange={event => { setType(event.target.value); }}><option value="">Types</option>{Object.keys(TYPE_COLORS).map(value => <option key={value}>{value}</option>)}</FilterSelect>;
+  const shiny = <button className={`chip btn small replica-shiny-filter ${shinyOnly ? 'gold' : 'ghost'}`} aria-label="Shinies" aria-pressed={shinyOnly} onClick={() => { setShinyOnly(!shinyOnly);  }}><i className="shiny-mk" aria-hidden="true"/><span className="filter-label"> Shinies</span></button>;
+  const evolveFilter = <button className={`chip btn small replica-evolve-filter ${canEvolve ? 'gold' : 'ghost'}`} aria-pressed={canEvolve} onClick={() => { setCanEvolve(!canEvolve);  }}>Can evolve</button>;
   const sortFilter = <select className="replica-sort" aria-label="Sort PC" value={sort} onChange={event => setSort(event.target.value)}><option value="recent">Recent</option><option value="number">Pokédex No.</option><option value="name">Name</option><option value="level">Level</option><option value="rarity">Rarity</option><option value="stats">Stats</option><option value="custom">Custom</option></select>;
   const reverseFilter = <button className="btn small ghost" aria-label="Reverse PC sort" onClick={() => setDescending(!descending)}>{descending ? '↓' : '↑'}</button>;
   const regionFilter = <FilterSelect aria-label="Pokédex region" defaultValue=""><option value="">Regions</option><option value="kanto">Kanto</option>{regions.slice(1).map(name => <option key={name} disabled>{name} · Locked</option>)}</FilterSelect>;
@@ -111,7 +113,7 @@ export function CollectionPage({ tab }: { tab: Tab }) {
   return <section ref={section} className="collection-page" id={`screen-${tab}`} style={{'--mini-h':mini.visible?`${mini.height}px`:'0px','--topbar-h':`${mini.top}px`} as React.CSSProperties} aria-label={tab === 'team' ? 'Team and PC' : 'Pokédex'}>
     {tab === 'team' ? <>
       <div className="map-region team-panel" style={{ '--c': '#3b6fe0' } as React.CSSProperties}>
-        <div className="map-head"><img src="/assets/items/poke-ball.png" alt="" /><h2>Team</h2><span className="replica-help" title="Select a Pokémon for details. Drag to reorder, or use the Move buttons on its card.">?</span>
+        <div className="map-head"><img src="/assets/items/poke-ball.png" alt="" /><h2>Team</h2><span className="replica-help" title="Drag a Pokémon from the PC into your team (or back) to swap them. On the road, changes take effect at the next Pokémon Center.">?</span>
           <div className="seg team-sets" aria-label="Saved teams">{Array.from({ length: 5 }, (_, index) => {
             const ids = index === activePartyPreset ? party.map(mon => mon.uid) : partyPresets[index];
             const lead = owned.find(mon => mon.uid === ids?.[0]);
@@ -124,38 +126,34 @@ export function CollectionPage({ tab }: { tab: Tab }) {
         <div ref={teamSlots} id="team-slots" className={`team-slots ${pendingSwap ? 'awaiting-swap' : ''}`}>
           {Array.from({ length: 6 }, (_, index) => {
             const mon = party[index];
-            return mon ? <button className="slot filled" key={mon.uid} data-fainted={mon.currentHp <= 0 ? '' : undefined} draggable onDragStart={event => event.dataTransfer.setData('text/plain', mon.uid)} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); dropOnSlot(event.dataTransfer.getData('text/plain'), index); }} onClick={() => chooseTeam(mon)} aria-label={`Team ${getPokemonSpecies(mon.speciesId).name}, level ${mon.level}`}>
+            return mon ? <button className="slot filled" data-mon-drag={mon.uid} data-mon-source="team" data-team-slot={index} key={mon.uid} data-fainted={mon.currentHp <= 0 ? '' : undefined} draggable onDragStart={event => event.dataTransfer.setData('text/plain', mon.uid)} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); dropOnSlot(event.dataTransfer.getData('text/plain'), index); }} onClick={() => chooseTeam(mon)} aria-label={`Team ${getPokemonSpecies(mon.speciesId).name}, level ${mon.level}`}>
               <div className="slot-types">{getPokemonSpecies(mon.speciesId).types.map(value => <TypeBadge key={value} type={value} small/>)}</div>
               {buddy.uid === mon.uid && <span className="slot-buddy"><img src="/assets/items/love-ball.png" alt="Buddy" /></span>}
               <div className="replica-team-art"><PokemonSprite id={mon.speciesId} shiny={mon.isShiny} scale={3} /></div>
               <div className="name">{mon.nickname || getPokemonSpecies(mon.speciesId).name}{mon.isShiny && <> <i className="shiny-mk" role="img" aria-label="Shiny"/></>}</div><div className="lv" title="Move preview">Lv. {mon.level} · {collectionMove(mon)}</div>
               <div className="xpbar" role="progressbar" aria-label={`${getPokemonSpecies(mon.speciesId).name} EXP`} aria-valuenow={Math.round(experiencePercent(mon,levelCap))} aria-valuemin={0} aria-valuemax={100}><div style={{ width: `${experiencePercent(mon,levelCap)}%` }} /></div>
-            </button> : <button className="slot empty" key={`empty-${index}`} onClick={findSpace} aria-label={`Empty team slot ${index + 1}`} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); dropOnSlot(event.dataTransfer.getData('text/plain'), index); }}><span>Free slot</span><small>Pick a Pokémon from the PC</small></button>;
+            </button> : <button className="slot empty" data-team-slot={index} key={`empty-${index}`} onClick={findSpace} aria-label={`Empty team slot ${index + 1}`} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); dropOnSlot(event.dataTransfer.getData('text/plain'), index); }}><span>Free slot</span><small>Pick a Pokémon from the PC</small></button>;
           })}
         </div>
       </div>
       <div ref={element=>{miniTeam.current=element;if(element)element.inert=!mini.visible;}} id="team-mini" className={`team-mini${mini.visible?' show':''}`} style={{left:mini.left,width:mini.width,top:mini.top}} aria-label="Compact team" aria-hidden={!mini.visible}>
         {Array.from({length:6},(_,index)=>{
           const mon=party[index];
-          return mon?<button key={mon.uid} className="slot filled" aria-label={`Compact team ${getPokemonSpecies(mon.speciesId).name}, level ${mon.level}`} draggable onDragStart={event=>event.dataTransfer.setData('text/plain',mon.uid)} onDragOver={event=>event.preventDefault()} onDrop={event=>{event.preventDefault();dropOnSlot(event.dataTransfer.getData('text/plain'),index);}} onClick={()=>inspect(mon.speciesId,mon.uid)}>
+          return mon?<button key={mon.uid} className="slot filled" data-mon-drag={mon.uid} data-mon-source="team" data-team-slot={index} aria-label={`Compact team ${getPokemonSpecies(mon.speciesId).name}, level ${mon.level}`} draggable onDragStart={event=>event.dataTransfer.setData('text/plain',mon.uid)} onDragOver={event=>event.preventDefault()} onDrop={event=>{event.preventDefault();dropOnSlot(event.dataTransfer.getData('text/plain'),index);}} onClick={()=>inspect(mon.speciesId,mon.uid)}>
             <div className="w" style={{width:'100%',height:mini.mobile?38:84,display:'grid',placeItems:'center'}}><PokemonSprite id={mon.speciesId} shiny={mon.isShiny} scale={miniTeamSpriteScale(mon.speciesId,mini.mobile)}/></div>
             <div className="name">{getPokemonSpecies(mon.speciesId).name}{mon.isShiny&&<> <i className="shiny-mk" role="img" aria-label="Shiny"/></>}</div><div className="lv">Lv. {mon.level}</div>
             <div className="xpbar"><div style={{width:`${experiencePercent(mon,levelCap)}%`}}/></div>
-          </button>:<div key={`compact-empty-${index}`} className="slot empty" aria-label={`Empty compact team slot ${index+1}`} onDragOver={event=>event.preventDefault()} onDrop={event=>{event.preventDefault();dropOnSlot(event.dataTransfer.getData('text/plain'),index);}}/>;
+          </button>:<div key={`compact-empty-${index}`} className="slot empty" data-team-slot={index} aria-label={`Empty compact team slot ${index+1}`} onDragOver={event=>event.preventDefault()} onDrop={event=>{event.preventDefault();dropOnSlot(event.dataTransfer.getData('text/plain'),index);}}/>;
         })}
       </div>
       {pendingSwap && <div className="replica-swap-hint" role="status">Choose the team Pokémon to replace.<button className="btn small ghost" onClick={() => setPendingSwap(null)}>Cancel</button></div>}
-      <div className="pc-sticky"><div className="pc-filters">
-        <input ref={search} type="search" placeholder="Search a Pokémon…" aria-label="Search PC" value={query} onChange={event => { setQuery(event.target.value); setPage(0); }} />
-        {types}{shiny}{evolveFilter}<div className="replica-sortbox">{sortFilter}{reverseFilter}</div>{extraFilters}
-      </div></div>
+      <PcToolbar search={search} query={query} setQuery={setQuery} types={pcTypes} setTypes={setPcTypes} shiny={shinyOnly} setShiny={setShinyOnly} evo={canEvolve} setEvo={setCanEvolve} sort={sort} setSort={setSort} descending={descending} reverse={()=>setDescending(!descending)} evolveCount={evolveAllCount} evolveDisabled={!!state.evolutionPresentation} evolveAll={()=>setBatch({count:evolveAllCount,rows:null})}/>
       <div id="pc-grid" className="pc-grid" aria-label="PC storage" onDragOver={event => event.preventDefault()} onDrop={event => { if (event.target !== event.currentTarget) return; const uid = event.dataTransfer.getData('text/plain'); if (party.some(mon => mon.uid === uid)) attempt(() => depositPokemon(uid)); }}>
         {!box.length && <p className="replica-empty">{pcBox.length ? 'No matching Pokémon.' : 'The PC is empty. Pokémon caught while your team is full end up here.'}</p>}
-        {box.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE).map(mon => <button className="pc-cell" key={mon.uid} draggable onDragStart={event => event.dataTransfer.setData('text/plain', mon.uid)} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); event.stopPropagation(); const uid = event.dataTransfer.getData('text/plain'); if (party.some(mon => mon.uid === uid)) attempt(() => depositPokemon(uid)); else if (sort === 'custom') attempt(() => movePcPokemon(uid, mon.uid)); }} onClick={() => inspect(mon.speciesId, mon.uid)} aria-label={`PC ${getPokemonSpecies(mon.speciesId).name}, level ${mon.level}`} title={`${getPokemonSpecies(mon.speciesId).name} · Lv. ${mon.level}`}>
-          <RarityGlow id={mon.speciesId}/>{buddy.uid === mon.uid && <img className="pc-buddy" src="/assets/items/love-ball.png" alt="Buddy" />}<div className="replica-pc-art"><PokemonSprite id={mon.speciesId} shiny={mon.isShiny} scale={2} /></div><span className="lvl">{mon.isShiny&&<i className="shiny-mk" role="img" aria-label="Shiny"/>}Lv. {mon.level}</span><div className="pc-xp"><div style={{ width: `${experiencePercent(mon,levelCap)}%` }} /></div>
+        {box.map(mon => <button className="pc-cell" data-mon-drag={mon.uid} data-mon-source="pc" key={mon.uid} draggable onDragStart={event => event.dataTransfer.setData('text/plain', mon.uid)} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); event.stopPropagation(); const uid = event.dataTransfer.getData('text/plain'); if (party.some(mon => mon.uid === uid)) attempt(() => depositPokemon(uid)); else if (sort === 'custom') attempt(() => movePcPokemon(uid, mon.uid)); }} onClick={() => inspect(mon.speciesId, mon.uid)} aria-label={`PC ${getPokemonSpecies(mon.speciesId).name}, level ${mon.level}`} title={`${getPokemonSpecies(mon.speciesId).name} · Lv. ${mon.level}`}>
+          <RarityGlow id={mon.speciesId}/>{readyToEvolve(mon,owned,state.items)&&<i className="pc-evo" aria-label="Can evolve">▲</i>}{buddy.uid === mon.uid && <img className="pc-buddy" src="/assets/items/love-ball.png" alt="Buddy" />}<div className="replica-pc-art"><PokemonSprite id={mon.speciesId} shiny={mon.isShiny} scale={2} /></div><span className="lvl">{mon.isShiny&&<i className="shiny-mk" role="img" aria-label="Shiny"/>}Lv. {mon.level}</span><div className="pc-xp"><div style={{ width: `${experiencePercent(mon,levelCap)}%` }} /></div>
         </button>)}
       </div>
-      {maxPage > 0 && <div className="replica-pagination"><button className="btn small ghost" disabled={!currentPage} onClick={() => setPage(currentPage - 1)}>Previous</button><span>{currentPage + 1} / {maxPage + 1}</span><button className="btn small ghost" disabled={currentPage === maxPage} onClick={() => setPage(currentPage + 1)}>Next</button></div>}
     </> : <>
       <div className="map-region dex-hero" style={{ '--c': '#e3353b' } as React.CSSProperties}>
         <div className="map-head"><img src="/assets/sidebar/pok_dex.png" alt="" /><h2>Pokédex</h2><span className="replica-help" title="Track the Pokémon you have seen and caught.">?</span><div className="map-sum"><span>Seen <b>{seen.size}</b></span><span>✦ Shinies <b>{shinyIds.size}</b></span><span>Regions complete <b>{caught.size === ALL_SPECIES.length ? 1 : 0}/1</b></span></div></div>
@@ -171,12 +169,13 @@ export function CollectionPage({ tab }: { tab: Tab }) {
       <div className="map-region dex-region replica-dex-region" style={{ '--c': '#e3353b', '--rc': '#e3353b' } as React.CSSProperties}>
         <button className="map-head replica-region-heading" onClick={() => setDexOpen(!dexOpen)} aria-expanded={dexOpen}><h2>Kanto</h2><div className="map-sum">{ALL_SPECIES.length - caught.size} to go <b>{caught.size} / {ALL_SPECIES.length}</b><span className="replica-region-meter"><i style={{ width: `${percent}%` }} /></span>{dexOpen ? '▾' : '▸'}</div></button>
         {dexOpen && <div className="dex-grid">{!dex.length && <p className="replica-empty">No matching Pokémon.</p>}{dex.map(species => <button key={species.id} className={`dex-cell ${caught.has(species.id) ? 'caught' : seen.has(species.id) ? 'seen' : 'unknown'}`} onClick={() => inspect(species.id)} aria-label={`Number ${species.id}, ${seen.has(species.id) ? species.name : 'unknown'}, ${caught.has(species.id) ? 'caught' : 'not caught'}`}>
-          <RarityGlow id={species.id}/><span className="replica-dex-owned">{caught.has(species.id) && <img src="/assets/items/poke-ball.png" alt="Caught" />}</span><div className="replica-dex-art"><PokemonSprite id={species.id} scale={2} unknown={!seen.has(species.id)} /></div><div className="num">No. {String(species.id).padStart(3, '0')}</div><div className="nm">{seen.has(species.id) ? species.name : '???'}</div>
+          <RarityGlow id={species.id}/><span className="replica-dex-owned">{caught.has(species.id) && <img src="/assets/items/poke-ball.png" alt="Caught" />}</span><div className="replica-dex-art"><PokemonSprite id={species.id} shiny={shinyOnly} scale={2} unknown={!seen.has(species.id)} /></div><div className="num">No. {String(species.id).padStart(3, '0')}</div><div className="nm">{seen.has(species.id) ? species.name : '???'}</div>
         </button>)}</div>}
       </div>
       {regions.slice(1).map(name => <div className="map-region dex-locked-region" key={name}><h2>{name}</h2><span><img src="/assets/sidebar/padlock_pixel.svg" alt="" />Region locked ▾</span></div>)}
     </>}
     <p className="replica-collection-notice" role="status">{notice}</p>
-    {detail && !newCatchCard && <PokemonDetails speciesId={detail.id} level={selectedMon?.level} shiny={selectedMon?.isShiny} mon={selectedMon} onClose={() => setDetail(null)} />}
+    {detail && !newCatchCard && <PokemonDetails speciesId={detail.id} level={selectedMon?.level} shiny={selectedMon?.isShiny??(tab==='pokedex'&&shinyOnly)} mon={selectedMon} onClose={() => setDetail(null)} onPreviewChapter={onPreviewChapter}/>}
+    {batch&&<EvolutionBatchDialog count={batch.count} rows={batch.rows} onClose={()=>setBatch(null)} onConfirm={()=>{const rows=state.evolveAllByLevel();setBatch(rows.length?{count:rows.length,rows}:null);}}/>}
   </section>;
 }

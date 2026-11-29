@@ -1,0 +1,31 @@
+{
+  "step": 12,
+  "healing": false,
+  "party": [
+    {
+      "hp": 79,
+      "maxHp": 79
+    },
+    {
+      "hp": 111,
+      "maxHp": 111
+    },
+    {
+      "hp": 106,
+      "maxHp": 106
+    },
+    {
+      "hp": 93,
+      "maxHp": 93
+    },
+    {
+      "hp": 101,
+      "maxHp": 101
+    },
+    {
+      "hp": 98,
+      "maxHp": 98
+    }
+  ],
+  "watchdogs": []
+}

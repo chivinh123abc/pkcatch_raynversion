@@ -1,0 +1,443 @@
+{
+  "chapter": "kanto-5",
+  "money": 304249,
+  "badges": [
+    "boulder-badge",
+    "cascade-badge",
+    "thunder-badge",
+    "rainbow-badge"
+  ],
+  "completed": [
+    "kanto-1",
+    "kanto-2",
+    "kanto-3",
+    "kanto-4"
+  ],
+  "party": [
+    {
+      "uid": "21-1800000599800-4735",
+      "id": 22,
+      "level": 38,
+      "hp": 167
+    },
+    {
+      "uid": "12-1800000240500-1980",
+      "id": 12,
+      "level": 37,
+      "hp": 155
+    },
+    {
+      "uid": "64-1800000883400-7130",
+      "id": 64,
+      "level": 35,
+      "hp": 122
+    },
+    {
+      "uid": "19-1800000000000-4",
+      "id": 20,
+      "level": 38,
+      "hp": 153
+    },
+    {
+      "uid": "1-1800000000000-3",
+      "id": 3,
+      "level": 38,
+      "hp": 186
+    },
+    {
+      "uid": "74-1800003926400-17220",
+      "id": 74,
+      "level": 38,
+      "hp": 134
+    }
+  ],
+  "moves": [
+    {
+      "at": 1745.5999999642372,
+      "type": "impact",
+      "target": "enemy",
+      "damage": 91,
+      "moveName": "Aerial Ace",
+      "moveKey": "aerial-ace",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 6
+    },
+    {
+      "at": 3029.7999999523163,
+      "type": "psychic",
+      "target": "player",
+      "damage": 16,
+      "moveName": "Confusion",
+      "moveKey": "confusion",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 12
+    },
+    {
+      "at": 4008.199999988079,
+      "type": "impact",
+      "target": "enemy",
+      "damage": 83,
+      "moveName": "Aerial Ace",
+      "moveKey": "aerial-ace",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 18
+    },
+    {
+      "at": 5294.399999976158,
+      "type": "psychic",
+      "target": "player",
+      "damage": 19,
+      "moveName": "Confusion",
+      "moveKey": "confusion",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 24
+    },
+    {
+      "at": 6266,
+      "type": "impact",
+      "target": "enemy",
+      "damage": 95,
+      "moveName": "Aerial Ace",
+      "moveKey": "aerial-ace",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 30
+    },
+    {
+      "at": 10884,
+      "type": "impact",
+      "target": "enemy",
+      "damage": 181,
+      "moveName": "Aerial Ace",
+      "moveKey": "aerial-ace",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 45
+    },
+    {
+      "at": 12169.5,
+      "type": "impact",
+      "target": "player",
+      "damage": 20,
+      "moveName": "Scratch",
+      "moveKey": "scratch",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 51
+    },
+    {
+      "at": 12966.399999976158,
+      "type": "impact",
+      "target": "enemy",
+      "damage": 178,
+      "moveName": "Aerial Ace",
+      "moveKey": "aerial-ace",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 57
+    },
+    {
+      "at": 17447.899999976158,
+      "type": "impact",
+      "target": "enemy",
+      "damage": 88,
+      "moveName": "Aerial Ace",
+      "moveKey": "aerial-ace",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 72
+    },
+    {
+      "at": 18740.399999976158,
+      "type": "psychic",
+      "target": "player",
+      "damage": 60,
+      "moveName": "Psybeam",
+      "moveKey": "psybeam",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 78
+    },
+    {
+      "at": 23331.399999976158,
+      "type": "bug",
+      "target": "enemy",
+      "damage": 165,
+      "moveName": "Struggle Bug",
+      "moveKey": "struggle-bug",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 89
+    },
+    {
+      "at": 24802.599999964237,
+      "type": "psychic",
+      "target": "player",
+      "damage": 50,
+      "moveName": "Psybeam",
+      "moveKey": "psybeam",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 95
+    },
+    {
+      "at": 25830.69999998808,
+      "type": "bug",
+      "target": "enemy",
+      "damage": 156,
+      "moveName": "Struggle Bug",
+      "moveKey": "struggle-bug",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 101
+    },
+    {
+      "at": 30538.799999952316,
+      "type": "poison",
+      "target": "player",
+      "damage": 64,
+      "moveName": "Venoshock",
+      "moveKey": "venoshock",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 116
+    },
+    {
+      "at": 31595.899999976158,
+      "type": "psychic",
+      "target": "enemy",
+      "damage": 52,
+      "moveName": "Psybeam",
+      "moveKey": "psybeam",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 122
+    },
+    {
+      "at": 33067.39999997616,
+      "type": "poison",
+      "target": "player",
+      "damage": 0,
+      "moveName": "Venoshock",
+      "moveKey": "venoshock",
+      "speed": 1,
+      "miss": true,
+      "crit": false,
+      "key": 128
+    },
+    {
+      "at": 34276.09999996424,
+      "type": "psychic",
+      "target": "enemy",
+      "damage": 50,
+      "moveName": "Psybeam",
+      "moveKey": "psybeam",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 134
+    },
+    {
+      "at": 36734.59999996424,
+      "type": "psychic",
+      "target": "enemy",
+      "damage": 52,
+      "moveName": "Psybeam",
+      "moveKey": "psybeam",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 143
+    },
+    {
+      "at": 38227.69999998808,
+      "type": "poison",
+      "target": "player",
+      "damage": 64,
+      "moveName": "Venoshock",
+      "moveKey": "venoshock",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 149
+    },
+    {
+      "at": 42965.19999998808,
+      "type": "psychic",
+      "target": "enemy",
+      "damage": 82,
+      "moveName": "Psyshock",
+      "moveKey": "psyshock",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 160
+    },
+    {
+      "at": 45332.39999997616,
+      "type": "psychic",
+      "target": "enemy",
+      "damage": 81,
+      "moveName": "Psyshock",
+      "moveKey": "psyshock",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 169
+    },
+    {
+      "at": 49819.799999952316,
+      "type": "psychic",
+      "target": "enemy",
+      "damage": 86,
+      "moveName": "Psychic",
+      "moveKey": "psychic",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 184
+    },
+    {
+      "at": 51771.39999997616,
+      "type": "poison",
+      "target": "player",
+      "damage": 92,
+      "moveName": "Venoshock",
+      "moveKey": "venoshock",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 190
+    },
+    {
+      "at": 52854.89999997616,
+      "type": "psychic",
+      "target": "enemy",
+      "damage": 81,
+      "moveName": "Psychic",
+      "moveKey": "psychic",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 196
+    },
+    {
+      "at": 54875.5,
+      "type": "poison",
+      "target": "player",
+      "damage": 92,
+      "moveName": "Venoshock",
+      "moveKey": "venoshock",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 202
+    },
+    {
+      "at": 59657.59999996424,
+      "type": "impact",
+      "target": "enemy",
+      "damage": 44,
+      "moveName": "Take Down",
+      "moveKey": "take-down",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 213
+    },
+    {
+      "at": 60432.799999952316,
+      "type": "poison",
+      "target": "player",
+      "damage": 69,
+      "moveName": "Venoshock",
+      "moveKey": "venoshock",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 219
+    },
+    {
+      "at": 61490.799999952316,
+      "type": "impact",
+      "target": "enemy",
+      "damage": 44,
+      "moveName": "Take Down",
+      "moveKey": "take-down",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 225
+    },
+    {
+      "at": 62272.09999996424,
+      "type": "poison",
+      "target": "player",
+      "damage": 72,
+      "moveName": "Venoshock",
+      "moveKey": "venoshock",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 231
+    },
+    {
+      "at": 63329,
+      "type": "impact",
+      "target": "enemy",
+      "damage": 43,
+      "moveName": "Take Down",
+      "moveKey": "take-down",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 237
+    }
+  ],
+  "phases": [
+    {
+      "at": 1398.3999999761581,
+      "stage": "intro"
+    },
+    {
+      "at": 9390.799999952316,
+      "stage": "sendout"
+    },
+    {
+      "at": 16086.599999964237,
+      "stage": "sendout"
+    },
+    {
+      "at": 29135.899999976158,
+      "stage": "sendout"
+    },
+    {
+      "at": 48555.09999996424,
+      "stage": "sendout"
+    },
+    {
+      "at": 64294.5,
+      "stage": "victory"
+    }
+  ],
+  "watchdogs": []
+}

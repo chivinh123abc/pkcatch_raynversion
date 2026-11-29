@@ -31,6 +31,7 @@ test('existing save waits on title, account buttons explain local sign-in, Conti
   const {useGameStore:s}=await import('/src/store/useGameStore.ts');
   s.getState().chooseStarter(4,{name:'Saved',sprite:'red'});
   const mon={...s.getState().party[0],uid:'keep-pc-mon',speciesId:25};
+  const {RARITY_TEST_MARKER}=await import('/src/game/runtime/rarityTestSave.ts');localStorage.setItem(RARITY_TEST_MARKER,'done');
   s.setState({pcBox:[mon],money:3456,isBattling:true});s.getState().saveGame(true);
   return {party:s.getState().party,pcBox:s.getState().pcBox};
  });

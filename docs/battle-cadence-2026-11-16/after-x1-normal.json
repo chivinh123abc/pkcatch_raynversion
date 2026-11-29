@@ -1,8 +1,8 @@
 {
   "speed": 1,
   "resisted": false,
-  "contactMs": 347.19999998807907,
-  "nextAttackMs": 949.5999999642372,
-  "gapMs": 602.3999999761581,
+  "contactMs": 449.5,
+  "nextAttackMs": 1049.5,
+  "gapMs": 600,
   "move": "tackle"
 }

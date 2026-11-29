@@ -1,0 +1,27 @@
+﻿/* React DOM adapters for the measured 663564f3c2 shell. Native CSS is generated separately. */
+.game-shell #side-chapter.side-chap { --c:var(--red); display:flex; flex-direction:column; gap:8px; width:100%; min-height:56px; padding:8px 12px 8px 8px; font:inherit; border-radius:14px; box-shadow:none; background:var(--panel); border:2px solid var(--line); }
+.game-shell #side-chapter.on-adventure { border-color:color-mix(in srgb,var(--red) 70%,transparent); background:linear-gradient(90deg,color-mix(in srgb,var(--red) 40%,var(--panel)),color-mix(in srgb,var(--red) 15%,var(--panel))); box-shadow:inset 0 -3px #0004; }
+.game-shell #side-chapter .side-chap-top { gap:12px; }
+.game-shell #side-chapter .ac-bdg { width:42px; height:42px; padding:0; border:0; background:#0004; }
+.game-shell #side-chapter .ac-bdg img { width:32px; height:32px; max-width:none; max-height:none; object-fit:contain; }
+.game-shell #side-chapter .ac-t { line-height:1.15; }
+.game-shell #side-chapter .ac-t small { font:500 16px var(--font); }
+.game-shell #side-chapter .ac-t b { font:400 20px var(--font-title); }
+.game-shell #side-chapter .side-chap-foot { font:500 16px var(--font); }
+.game-shell .replica-topbar .tb-prof { gap:12px; padding:0 12px 0 4px; border:2px solid transparent; border-radius:14px; }
+.game-shell .replica-topbar .tr-face { border:0; border-radius:6.16px 6.16px 6.16px 15.84px; }
+.game-shell .replica-topbar .tr-face img { position:absolute; left:50%; top:calc(44 / 36 * 3px); width:auto; height:auto; max-width:none; max-height:none; margin:0; image-rendering:pixelated; transform-origin:50% 0; transform:translateX(-50%) scale(calc(44 / 36)); }
+.game-shell .replica-topbar .tb-save { width:40px; min-width:40px; height:40px; padding:0; }
+.game-shell .replica-topbar .tb-save .l { display:none; }
+.game-shell .replica-topbar .tb-opt { width:40px; height:40px; padding:0; }
+.game-shell .replica-topbar .tb-opt::before { content:none; }
+.game-shell .replica-topbar .gear-ic { display:block; }
+.game-shell .battle-panels .found-panel:not(.folded) > .zone-box { height:auto; }
+.game-shell .battle-panels .zone-head { min-height:0; }
+.game-shell .battle-panels .zone-scroll { flex:0 1 auto; }
+.game-shell .battle-stage { border-radius:14px; }
+.game-shell .game-sidebar .side-nav-btn img { max-width:32px; max-height:32px; }
+@media(max-width:640px) {
+ .game-shell .replica-topbar { gap:8px; }
+ .game-shell .replica-topbar .tb-prof { padding:0; border:0; }
+}

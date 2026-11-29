@@ -1,0 +1,21 @@
+/* React wrappers for the native side-nav, not the mobile bottom navigation. */
+.game-shell .game-sidebar .side-nav { display:flex; flex-direction:column; gap:4px; flex:none; }
+.game-shell .game-sidebar .side-nav .side-nav-btn { width:100%; flex:none; min-height:44px; height:44px; padding:0 12px; gap:12px; align-items:center; justify-content:flex-start; font:600 20px var(--font); text-transform:none; letter-spacing:normal; }
+.game-shell .game-sidebar .side-nav .side-nav-btn>.l { color:inherit; font-family:inherit; font-weight:inherit; line-height:normal; white-space:nowrap; }
+.game-shell .game-sidebar .side-nav .ic { width:32px; height:32px; flex:none; display:grid; place-items:center; overflow:hidden; }
+.game-shell .game-sidebar .side-nav .ic img { width:auto; height:auto; max-width:32px; max-height:32px; object-fit:contain; }
+.game-shell .game-sidebar .nav-grp-in>div { flex-shrink:1; }
+.game-shell .game-sidebar .nav-grp-in .side-nav-btn { flex-shrink:0; }
+.game-shell .game-sidebar .side-nav .locked { cursor:not-allowed; }
+.game-shell .game-sidebar .side-nav .locked>.ic img { filter:none; }
+.game-shell .game-sidebar .side-nav .side-nav-btn.active { text-transform:uppercase; letter-spacing:.06em; }
+.game-shell .game-sidebar .side-nav .side-nav-btn:focus-visible { outline:2px solid var(--yellow); outline-offset:2px; }
+@media(min-width:641px) and (max-height:820px) {
+ .game-shell .game-sidebar .side-nav .side-nav-btn { min-height:38px; height:38px; }
+}
+@media(max-width:640px) {
+ .game-shell.mobile-menu-open .game-sidebar .side-nav { position:static; padding:0; margin:0; border:0; box-shadow:none; background:none; }
+ .game-shell.mobile-menu-open .game-sidebar .nav-grp { display:flex; }
+ .game-shell.mobile-menu-open .game-sidebar .nav-grp-in { position:static; display:grid; }
+ .game-shell.mobile-menu-open .game-sidebar .side-nav .nav-chev { display:block; }
+}

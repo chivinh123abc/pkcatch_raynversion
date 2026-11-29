@@ -16,6 +16,7 @@
 - Chỉ kiểm tra live khi tác vụ cần bản mới hoặc người dùng yêu cầu: `npm run reference:check`. Build trùng moves/FX thì không tải lại bundle/asset cho phần này; **không suy ra UI/chapter đã đồng bộ**.
 - Build khác: chỉ tải file đổi hash, trích section và so cấu trúc. Không tự nhập mọi thay đổi của live ngoài phạm vi được giao.
 - Kiểm tra theo bảng ở handoff. Chỉ mở rộng/chạy lại khi sửa mới, lỗi mới hoặc nghi vấn chưa giải quyết. Chỉ sửa tài liệu: kiểm tra link/nội dung, không chạy build/browser.
+- Battle/capture/heal x1/x2/x3, save/reload và reward một lần là hồi quy **runtime dùng chung**. Không lập/chạy lại nguyên bộ theo từng Gym/chương nếu phần liên quan không đổi. Chỉ chạy nhóm bị ảnh hưởng khi sửa runtime/persistence/FX, thêm loại node/reward mới, đổi nguồn làm thay đổi hành vi hoặc có ca lỗi cụ thể. Các chương dùng cùng cơ chế được rà bằng ma trận dữ liệu; browser chỉ cho nhánh mới/khác biệt chưa có bằng chứng. Khi chạy lại, ghi lý do và phạm vi ảnh hưởng.
 - In tóm tắt lỗi và đường dẫn log, không lặp nguyên log. Báo tiến độ ngắn khi có kết quả mới; không hỏi lại việc đã được phép.
 - Tiết kiệm bằng giảm đọc/tải/kiểm tra trùng; vẫn hoàn tất phần được giao và kiểm chứng cần thiết. Không tự đặt giới hạn token cứng hoặc giảm độ chính xác.
 

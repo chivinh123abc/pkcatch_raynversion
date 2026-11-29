@@ -1,0 +1,1720 @@
+{
+  "source": {
+    "checkedAt": "2026-11-17T17:15:18.709Z",
+    "build": "663564f3c2",
+    "bootSha256": "582507e63ff69e037d04dadb5710c262f6d2f595a759cfebfee0bd806a1d76dc",
+    "files": [
+      {
+        "key": "app",
+        "url": "https://pokecatch-online.pages.dev/bundle/app.c2b61ea28c.js",
+        "file": "app.c2b61ea28c.js",
+        "sha256": "c2b61ea28c0335d02aa8b394c7d25d289e64f70ea4d272907221f12a81ba207b"
+      },
+      {
+        "key": "css",
+        "url": "https://pokecatch-online.pages.dev/bundle/app.fba7bd13f9.css",
+        "file": "app.fba7bd13f9.css",
+        "sha256": "fba7bd13f9a9668e3f91affd6bf6531a1c8c641eef8a71d0179af21374ac9e33"
+      },
+      {
+        "key": "en",
+        "url": "https://pokecatch-online.pages.dev/bundle/lang-en.f739a4353c.js",
+        "file": "lang-en.f739a4353c.js",
+        "sha256": "f739a4353c6487fec971ac80577e7bf01b801f5057f3d5b0479ecd82a9634a9d"
+      }
+    ],
+    "note": "Only changed app, CSS and English text downloaded; cached index reused. No moves/chapter synchronization."
+  },
+  "keys": {
+    "game": [
+      "minLevelFor",
+      "levelCap",
+      "baseXp",
+      "levelXp",
+      "xpForNext",
+      "levelEvolution",
+      "levelEvolutions",
+      "gainXp",
+      "levelUp",
+      "candyXp",
+      "healTeam",
+      "shopBadges",
+      "expCandyXp",
+      "regionBadges"
+    ],
+    "story": [
+      "capOf",
+      "levelCap",
+      "regionCap"
+    ],
+    "adventure": [
+      "step",
+      "setChapter",
+      "buildChapter"
+    ]
+  },
+  "functions": {
+    "levelCap": "()=>a.STORY.levelCap(u.adv)",
+    "capFor": "t=>u.link&&t?a.STORY.regionCap(u.adv,ut(t)):ge()",
+    "baseXp": "t=>Math.floor(.8*Math.pow(t,2.4)+10)",
+    "levelXp": "t=>Me(t)*fa(t).start",
+    "xpForNext": "(t,n)=>Math.floor(Me(t)*fa(t).g*s.XP_SCALE*D(Ts())*s.UNDERGROUND.RANK_XP**De(n))",
+    "gainXp": "function Ct(t,n){const o={levels:0,evolve:null},d=Ka(t);if(t.level>=d)return o;const w=$(t),H=Qa(t);for(t.xp+=Math.round(n);t.level<d&&t.xp>=ve(t.level,t);)t.xp-=ve(t.level,t),t.level++,o.levels++;if(t.level>=ze(t)?t.xp=0:t.level>=d&&(t.xp=Math.min(t.xp,ve(t.level,t)-1)),o.levels){t.hp!=null&&(t.hp=w>0?w+(Qa(t)-H):0);const I=M(t);I&&(o.evolve={uid:t.uid,from:t.id,to:I.to})}return o}",
+    "levelUp": "t=>dt(t)?{levels:0,evolve:null}:Ct(t,ve(t.level,t)-t.xp)",
+    "maxHp": "t=>Math.floor(ct(t).hp*_t(rt(t))*ds()*(t.hpMult||1))",
+    "statsOf": "function ct(t){const n=y[t.id].stats,o=rt(t),d=nt(t),w=H=>Math.floor((Math.floor(2*n[H]*o/100)+5)*d*(t.taste?a.TASTES.mult(t.taste,H):1));return{hp:Math.floor((Math.floor(2*n.hp*o/100)+o+10)*d),atk:w(\"atk\"),def:w(\"def\"),spa:w(\"spa\"),spd:w(\"spd\"),spe:w(\"spe\")}}",
+    "levelEvolution": "function M(t){const n=he(t);if(n.length<2)return n[0]||null;const o=[...t.uid].reduce((d,w)=>d*31+w.charCodeAt(0)>>>0,7);return n[o%n.length]}"
+  },
+  "chapters": [
+    {
+      "index": 0,
+      "ace": 16,
+      "gym": [
+        {
+          "name": "Brock",
+          "team": [
+            [
+              74,
+              14
+            ],
+            [
+              95,
+              15
+            ]
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "type": "gift",
+          "name": "Professor Oak's Lab",
+          "scene": {
+            "src": "assets/bg/scenes/labo-professeur-chen-710x400.webp",
+            "indoor": true,
+            "source": "output/imagegen/introduction-chen/labo-professeur-chen-v2-710x400.png"
+          }
+        },
+        {
+          "type": "wild",
+          "name": "Route 1",
+          "lv": [
+            2,
+            3
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/01-prairie-ouverte-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/kanto-revision-qualite/01-prairie-ouverte/01-prairie-ouverte-v2-710x400.png"
+          }
+        },
+        {
+          "type": "item",
+          "name": "Route 1",
+          "lv": [
+            2,
+            3
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/01-prairie-ouverte-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/kanto-revision-qualite/01-prairie-ouverte/01-prairie-ouverte-v2-710x400.png"
+          }
+        },
+        {
+          "type": "wild",
+          "name": "Route 1",
+          "lv": [
+            2,
+            3
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/01-prairie-ouverte-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/kanto-revision-qualite/01-prairie-ouverte/01-prairie-ouverte-v2-710x400.png"
+          }
+        },
+        {
+          "type": "wild",
+          "name": "Route 1",
+          "lv": [
+            2,
+            3
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/01-prairie-ouverte-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/kanto-revision-qualite/01-prairie-ouverte/01-prairie-ouverte-v2-710x400.png"
+          }
+        },
+        {
+          "type": "heal",
+          "name": "Viridian City",
+          "scene": {
+            "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+            "indoor": true,
+            "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+          }
+        },
+        {
+          "type": "wild",
+          "name": "Route 2",
+          "lv": [
+            4,
+            7
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/02-chemin-boise-lisiere-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-01/02-chemin-boise-lisiere-710x400.png"
+          }
+        },
+        {
+          "type": "wild",
+          "name": "Route 2",
+          "lv": [
+            4,
+            7
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/02-chemin-boise-lisiere-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-01/02-chemin-boise-lisiere-710x400.png"
+          }
+        },
+        {
+          "type": "wild",
+          "name": "Viridian Forest",
+          "lv": [
+            11,
+            15
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/12-foret-jade-v2-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-04/12-foret-jade-v2-710x400.png"
+          }
+        },
+        {
+          "type": "wild",
+          "name": "Viridian Forest",
+          "lv": [
+            11,
+            15
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/12-foret-jade-v2-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-04/12-foret-jade-v2-710x400.png"
+          }
+        },
+        {
+          "type": "item",
+          "name": "Viridian Forest",
+          "lv": [
+            11,
+            15
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/12-foret-jade-v2-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-04/12-foret-jade-v2-710x400.png"
+          }
+        },
+        {
+          "type": "trainer",
+          "name": "Viridian Forest",
+          "lv": [
+            11,
+            15
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/12-foret-jade-v2-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-04/12-foret-jade-v2-710x400.png"
+          }
+        },
+        {
+          "type": "wild",
+          "name": "Viridian Forest",
+          "lv": [
+            11,
+            15
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/12-foret-jade-v2-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-04/12-foret-jade-v2-710x400.png"
+          }
+        },
+        {
+          "type": "trainer",
+          "name": "Viridian Forest",
+          "lv": [
+            11,
+            15
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/12-foret-jade-v2-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-04/12-foret-jade-v2-710x400.png"
+          }
+        },
+        {
+          "type": "wild",
+          "name": "Viridian Forest",
+          "lv": [
+            11,
+            15
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/12-foret-jade-v2-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-04/12-foret-jade-v2-710x400.png"
+          }
+        },
+        {
+          "type": "heal",
+          "name": "Pewter City",
+          "scene": {
+            "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+            "indoor": true,
+            "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+          }
+        },
+        {
+          "type": "item",
+          "name": "Pewter Museum",
+          "scene": {
+            "src": "assets/bg/scenes/56-musee-argenta-710x400.webp",
+            "indoor": true,
+            "source": "output/imagegen/production-lot-12/56-musee-argenta-710x400.png"
+          }
+        },
+        {
+          "type": "trainer",
+          "name": "Pewter Gym",
+          "lv": [
+            11,
+            11
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/26-arene-pierre-710x400.webp",
+            "indoor": true,
+            "source": "output/imagegen/kanto-arene-pierre-v4/26-arene-pierre-v4-710x400.png"
+          },
+          "gymTrainer": true
+        },
+        {
+          "type": "gym",
+          "name": "Pewter Gym",
+          "scene": {
+            "src": "assets/bg/scenes/26-arene-pierre-710x400.webp",
+            "indoor": true,
+            "source": "output/imagegen/kanto-arene-pierre-v4/26-arene-pierre-v4-710x400.png"
+          }
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "ace": 24,
+      "gym": [
+        {
+          "name": "Misty",
+          "team": [
+            [
+              120,
+              21
+            ],
+            [
+              54,
+              22
+            ],
+            [
+              121,
+              24
+            ]
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "type": "wild",
+          "name": "Route 3",
+          "lv": [
+            16,
+            18
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/03-sentier-rocheux-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-01/03-sentier-rocheux-710x400.png"
+          }
+        },
+        {
+          "type": "trainer",
+          "name": "Route 3",
+          "lv": [
+            16,
+            18
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/03-sentier-rocheux-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-01/03-sentier-rocheux-710x400.png"
+          }
+        },
+        {
+          "type": "wild",
+          "name": "Route 3",
+          "lv": [
+            16,
+            18
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/03-sentier-rocheux-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-01/03-sentier-rocheux-710x400.png"
+          }
+        },
+        {
+          "type": "trainer",
+          "name": "Route 3",
+          "lv": [
+            16,
+            18
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/03-sentier-rocheux-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-01/03-sentier-rocheux-710x400.png"
+          }
+        },
+        {
+          "type": "trainer",
+          "name": "Route 3",
+          "lv": [
+            16,
+            18
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/03-sentier-rocheux-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-01/03-sentier-rocheux-710x400.png"
+          }
+        },
+        {
+          "type": "gift",
+          "name": "Pokémon Center (Route 4)",
+          "scene": {
+            "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+            "indoor": true,
+            "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+          }
+        },
+        {
+          "type": "wild",
+          "name": "Mt. Moon",
+          "lv": [
+            18,
+            20
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/15-grotte-sombre-710x400.webp",
+            "indoor": true,
+            "source": "output/imagegen/production-lot-03/15-grotte-sombre-710x400.png"
+          }
+        },
+        {
+          "type": "wild",
+          "name": "Mt. Moon",
+          "lv": [
+            18,
+            20
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/15-grotte-sombre-710x400.webp",
+            "indoor": true,
+            "source": "output/imagegen/production-lot-03/15-grotte-sombre-710x400.png"
+          }
+        },
+        {
+          "type": "wild",
+          "name": "Mt. Moon",
+          "lv": [
+            18,
+            20
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/15-grotte-sombre-710x400.webp",
+            "indoor": true,
+            "source": "output/imagegen/production-lot-03/15-grotte-sombre-710x400.png"
+          }
+        },
+        {
+          "type": "trainer",
+          "name": "Mt. Moon",
+          "lv": [
+            18,
+            20
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/15-grotte-sombre-710x400.webp",
+            "indoor": true,
+            "source": "output/imagegen/production-lot-03/15-grotte-sombre-710x400.png"
+          }
+        },
+        {
+          "type": "trainer",
+          "name": "Mt. Moon",
+          "lv": [
+            18,
+            20
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/15-grotte-sombre-710x400.webp",
+            "indoor": true,
+            "source": "output/imagegen/production-lot-03/15-grotte-sombre-710x400.png"
+          }
+        },
+        {
+          "type": "wild",
+          "name": "Mt. Moon",
+          "lv": [
+            18,
+            20
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/15-grotte-sombre-710x400.webp",
+            "indoor": true,
+            "source": "output/imagegen/production-lot-03/15-grotte-sombre-710x400.png"
+          }
+        },
+        {
+          "type": "gift",
+          "name": "Mt. Moon",
+          "scene": {
+            "src": "assets/bg/scenes/15-grotte-sombre-710x400.webp",
+            "indoor": true,
+            "source": "output/imagegen/production-lot-03/15-grotte-sombre-710x400.png"
+          }
+        },
+        {
+          "type": "wild",
+          "name": "Route 4",
+          "lv": [
+            20,
+            21
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/03-sentier-rocheux-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-01/03-sentier-rocheux-710x400.png"
+          }
+        },
+        {
+          "type": "trainer",
+          "name": "Route 4",
+          "lv": [
+            20,
+            21
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/03-sentier-rocheux-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-01/03-sentier-rocheux-710x400.png"
+          }
+        },
+        {
+          "type": "wild",
+          "name": "Route 4",
+          "lv": [
+            20,
+            21
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/03-sentier-rocheux-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-01/03-sentier-rocheux-710x400.png"
+          }
+        },
+        {
+          "type": "wild",
+          "name": "Route 4",
+          "lv": [
+            20,
+            21
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/03-sentier-rocheux-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-01/03-sentier-rocheux-710x400.png"
+          }
+        },
+        {
+          "type": "trainer",
+          "name": "Route 4",
+          "lv": [
+            20,
+            21
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/03-sentier-rocheux-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-01/03-sentier-rocheux-710x400.png"
+          }
+        },
+        {
+          "type": "heal",
+          "name": "Cerulean City",
+          "scene": {
+            "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+            "indoor": true,
+            "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+          }
+        },
+        {
+          "type": "wild",
+          "name": "Nugget Bridge",
+          "lv": [
+            21,
+            23
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/05-pont-pepite-v2-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-01/05-pont-pepite-v2-710x400.png"
+          }
+        },
+        {
+          "type": "wild",
+          "name": "Nugget Bridge",
+          "lv": [
+            21,
+            23
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/05-pont-pepite-v2-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-01/05-pont-pepite-v2-710x400.png"
+          }
+        },
+        {
+          "type": "item",
+          "name": "Nugget Bridge",
+          "lv": [
+            21,
+            23
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/05-pont-pepite-v2-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-01/05-pont-pepite-v2-710x400.png"
+          }
+        },
+        {
+          "type": "trainer",
+          "name": "Nugget Bridge",
+          "lv": [
+            21,
+            23
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/05-pont-pepite-v2-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-01/05-pont-pepite-v2-710x400.png"
+          }
+        },
+        {
+          "type": "wild",
+          "name": "Nugget Bridge",
+          "lv": [
+            21,
+            23
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/05-pont-pepite-v2-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-01/05-pont-pepite-v2-710x400.png"
+          }
+        },
+        {
+          "type": "trainer",
+          "name": "Nugget Bridge",
+          "lv": [
+            21,
+            23
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/05-pont-pepite-v2-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-01/05-pont-pepite-v2-710x400.png"
+          }
+        },
+        {
+          "type": "trainer",
+          "name": "Nugget Bridge",
+          "lv": [
+            21,
+            23
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/05-pont-pepite-v2-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-01/05-pont-pepite-v2-710x400.png"
+          }
+        },
+        {
+          "type": "trainer",
+          "name": "Nugget Bridge",
+          "lv": [
+            21,
+            23
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/05-pont-pepite-v2-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-01/05-pont-pepite-v2-710x400.png"
+          }
+        },
+        {
+          "type": "trainer",
+          "name": "Nugget Bridge",
+          "lv": [
+            21,
+            23
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/05-pont-pepite-v2-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-01/05-pont-pepite-v2-710x400.png"
+          }
+        },
+        {
+          "type": "wild",
+          "name": "Nugget Bridge",
+          "lv": [
+            21,
+            23
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/05-pont-pepite-v2-710x400.webp",
+            "indoor": false,
+            "source": "output/imagegen/production-lot-01/05-pont-pepite-v2-710x400.png"
+          }
+        },
+        {
+          "type": "heal",
+          "name": "Cerulean City",
+          "scene": {
+            "src": "assets/bg/scenes/50-centre-pokemon-v2-710x400.webp",
+            "indoor": true,
+            "source": "output/imagegen/production-lot-10/50-centre-pokemon-v2-710x400.png"
+          }
+        },
+        {
+          "type": "trainer",
+          "name": "Cerulean Gym",
+          "lv": [
+            20,
+            20
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/27-arene-ondine-710x400.webp",
+            "indoor": true,
+            "source": "output/imagegen/kanto-revision-qualite/27-arene-ondine/27-arene-ondine-v2-710x400.png"
+          },
+          "gymTrainer": true
+        },
+        {
+          "type": "trainer",
+          "name": "Cerulean Gym",
+          "lv": [
+            22,
+            22
+          ],
+          "scene": {
+            "src": "assets/bg/scenes/27-arene-ondine-710x400.webp",
+            "indoor": true,
+            "source": "output/imagegen/kanto-revision-qualite/27-arene-ondine/27-arene-ondine-v2-710x400.png"
+          },
+          "gymTrainer": true
+        },
+        {
+          "type": "gym",
+          "name": "Cerulean Gym",
+          "scene": {
+            "src": "assets/bg/scenes/27-arene-ondine-710x400.webp",
+            "indoor": true,
+            "source": "output/imagegen/kanto-revision-qualite/27-arene-ondine/27-arene-ondine-v2-710x400.png"
+          }
+        }
+      ]
+    }
+  ],
+  "caps": [
+    {
+      "unlocked": 0,
+      "cap": 20
+    },
+    {
+      "unlocked": 1,
+      "cap": 24
+    },
+    {
+      "unlocked": 2,
+      "cap": 30
+    }
+  ],
+  "gainCases": [
+    {
+      "unlocked": 0,
+      "cap": 20,
+      "before": {
+        "id": 1,
+        "level": 5,
+        "xp": 36,
+        "hp": 11,
+        "maxHp": 22,
+        "needed": 144
+      },
+      "amount": 100000,
+      "after": {
+        "id": 1,
+        "level": 20,
+        "xp": 0,
+        "hp": 57,
+        "maxHp": 68
+      },
+      "result": {
+        "levels": 15,
+        "evolve": {
+          "uid": "mwmz0vi9obprpo",
+          "from": 1,
+          "to": 2
+        }
+      }
+    },
+    {
+      "unlocked": 0,
+      "cap": 20,
+      "before": {
+        "id": 1,
+        "level": 19,
+        "xp": 977,
+        "hp": 32,
+        "maxHp": 65,
+        "needed": 3909
+      },
+      "amount": 100000,
+      "after": {
+        "id": 1,
+        "level": 20,
+        "xp": 0,
+        "hp": 35,
+        "maxHp": 68
+      },
+      "result": {
+        "levels": 1,
+        "evolve": {
+          "uid": "mwmz0vi94jaht1",
+          "from": 1,
+          "to": 2
+        }
+      }
+    },
+    {
+      "unlocked": 0,
+      "cap": 20,
+      "before": {
+        "id": 1,
+        "level": 20,
+        "xp": 1144,
+        "hp": 34,
+        "maxHp": 68,
+        "needed": 4576
+      },
+      "amount": 100000,
+      "after": {
+        "id": 1,
+        "level": 20,
+        "xp": 1144,
+        "hp": 34,
+        "maxHp": 68
+      },
+      "result": {
+        "levels": 0,
+        "evolve": null
+      }
+    },
+    {
+      "unlocked": 0,
+      "cap": 20,
+      "before": {
+        "id": 1,
+        "level": 23,
+        "xp": 1775,
+        "hp": 39,
+        "maxHp": 78,
+        "needed": 7102
+      },
+      "amount": 100000,
+      "after": {
+        "id": 1,
+        "level": 23,
+        "xp": 1775,
+        "hp": 39,
+        "maxHp": 78
+      },
+      "result": {
+        "levels": 0,
+        "evolve": null
+      }
+    },
+    {
+      "unlocked": 0,
+      "cap": 20,
+      "before": {
+        "id": 1,
+        "level": 24,
+        "xp": 2035,
+        "hp": 41,
+        "maxHp": 82,
+        "needed": 8143
+      },
+      "amount": 100000,
+      "after": {
+        "id": 1,
+        "level": 24,
+        "xp": 2035,
+        "hp": 41,
+        "maxHp": 82
+      },
+      "result": {
+        "levels": 0,
+        "evolve": null
+      }
+    },
+    {
+      "unlocked": 0,
+      "cap": 20,
+      "before": {
+        "id": 4,
+        "level": 5,
+        "xp": 36,
+        "hp": 10,
+        "maxHp": 21,
+        "needed": 144
+      },
+      "amount": 100000,
+      "after": {
+        "id": 4,
+        "level": 20,
+        "xp": 0,
+        "hp": 53,
+        "maxHp": 64
+      },
+      "result": {
+        "levels": 15,
+        "evolve": {
+          "uid": "mwmz0via52y559",
+          "from": 4,
+          "to": 5
+        }
+      }
+    },
+    {
+      "unlocked": 0,
+      "cap": 20,
+      "before": {
+        "id": 4,
+        "level": 19,
+        "xp": 977,
+        "hp": 30,
+        "maxHp": 60,
+        "needed": 3909
+      },
+      "amount": 100000,
+      "after": {
+        "id": 4,
+        "level": 20,
+        "xp": 0,
+        "hp": 34,
+        "maxHp": 64
+      },
+      "result": {
+        "levels": 1,
+        "evolve": {
+          "uid": "mwmz0viax75enx",
+          "from": 4,
+          "to": 5
+        }
+      }
+    },
+    {
+      "unlocked": 0,
+      "cap": 20,
+      "before": {
+        "id": 4,
+        "level": 20,
+        "xp": 1144,
+        "hp": 32,
+        "maxHp": 64,
+        "needed": 4576
+      },
+      "amount": 100000,
+      "after": {
+        "id": 4,
+        "level": 20,
+        "xp": 1144,
+        "hp": 32,
+        "maxHp": 64
+      },
+      "result": {
+        "levels": 0,
+        "evolve": null
+      }
+    },
+    {
+      "unlocked": 0,
+      "cap": 20,
+      "before": {
+        "id": 4,
+        "level": 23,
+        "xp": 1775,
+        "hp": 36,
+        "maxHp": 73,
+        "needed": 7102
+      },
+      "amount": 100000,
+      "after": {
+        "id": 4,
+        "level": 23,
+        "xp": 1775,
+        "hp": 36,
+        "maxHp": 73
+      },
+      "result": {
+        "levels": 0,
+        "evolve": null
+      }
+    },
+    {
+      "unlocked": 0,
+      "cap": 20,
+      "before": {
+        "id": 4,
+        "level": 24,
+        "xp": 2035,
+        "hp": 38,
+        "maxHp": 77,
+        "needed": 8143
+      },
+      "amount": 100000,
+      "after": {
+        "id": 4,
+        "level": 24,
+        "xp": 2035,
+        "hp": 38,
+        "maxHp": 77
+      },
+      "result": {
+        "levels": 0,
+        "evolve": null
+      }
+    },
+    {
+      "unlocked": 0,
+      "cap": 20,
+      "before": {
+        "id": 7,
+        "level": 5,
+        "xp": 36,
+        "hp": 11,
+        "maxHp": 22,
+        "needed": 144
+      },
+      "amount": 100000,
+      "after": {
+        "id": 7,
+        "level": 20,
+        "xp": 0,
+        "hp": 56,
+        "maxHp": 67
+      },
+      "result": {
+        "levels": 15,
+        "evolve": {
+          "uid": "mwmz0via5q4f8w",
+          "from": 7,
+          "to": 8
+        }
+      }
+    },
+    {
+      "unlocked": 0,
+      "cap": 20,
+      "before": {
+        "id": 7,
+        "level": 19,
+        "xp": 977,
+        "hp": 31,
+        "maxHp": 63,
+        "needed": 3909
+      },
+      "amount": 100000,
+      "after": {
+        "id": 7,
+        "level": 20,
+        "xp": 0,
+        "hp": 35,
+        "maxHp": 67
+      },
+      "result": {
+        "levels": 1,
+        "evolve": {
+          "uid": "mwmz0via2n77y6",
+          "from": 7,
+          "to": 8
+        }
+      }
+    },
+    {
+      "unlocked": 0,
+      "cap": 20,
+      "before": {
+        "id": 7,
+        "level": 20,
+        "xp": 1144,
+        "hp": 33,
+        "maxHp": 67,
+        "needed": 4576
+      },
+      "amount": 100000,
+      "after": {
+        "id": 7,
+        "level": 20,
+        "xp": 1144,
+        "hp": 33,
+        "maxHp": 67
+      },
+      "result": {
+        "levels": 0,
+        "evolve": null
+      }
+    },
+    {
+      "unlocked": 0,
+      "cap": 20,
+      "before": {
+        "id": 7,
+        "level": 23,
+        "xp": 1775,
+        "hp": 39,
+        "maxHp": 78,
+        "needed": 7102
+      },
+      "amount": 100000,
+      "after": {
+        "id": 7,
+        "level": 23,
+        "xp": 1775,
+        "hp": 39,
+        "maxHp": 78
+      },
+      "result": {
+        "levels": 0,
+        "evolve": null
+      }
+    },
+    {
+      "unlocked": 0,
+      "cap": 20,
+      "before": {
+        "id": 7,
+        "level": 24,
+        "xp": 2035,
+        "hp": 41,
+        "maxHp": 82,
+        "needed": 8143
+      },
+      "amount": 100000,
+      "after": {
+        "id": 7,
+        "level": 24,
+        "xp": 2035,
+        "hp": 41,
+        "maxHp": 82
+      },
+      "result": {
+        "levels": 0,
+        "evolve": null
+      }
+    },
+    {
+      "unlocked": 1,
+      "cap": 24,
+      "before": {
+        "id": 1,
+        "level": 5,
+        "xp": 36,
+        "hp": 11,
+        "maxHp": 22,
+        "needed": 144
+      },
+      "amount": 100000,
+      "after": {
+        "id": 1,
+        "level": 24,
+        "xp": 0,
+        "hp": 71,
+        "maxHp": 82
+      },
+      "result": {
+        "levels": 19,
+        "evolve": {
+          "uid": "mwmz0via8ozpdl",
+          "from": 1,
+          "to": 2
+        }
+      }
+    },
+    {
+      "unlocked": 1,
+      "cap": 24,
+      "before": {
+        "id": 1,
+        "level": 19,
+        "xp": 977,
+        "hp": 32,
+        "maxHp": 65,
+        "needed": 3909
+      },
+      "amount": 100000,
+      "after": {
+        "id": 1,
+        "level": 24,
+        "xp": 0,
+        "hp": 49,
+        "maxHp": 82
+      },
+      "result": {
+        "levels": 5,
+        "evolve": {
+          "uid": "mwmz0viafg1zgk",
+          "from": 1,
+          "to": 2
+        }
+      }
+    },
+    {
+      "unlocked": 1,
+      "cap": 24,
+      "before": {
+        "id": 1,
+        "level": 20,
+        "xp": 1144,
+        "hp": 34,
+        "maxHp": 68,
+        "needed": 4576
+      },
+      "amount": 100000,
+      "after": {
+        "id": 1,
+        "level": 24,
+        "xp": 0,
+        "hp": 48,
+        "maxHp": 82
+      },
+      "result": {
+        "levels": 4,
+        "evolve": {
+          "uid": "mwmz0viaubohqm",
+          "from": 1,
+          "to": 2
+        }
+      }
+    },
+    {
+      "unlocked": 1,
+      "cap": 24,
+      "before": {
+        "id": 1,
+        "level": 23,
+        "xp": 1775,
+        "hp": 39,
+        "maxHp": 78,
+        "needed": 7102
+      },
+      "amount": 100000,
+      "after": {
+        "id": 1,
+        "level": 24,
+        "xp": 0,
+        "hp": 43,
+        "maxHp": 82
+      },
+      "result": {
+        "levels": 1,
+        "evolve": {
+          "uid": "mwmz0via6kyiw4",
+          "from": 1,
+          "to": 2
+        }
+      }
+    },
+    {
+      "unlocked": 1,
+      "cap": 24,
+      "before": {
+        "id": 1,
+        "level": 24,
+        "xp": 2035,
+        "hp": 41,
+        "maxHp": 82,
+        "needed": 8143
+      },
+      "amount": 100000,
+      "after": {
+        "id": 1,
+        "level": 24,
+        "xp": 2035,
+        "hp": 41,
+        "maxHp": 82
+      },
+      "result": {
+        "levels": 0,
+        "evolve": null
+      }
+    },
+    {
+      "unlocked": 1,
+      "cap": 24,
+      "before": {
+        "id": 4,
+        "level": 5,
+        "xp": 36,
+        "hp": 10,
+        "maxHp": 21,
+        "needed": 144
+      },
+      "amount": 100000,
+      "after": {
+        "id": 4,
+        "level": 24,
+        "xp": 0,
+        "hp": 66,
+        "maxHp": 77
+      },
+      "result": {
+        "levels": 19,
+        "evolve": {
+          "uid": "mwmz0vibu2178a",
+          "from": 4,
+          "to": 5
+        }
+      }
+    },
+    {
+      "unlocked": 1,
+      "cap": 24,
+      "before": {
+        "id": 4,
+        "level": 19,
+        "xp": 977,
+        "hp": 30,
+        "maxHp": 60,
+        "needed": 3909
+      },
+      "amount": 100000,
+      "after": {
+        "id": 4,
+        "level": 24,
+        "xp": 0,
+        "hp": 47,
+        "maxHp": 77
+      },
+      "result": {
+        "levels": 5,
+        "evolve": {
+          "uid": "mwmz0vibvtc8u8",
+          "from": 4,
+          "to": 5
+        }
+      }
+    },
+    {
+      "unlocked": 1,
+      "cap": 24,
+      "before": {
+        "id": 4,
+        "level": 20,
+        "xp": 1144,
+        "hp": 32,
+        "maxHp": 64,
+        "needed": 4576
+      },
+      "amount": 100000,
+      "after": {
+        "id": 4,
+        "level": 24,
+        "xp": 0,
+        "hp": 45,
+        "maxHp": 77
+      },
+      "result": {
+        "levels": 4,
+        "evolve": {
+          "uid": "mwmz0vib2rldp9",
+          "from": 4,
+          "to": 5
+        }
+      }
+    },
+    {
+      "unlocked": 1,
+      "cap": 24,
+      "before": {
+        "id": 4,
+        "level": 23,
+        "xp": 1775,
+        "hp": 36,
+        "maxHp": 73,
+        "needed": 7102
+      },
+      "amount": 100000,
+      "after": {
+        "id": 4,
+        "level": 24,
+        "xp": 0,
+        "hp": 40,
+        "maxHp": 77
+      },
+      "result": {
+        "levels": 1,
+        "evolve": {
+          "uid": "mwmz0vibidkfd3",
+          "from": 4,
+          "to": 5
+        }
+      }
+    },
+    {
+      "unlocked": 1,
+      "cap": 24,
+      "before": {
+        "id": 4,
+        "level": 24,
+        "xp": 2035,
+        "hp": 38,
+        "maxHp": 77,
+        "needed": 8143
+      },
+      "amount": 100000,
+      "after": {
+        "id": 4,
+        "level": 24,
+        "xp": 2035,
+        "hp": 38,
+        "maxHp": 77
+      },
+      "result": {
+        "levels": 0,
+        "evolve": null
+      }
+    },
+    {
+      "unlocked": 1,
+      "cap": 24,
+      "before": {
+        "id": 7,
+        "level": 5,
+        "xp": 36,
+        "hp": 11,
+        "maxHp": 22,
+        "needed": 144
+      },
+      "amount": 100000,
+      "after": {
+        "id": 7,
+        "level": 24,
+        "xp": 0,
+        "hp": 71,
+        "maxHp": 82
+      },
+      "result": {
+        "levels": 19,
+        "evolve": {
+          "uid": "mwmz0vibzs90lv",
+          "from": 7,
+          "to": 8
+        }
+      }
+    },
+    {
+      "unlocked": 1,
+      "cap": 24,
+      "before": {
+        "id": 7,
+        "level": 19,
+        "xp": 977,
+        "hp": 31,
+        "maxHp": 63,
+        "needed": 3909
+      },
+      "amount": 100000,
+      "after": {
+        "id": 7,
+        "level": 24,
+        "xp": 0,
+        "hp": 50,
+        "maxHp": 82
+      },
+      "result": {
+        "levels": 5,
+        "evolve": {
+          "uid": "mwmz0vib90benq",
+          "from": 7,
+          "to": 8
+        }
+      }
+    },
+    {
+      "unlocked": 1,
+      "cap": 24,
+      "before": {
+        "id": 7,
+        "level": 20,
+        "xp": 1144,
+        "hp": 33,
+        "maxHp": 67,
+        "needed": 4576
+      },
+      "amount": 100000,
+      "after": {
+        "id": 7,
+        "level": 24,
+        "xp": 0,
+        "hp": 48,
+        "maxHp": 82
+      },
+      "result": {
+        "levels": 4,
+        "evolve": {
+          "uid": "mwmz0vib2u2f3x",
+          "from": 7,
+          "to": 8
+        }
+      }
+    },
+    {
+      "unlocked": 1,
+      "cap": 24,
+      "before": {
+        "id": 7,
+        "level": 23,
+        "xp": 1775,
+        "hp": 39,
+        "maxHp": 78,
+        "needed": 7102
+      },
+      "amount": 100000,
+      "after": {
+        "id": 7,
+        "level": 24,
+        "xp": 0,
+        "hp": 43,
+        "maxHp": 82
+      },
+      "result": {
+        "levels": 1,
+        "evolve": {
+          "uid": "mwmz0vibtf1q5x",
+          "from": 7,
+          "to": 8
+        }
+      }
+    },
+    {
+      "unlocked": 1,
+      "cap": 24,
+      "before": {
+        "id": 7,
+        "level": 24,
+        "xp": 2035,
+        "hp": 41,
+        "maxHp": 82,
+        "needed": 8143
+      },
+      "amount": 100000,
+      "after": {
+        "id": 7,
+        "level": 24,
+        "xp": 2035,
+        "hp": 41,
+        "maxHp": 82
+      },
+      "result": {
+        "levels": 0,
+        "evolve": null
+      }
+    }
+  ],
+  "xp": [
+    {
+      "level": 1,
+      "next": 30,
+      "levelXp": 10
+    },
+    {
+      "level": 2,
+      "next": 42,
+      "levelXp": 14
+    },
+    {
+      "level": 3,
+      "next": 63,
+      "levelXp": 21
+    },
+    {
+      "level": 4,
+      "next": 96,
+      "levelXp": 32
+    },
+    {
+      "level": 5,
+      "next": 144,
+      "levelXp": 48
+    },
+    {
+      "level": 6,
+      "next": 204,
+      "levelXp": 68
+    },
+    {
+      "level": 7,
+      "next": 285,
+      "levelXp": 95
+    },
+    {
+      "level": 8,
+      "next": 381,
+      "levelXp": 127
+    },
+    {
+      "level": 9,
+      "next": 498,
+      "levelXp": 166
+    },
+    {
+      "level": 10,
+      "next": 630,
+      "levelXp": 210
+    },
+    {
+      "level": 11,
+      "next": 814,
+      "levelXp": 262
+    },
+    {
+      "level": 12,
+      "next": 1033,
+      "levelXp": 321
+    },
+    {
+      "level": 13,
+      "next": 1291,
+      "levelXp": 387
+    },
+    {
+      "level": 14,
+      "next": 1590,
+      "levelXp": 460
+    },
+    {
+      "level": 15,
+      "next": 1937,
+      "levelXp": 541
+    },
+    {
+      "level": 16,
+      "next": 2338,
+      "levelXp": 630
+    },
+    {
+      "level": 17,
+      "next": 2799,
+      "levelXp": 728
+    },
+    {
+      "level": 18,
+      "next": 3318,
+      "levelXp": 833
+    },
+    {
+      "level": 19,
+      "next": 3909,
+      "levelXp": 947
+    },
+    {
+      "level": 20,
+      "next": 4576,
+      "levelXp": 1070
+    },
+    {
+      "level": 21,
+      "next": 5326,
+      "levelXp": 1202
+    },
+    {
+      "level": 22,
+      "next": 6166,
+      "levelXp": 1343
+    },
+    {
+      "level": 23,
+      "next": 7102,
+      "levelXp": 1493
+    },
+    {
+      "level": 24,
+      "next": 8143,
+      "levelXp": 1652
+    },
+    {
+      "level": 25,
+      "next": 9300,
+      "levelXp": 1821
+    },
+    {
+      "level": 26,
+      "next": 10583,
+      "levelXp": 2000
+    },
+    {
+      "level": 27,
+      "next": 12001,
+      "levelXp": 2189
+    },
+    {
+      "level": 28,
+      "next": 13565,
+      "levelXp": 2388
+    },
+    {
+      "level": 29,
+      "next": 15285,
+      "levelXp": 2597
+    },
+    {
+      "level": 30,
+      "next": 17172,
+      "levelXp": 2816
+    },
+    {
+      "level": 31,
+      "next": 19246,
+      "levelXp": 3046
+    }
+  ]
+}

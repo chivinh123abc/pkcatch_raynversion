@@ -25,7 +25,7 @@ source.walkRules(rule=>{
  out.append(wrapped);
 });
 fs.writeFileSync('src/data/typePresentation.json',JSON.stringify(ref.colors,null,2)+'\n');
-fs.writeFileSync('src/data/titlePresentation.json',JSON.stringify({source:ref.source,...ref.title},null,2)+'\n');
+// Title pool/assets now belong to sync-title-icons.mjs; do not restore the older regional pool here.
 const kebab=s=>s.replace(/[A-Z]/g,c=>'-'+c.toLowerCase());
 const shared={
  '.game-shell .replica-topbar':ref.shell.header,

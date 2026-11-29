@@ -19,11 +19,11 @@ function lockReason(chapter: ChapterInfo, currentChapterId: string, badges: stri
   return `Complete ${previous?.name || 'the previous chapter'}`;
 }
 
-export function AdventurePage({ onContinue }: { onContinue: (chapterId: string) => void }) {
+export function AdventurePage({ onContinue,previewId }: { onContinue: (chapterId: string) => void;previewId?:string }) {
   const { currentChapterId, chapterRun, completedChapters, badges, pokedexCaught, pokedexSeen, newCatchCard } = useGameStore();
-  const [selectedId, setSelectedId] = useState(currentChapterId);
+  const [selectedId, setSelectedId] = useState(previewId||currentChapterId);
   const [detail, setDetail] = useState<number | null>(null);
-  useEffect(() => { setSelectedId(currentChapterId); }, [currentChapterId]);
+  useEffect(() => { setSelectedId(previewId||currentChapterId); }, [currentChapterId,previewId]);
   const selected = selectedId===currentChapterId ? getCurrentChapter({currentChapterId,chapterRun}) : ALL_CHAPTERS.find(chapter => chapter.id === selectedId) || DEFAULT_CHAPTER;
   const caught = new Set(pokedexCaught);
   const seen = new Set([...pokedexSeen, ...pokedexCaught]);
@@ -85,6 +85,6 @@ export function AdventurePage({ onContinue }: { onContinue: (chapterId: string) 
         </div>
       </div>
     </div>
-    {detail !== null && !newCatchCard && <PokemonDetails speciesId={detail} onClose={() => setDetail(null)} />}
+    {detail !== null && !newCatchCard && <PokemonDetails speciesId={detail} onClose={() => setDetail(null)} onPreviewChapter={setSelectedId}/>}
   </section>;
 }

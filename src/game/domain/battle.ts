@@ -8,12 +8,14 @@ export function rollDamage(attacker: PokemonInstance, defender: PokemonInstance,
     const species = getPokemonSpecies(attacker.speciesId);
     const multiplier = getTypeMultiplier([move.type], getPokemonSpecies(defender.speciesId).types);
     const data = MOVES[move.key];
+    const power = movePower(move.key);
+    if (power <= 0) return { damage: 0, miss: false, crit: false, multiplier };
     const miss = random() * 100 >= moveAccuracy(move.key);
     const crit = !miss && random() < 1 / 24;
     const physical = move.category === 'physical';
     const attack = physical ? attacker.stats.attack * (attacker.status === 'burn' ? .5 : 1) : attacker.stats.spAttack;
     const defense = physical ? defender.stats.defense : defender.stats.spDefense;
-    const base = (2 * attacker.level / 5 + 2) * (movePower(move.key) || 50) * attack / Math.max(1, defense) / 50 + 2;
+    const base = (2 * attacker.level / 5 + 2) * power * attack / Math.max(1, defense) / 50 + 2;
     const damage = miss || multiplier === 0 ? 0 : Math.max(1, Math.floor(base * (species.types.includes(move.type) ? 1.5 : 1) * multiplier * Math.pow(1.06, attacker.level - defender.level) * (crit ? 1.5 : 1) * (.85 + random() * .15)));
     return { damage, miss, crit, multiplier };
 }
@@ -64,7 +66,7 @@ export function gainExperience(mon: PokemonInstance, amount: number, cap = 100):
     }
     if (level === mon.level) return { ...mon, exp };
     const stats = calculateStats(getPokemonSpecies(mon.speciesId).baseStats, level, mon.isShiny);
-    return { ...mon, level, exp: level === 100 ? 0 : level >= cap ? Math.min(exp, needed - 1) : exp, expToNextLevel: needed, stats, maxHp: stats.hp,
+    return { ...mon, level, exp: level >= cap ? 0 : exp, expToNextLevel: needed, stats, maxHp: stats.hp,
         currentHp: mon.currentHp > 0 ? Math.min(stats.hp, mon.currentHp + Math.max(0, stats.hp - mon.maxHp)) : 0 };
 }
 export function nextHealthyPartyIndex(party: PokemonInstance[], currentIndex: number): number {

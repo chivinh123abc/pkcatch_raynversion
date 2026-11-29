@@ -1,0 +1,401 @@
+{
+  "chapter": "kanto-2",
+  "money": 16168,
+  "badges": [
+    "boulder-badge"
+  ],
+  "completed": [
+    "kanto-1"
+  ],
+  "party": [
+    {
+      "uid": "1-1800000000000-3",
+      "id": 2,
+      "level": 17,
+      "hp": 64
+    },
+    {
+      "uid": "12-1800000122800-1980",
+      "id": 12,
+      "level": 16,
+      "hp": 61
+    },
+    {
+      "uid": "25-1800000120600-1937",
+      "id": 25,
+      "level": 12,
+      "hp": 38
+    },
+    {
+      "uid": "16-1800000001300-31",
+      "id": 17,
+      "level": 20,
+      "hp": 78
+    },
+    {
+      "uid": "19-1800000000000-4",
+      "id": 20,
+      "level": 20,
+      "hp": 74
+    },
+    {
+      "uid": "13-1800000082300-1351",
+      "id": 14,
+      "level": 19,
+      "hp": 65
+    }
+  ],
+  "moves": [
+    {
+      "at": 1447.699999988079,
+      "type": "grass",
+      "target": "enemy",
+      "damage": 63,
+      "moveName": "Razor Leaf",
+      "moveKey": "razor-leaf",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 6
+    },
+    {
+      "at": 2023.5,
+      "type": "ground",
+      "target": "player",
+      "damage": 21,
+      "moveName": "Bulldoze",
+      "moveKey": "bulldoze",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 12
+    },
+    {
+      "at": 2398.899999976158,
+      "type": "grass",
+      "target": "enemy",
+      "damage": 58,
+      "moveName": "Razor Leaf",
+      "moveKey": "razor-leaf",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 18
+    },
+    {
+      "at": 2967.199999988079,
+      "type": "ground",
+      "target": "player",
+      "damage": 19,
+      "moveName": "Bulldoze",
+      "moveKey": "bulldoze",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 24
+    },
+    {
+      "at": 3344.600000023842,
+      "type": "grass",
+      "target": "enemy",
+      "damage": 101,
+      "moveName": "Razor Leaf",
+      "moveKey": "razor-leaf",
+      "speed": 2.5,
+      "miss": false,
+      "crit": true,
+      "key": 30
+    },
+    {
+      "at": 5280.199999988079,
+      "type": "rock",
+      "target": "player",
+      "damage": 14,
+      "moveName": "Rock Tomb",
+      "moveKey": "rock-tomb",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 45
+    },
+    {
+      "at": 5711.800000011921,
+      "type": "grass",
+      "target": "enemy",
+      "damage": 41,
+      "moveName": "Razor Leaf",
+      "moveKey": "razor-leaf",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 51
+    },
+    {
+      "at": 6280.199999988079,
+      "type": "rock",
+      "target": "player",
+      "damage": 17,
+      "moveName": "Rock Tomb",
+      "moveKey": "rock-tomb",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 57
+    },
+    {
+      "at": 8197.5,
+      "type": "psychic",
+      "target": "enemy",
+      "damage": 15,
+      "moveName": "Confusion",
+      "moveKey": "confusion",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 68
+    },
+    {
+      "at": 8601.399999976158,
+      "type": "rock",
+      "target": "player",
+      "damage": 78,
+      "moveName": "Rock Tomb",
+      "moveKey": "rock-tomb",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 74
+    },
+    {
+      "at": 10712,
+      "type": "impact",
+      "target": "enemy",
+      "damage": 13,
+      "moveName": "Take Down",
+      "moveKey": "take-down",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 85
+    },
+    {
+      "at": 11218.100000023842,
+      "type": "rock",
+      "target": "player",
+      "damage": 13,
+      "moveName": "Rock Tomb",
+      "moveKey": "rock-tomb",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 91
+    },
+    {
+      "at": 11649.600000023842,
+      "type": "impact",
+      "target": "enemy",
+      "damage": 14,
+      "moveName": "Take Down",
+      "moveKey": "take-down",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 97
+    },
+    {
+      "at": 12148.699999988079,
+      "type": "rock",
+      "target": "player",
+      "damage": 13,
+      "moveName": "Rock Tomb",
+      "moveKey": "rock-tomb",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 103
+    },
+    {
+      "at": 12581.199999988079,
+      "type": "impact",
+      "target": "enemy",
+      "damage": 13,
+      "moveName": "Take Down",
+      "moveKey": "take-down",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 109
+    },
+    {
+      "at": 13079.399999976158,
+      "type": "rock",
+      "target": "player",
+      "damage": 13,
+      "moveName": "Rock Tomb",
+      "moveKey": "rock-tomb",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 115
+    },
+    {
+      "at": 13511.699999988079,
+      "type": "impact",
+      "target": "enemy",
+      "damage": 13,
+      "moveName": "Take Down",
+      "moveKey": "take-down",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 121
+    },
+    {
+      "at": 14010.699999988079,
+      "type": "rock",
+      "target": "player",
+      "damage": 13,
+      "moveName": "Rock Tomb",
+      "moveKey": "rock-tomb",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 127
+    },
+    {
+      "at": 14442.5,
+      "type": "impact",
+      "target": "enemy",
+      "damage": 13,
+      "moveName": "Take Down",
+      "moveKey": "take-down",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 133
+    },
+    {
+      "at": 14940.600000023842,
+      "type": "rock",
+      "target": "player",
+      "damage": 13,
+      "moveName": "Rock Tomb",
+      "moveKey": "rock-tomb",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 139
+    },
+    {
+      "at": 15372.199999988079,
+      "type": "impact",
+      "target": "enemy",
+      "damage": 14,
+      "moveName": "Take Down",
+      "moveKey": "take-down",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 145
+    },
+    {
+      "at": 15872.300000011921,
+      "type": "rock",
+      "target": "player",
+      "damage": 13,
+      "moveName": "Rock Tomb",
+      "moveKey": "rock-tomb",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 151
+    },
+    {
+      "at": 17858.30000001192,
+      "type": "rock",
+      "target": "player",
+      "damage": 30,
+      "moveName": "Rock Tomb",
+      "moveKey": "rock-tomb",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 162
+    },
+    {
+      "at": 18466.80000001192,
+      "type": "bug",
+      "target": "enemy",
+      "damage": 8,
+      "moveName": "Bug Bite",
+      "moveKey": "bug-bite",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 168
+    },
+    {
+      "at": 18858.69999998808,
+      "type": "rock",
+      "target": "player",
+      "damage": 33,
+      "moveName": "Rock Tomb",
+      "moveKey": "rock-tomb",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 174
+    },
+    {
+      "at": 19462.19999998808,
+      "type": "bug",
+      "target": "enemy",
+      "damage": 14,
+      "moveName": "Bug Bite",
+      "moveKey": "bug-bite",
+      "speed": 2.5,
+      "miss": false,
+      "crit": true,
+      "key": 180
+    },
+    {
+      "at": 20032.30000001192,
+      "type": "rock",
+      "target": "player",
+      "damage": 33,
+      "moveName": "Rock Tomb",
+      "moveKey": "rock-tomb",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 186
+    },
+    {
+      "at": 22088.19999998808,
+      "type": "impact",
+      "target": "enemy",
+      "damage": 8,
+      "moveName": "Pluck",
+      "moveKey": "pluck",
+      "speed": 2.5,
+      "miss": false,
+      "crit": false,
+      "key": 197
+    }
+  ],
+  "phases": [
+    {
+      "at": 1294.8999999761581,
+      "stage": "intro"
+    },
+    {
+      "at": 4689.800000011921,
+      "stage": "sendout"
+    },
+    {
+      "at": 22679.69999998808,
+      "stage": "victory"
+    }
+  ],
+  "watchdogs": []
+}

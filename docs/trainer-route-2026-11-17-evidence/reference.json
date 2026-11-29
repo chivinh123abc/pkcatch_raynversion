@@ -1,0 +1,817 @@
+{
+  "390": {
+    ".tl-rail": {
+      "rect": {
+        "x": 16,
+        "y": 71,
+        "width": 348,
+        "height": 26,
+        "top": 71,
+        "right": 364,
+        "bottom": 97,
+        "left": 16
+      },
+      "style": {
+        "display": "flex",
+        "gap": "8px",
+        "padding": "0px 12px",
+        "font-size": "16px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "normal",
+        "font-weight": "500",
+        "height": "26px",
+        "width": "348px",
+        "border": "0px none rgb(238, 241, 248)",
+        "border-radius": "999px",
+        "background": "rgb(28, 32, 48) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(238, 241, 248)",
+        "flex": "1 0 100%",
+        "mask-image": "none"
+      },
+      "html": "<div class=\"tl-rail\"><span class=\"tl-zone\" id=\"tl-zone\">Professor Oak's Lab</span><div class=\"timeline\" id=\"timeline\" data-key=\"0||gift,wild,wild,wild,item,heal,wild,wild,wild,wild,trainer,item,wild,trainer,wild,wild,heal,item,trainer,gym\"><span class=\"tl-node misc current\" title=\"Professor Oak's La"
+    },
+    ".tl-zone": {
+      "rect": {
+        "x": 28,
+        "y": 74.5,
+        "width": 110,
+        "height": 19,
+        "top": 74.5,
+        "right": 138,
+        "bottom": 93.5,
+        "left": 28
+      },
+      "style": {
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "font-size": "18px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "normal",
+        "font-weight": "500",
+        "height": "19px",
+        "width": "110px",
+        "border": "0px none rgb(154, 163, 187)",
+        "border-radius": "0px",
+        "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(154, 163, 187)",
+        "flex": "0 0 auto",
+        "mask-image": "none"
+      },
+      "html": "<span class=\"tl-zone\" id=\"tl-zone\">Professor Oak's Lab</span>"
+    },
+    ".tl-count": {
+      "rect": {
+        "x": 316,
+        "y": 74.5,
+        "width": 36,
+        "height": 19,
+        "top": 74.5,
+        "right": 352,
+        "bottom": 93.5,
+        "left": 316
+      },
+      "style": {
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "font-size": "18px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "normal",
+        "font-weight": "600",
+        "height": "19px",
+        "width": "36px",
+        "border": "0px none rgb(255, 203, 5)",
+        "border-radius": "0px",
+        "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(255, 203, 5)",
+        "flex": "0 0 auto",
+        "mask-image": "none"
+      },
+      "html": "<b class=\"tl-count\" id=\"tl-count\">1/20</b>"
+    },
+    "#timeline": {
+      "rect": {
+        "x": 146,
+        "y": 71,
+        "width": 162,
+        "height": 26,
+        "top": 71,
+        "right": 308,
+        "bottom": 97,
+        "left": 146
+      },
+      "style": {
+        "display": "flex",
+        "gap": "0px",
+        "padding": "2px 24px",
+        "font-size": "16px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "normal",
+        "font-weight": "500",
+        "height": "26px",
+        "width": "162px",
+        "border": "0px none rgb(238, 241, 248)",
+        "border-radius": "0px",
+        "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(238, 241, 248)",
+        "flex": "1 1 0%",
+        "mask-image": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(0, 0, 0) 24px, rgb(0, 0, 0) calc(100% - 24px), rgba(0, 0, 0, 0))"
+      },
+      "html": "<div class=\"timeline\" id=\"timeline\" data-key=\"0||gift,wild,wild,wild,item,heal,wild,wild,wild,wild,trainer,item,wild,trainer,wild,wild,heal,item,trainer,gym\"><span class=\"tl-node misc current\" title=\"Professor Oak's Lab · Gift\">?</span><i class=\"tl-link\"></i><span class=\"tl-node wild \" title=\"Route "
+    },
+    ".tl-node.wild": {
+      "rect": {
+        "x": 198,
+        "y": 75,
+        "width": 18,
+        "height": 18,
+        "top": 75,
+        "right": 216,
+        "bottom": 93,
+        "left": 198
+      },
+      "style": {
+        "display": "flex",
+        "gap": "normal",
+        "padding": "0px",
+        "font-size": "10px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "10px",
+        "font-weight": "700",
+        "height": "18px",
+        "width": "18px",
+        "border": "0px none rgb(195, 201, 216)",
+        "border-radius": "4px",
+        "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(195, 201, 216)",
+        "flex": "0 0 auto",
+        "mask-image": "none"
+      },
+      "html": "<span class=\"tl-node wild \" title=\"Route 1 · Wild Pokémon\"><img class=\"tl-grass\" src=\"assets/ui/tallgrass-icon.png\" alt=\"\"></span>"
+    },
+    ".tl-node.fight": {
+      "rect": {
+        "x": 502,
+        "y": 78,
+        "width": 12,
+        "height": 12,
+        "top": 78,
+        "right": 514,
+        "bottom": 90,
+        "left": 502
+      },
+      "style": {
+        "display": "flex",
+        "gap": "normal",
+        "padding": "0px",
+        "font-size": "10px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "10px",
+        "font-weight": "700",
+        "height": "12px",
+        "width": "12px",
+        "border": "2px solid rgb(27, 27, 34)",
+        "border-radius": "4px",
+        "background": "rgb(227, 53, 59) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(195, 201, 216)",
+        "flex": "0 0 auto",
+        "mask-image": "none"
+      },
+      "html": "<span class=\"tl-node fight \" title=\"Viridian Forest · Trainer\"></span>"
+    },
+    ".tl-node.heal": {
+      "rect": {
+        "x": 328,
+        "y": 73,
+        "width": 22,
+        "height": 22,
+        "top": 73,
+        "right": 350,
+        "bottom": 95,
+        "left": 328
+      },
+      "style": {
+        "display": "flex",
+        "gap": "normal",
+        "padding": "0px",
+        "font-size": "10px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "10px",
+        "font-weight": "700",
+        "height": "22px",
+        "width": "22px",
+        "border": "0px none rgb(195, 201, 216)",
+        "border-radius": "6px",
+        "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(195, 201, 216)",
+        "flex": "0 0 auto",
+        "mask-image": "none"
+      },
+      "html": "<span class=\"tl-node heal \" title=\"Viridian City · Pokémon Center\"><img src=\"assets/ui/pokecenter.png\" alt=\"\"></span>"
+    },
+    ".tl-node.gym": {
+      "rect": {
+        "x": 776,
+        "y": 73,
+        "width": 22,
+        "height": 22,
+        "top": 73,
+        "right": 798,
+        "bottom": 95,
+        "left": 776
+      },
+      "style": {
+        "display": "flex",
+        "gap": "normal",
+        "padding": "0px",
+        "font-size": "10px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "10px",
+        "font-weight": "700",
+        "height": "22px",
+        "width": "22px",
+        "border": "2px solid rgba(255, 203, 5, 0.35)",
+        "border-radius": "6px",
+        "background": "rgb(37, 42, 61) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(195, 201, 216)",
+        "flex": "0 0 auto",
+        "mask-image": "none"
+      },
+      "html": "<span class=\"tl-node gym \" title=\"Pewter Gym · Gym — Brock\"><span class=\"pbadge \" style=\"--z:3;background-image:url(assets/badges/frlg-1.png);background-position:calc(-16px * var(--z) * 0) 0\"></span></span>"
+    },
+    ".tl-node.misc": {
+      "rect": {
+        "x": 170,
+        "y": 78,
+        "width": 12,
+        "height": 12,
+        "top": 78,
+        "right": 182,
+        "bottom": 90,
+        "left": 170
+      },
+      "style": {
+        "display": "flex",
+        "gap": "normal",
+        "padding": "0px",
+        "font-size": "20px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "20px",
+        "font-weight": "700",
+        "height": "12px",
+        "width": "12px",
+        "border": "0px none rgba(0, 0, 0, 0)",
+        "border-radius": "4px",
+        "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgba(0, 0, 0, 0)",
+        "flex": "0 0 auto",
+        "mask-image": "none"
+      },
+      "html": "<span class=\"tl-node misc current\" title=\"Professor Oak's Lab · Gift\">?</span>"
+    },
+    ".tl-link": {
+      "rect": {
+        "x": 182,
+        "y": 82,
+        "width": 16,
+        "height": 4,
+        "top": 82,
+        "right": 198,
+        "bottom": 86,
+        "left": 182
+      },
+      "style": {
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "font-size": "16px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "normal",
+        "font-weight": "500",
+        "height": "4px",
+        "width": "16px",
+        "border": "0px none rgb(238, 241, 248)",
+        "border-radius": "0px",
+        "background": "linear-gradient(color(srgb 0.180392 0.431373 0.268627), color(srgb 0.180392 0.431373 0.268627)) no-repeat scroll 0% 50% / 0% 100% padding-box border-box, rgb(51, 58, 82) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(238, 241, 248)",
+        "flex": "0 0 auto",
+        "mask-image": "none"
+      },
+      "html": "<i class=\"tl-link\"></i>"
+    },
+    ".tl-cursor": {
+      "rect": {
+        "x": 169,
+        "y": 77,
+        "width": 14,
+        "height": 14,
+        "top": 77,
+        "right": 183,
+        "bottom": 91,
+        "left": 169
+      },
+      "style": {
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "font-size": "16px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "normal",
+        "font-weight": "700",
+        "height": "14px",
+        "width": "14px",
+        "border": "2px solid rgb(27, 27, 34)",
+        "border-radius": "4px",
+        "background": "rgb(238, 241, 248) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(238, 241, 248)",
+        "flex": "0 1 auto",
+        "mask-image": "none"
+      },
+      "html": "<b class=\"tl-cursor\" style=\"left: 30px;\" data-x=\"30\"></b>"
+    },
+    "#arena": {
+      "rect": {
+        "x": 16,
+        "y": 106,
+        "width": 348,
+        "height": 348,
+        "top": 106,
+        "right": 364,
+        "bottom": 454,
+        "left": 16
+      },
+      "style": {
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "font-size": "20px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "normal",
+        "font-weight": "500",
+        "height": "348px",
+        "width": "348px",
+        "border": "3px solid rgb(13, 15, 21)",
+        "border-radius": "14px",
+        "background": "rgb(16, 19, 31) url(\"https://pokecatch-online.pages.dev/assets/bg/scenes/labo-professeur-chen-710x400.webp\") no-repeat scroll 50% 50% / cover padding-box border-box",
+        "color": "rgb(238, 241, 248)",
+        "flex": "0 1 auto",
+        "mask-image": "none"
+      },
+      "html": "<div class=\"arena\" id=\"arena\" style=\"--hud-bottom: 0px; --tile: 45px; --k: 2; --ks: 2; --kt: 2; background-image: url(&quot;assets/bg/scenes/labo-professeur-chen-710x400.webp&quot;);\">\n            <div class=\"ally-slots\" id=\"ally-slots\"><div class=\"hero\" style=\"--sprite-top: calc(0px * var(--kt));\">"
+    }
+  },
+  "1440": {
+    ".tl-rail": {
+      "rect": {
+        "x": 280,
+        "y": 73,
+        "width": 798,
+        "height": 26,
+        "top": 73,
+        "right": 1078,
+        "bottom": 99,
+        "left": 280
+      },
+      "style": {
+        "display": "flex",
+        "gap": "8px",
+        "padding": "0px 12px",
+        "font-size": "16px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "normal",
+        "font-weight": "500",
+        "height": "26px",
+        "width": "798px",
+        "border": "0px none rgb(238, 241, 248)",
+        "border-radius": "999px",
+        "background": "rgb(28, 32, 48) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(238, 241, 248)",
+        "flex": "1 1 0%",
+        "mask-image": "none"
+      },
+      "html": "<div class=\"tl-rail\"><span class=\"tl-zone\" id=\"tl-zone\">Professor Oak's Lab</span><div class=\"timeline\" id=\"timeline\" data-key=\"0||gift,wild,wild,wild,item,heal,wild,wild,wild,wild,trainer,item,wild,trainer,wild,wild,heal,item,trainer,gym\"><span class=\"tl-node misc current\" title=\"Professor Oak's La"
+    },
+    ".tl-zone": {
+      "rect": {
+        "x": 292,
+        "y": 76.5,
+        "width": 110,
+        "height": 19,
+        "top": 76.5,
+        "right": 402,
+        "bottom": 95.5,
+        "left": 292
+      },
+      "style": {
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "font-size": "18px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "normal",
+        "font-weight": "500",
+        "height": "19px",
+        "width": "110px",
+        "border": "0px none rgb(154, 163, 187)",
+        "border-radius": "0px",
+        "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(154, 163, 187)",
+        "flex": "0 0 auto",
+        "mask-image": "none"
+      },
+      "html": "<span class=\"tl-zone\" id=\"tl-zone\">Professor Oak's Lab</span>"
+    },
+    ".tl-count": {
+      "rect": {
+        "x": 1030,
+        "y": 76.5,
+        "width": 36,
+        "height": 19,
+        "top": 76.5,
+        "right": 1066,
+        "bottom": 95.5,
+        "left": 1030
+      },
+      "style": {
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "font-size": "18px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "normal",
+        "font-weight": "600",
+        "height": "19px",
+        "width": "36px",
+        "border": "0px none rgb(255, 203, 5)",
+        "border-radius": "0px",
+        "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(255, 203, 5)",
+        "flex": "0 0 auto",
+        "mask-image": "none"
+      },
+      "html": "<b class=\"tl-count\" id=\"tl-count\">1/20</b>"
+    },
+    "#timeline": {
+      "rect": {
+        "x": 410,
+        "y": 73,
+        "width": 612,
+        "height": 26,
+        "top": 73,
+        "right": 1022,
+        "bottom": 99,
+        "left": 410
+      },
+      "style": {
+        "display": "flex",
+        "gap": "0px",
+        "padding": "2px 24px",
+        "font-size": "16px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "normal",
+        "font-weight": "500",
+        "height": "26px",
+        "width": "612px",
+        "border": "0px none rgb(238, 241, 248)",
+        "border-radius": "0px",
+        "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(238, 241, 248)",
+        "flex": "1 1 0%",
+        "mask-image": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(0, 0, 0) 24px, rgb(0, 0, 0) calc(100% - 24px), rgba(0, 0, 0, 0))"
+      },
+      "html": "<div class=\"timeline\" id=\"timeline\" data-key=\"0||gift,wild,wild,wild,item,heal,wild,wild,wild,wild,trainer,item,wild,trainer,wild,wild,heal,item,trainer,gym\"><span class=\"tl-node misc current\" title=\"Professor Oak's Lab · Gift\">?</span><i class=\"tl-link\"></i><span class=\"tl-node wild \" title=\"Route "
+    },
+    ".tl-node.wild": {
+      "rect": {
+        "x": 462,
+        "y": 77,
+        "width": 18,
+        "height": 18,
+        "top": 77,
+        "right": 480,
+        "bottom": 95,
+        "left": 462
+      },
+      "style": {
+        "display": "flex",
+        "gap": "normal",
+        "padding": "0px",
+        "font-size": "10px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "10px",
+        "font-weight": "700",
+        "height": "18px",
+        "width": "18px",
+        "border": "0px none rgb(195, 201, 216)",
+        "border-radius": "4px",
+        "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(195, 201, 216)",
+        "flex": "0 0 auto",
+        "mask-image": "none"
+      },
+      "html": "<span class=\"tl-node wild \" title=\"Route 1 · Wild Pokémon\"><img class=\"tl-grass\" src=\"assets/ui/tallgrass-icon.png\" alt=\"\"></span>"
+    },
+    ".tl-node.fight": {
+      "rect": {
+        "x": 766,
+        "y": 80,
+        "width": 12,
+        "height": 12,
+        "top": 80,
+        "right": 778,
+        "bottom": 92,
+        "left": 766
+      },
+      "style": {
+        "display": "flex",
+        "gap": "normal",
+        "padding": "0px",
+        "font-size": "10px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "10px",
+        "font-weight": "700",
+        "height": "12px",
+        "width": "12px",
+        "border": "2px solid rgb(27, 27, 34)",
+        "border-radius": "4px",
+        "background": "rgb(227, 53, 59) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(195, 201, 216)",
+        "flex": "0 0 auto",
+        "mask-image": "none"
+      },
+      "html": "<span class=\"tl-node fight \" title=\"Viridian Forest · Trainer\"></span>"
+    },
+    ".tl-node.heal": {
+      "rect": {
+        "x": 592,
+        "y": 75,
+        "width": 22,
+        "height": 22,
+        "top": 75,
+        "right": 614,
+        "bottom": 97,
+        "left": 592
+      },
+      "style": {
+        "display": "flex",
+        "gap": "normal",
+        "padding": "0px",
+        "font-size": "10px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "10px",
+        "font-weight": "700",
+        "height": "22px",
+        "width": "22px",
+        "border": "0px none rgb(195, 201, 216)",
+        "border-radius": "6px",
+        "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(195, 201, 216)",
+        "flex": "0 0 auto",
+        "mask-image": "none"
+      },
+      "html": "<span class=\"tl-node heal \" title=\"Viridian City · Pokémon Center\"><img src=\"assets/ui/pokecenter.png\" alt=\"\"></span>"
+    },
+    ".tl-node.gym": {
+      "rect": {
+        "x": 1040,
+        "y": 75,
+        "width": 22,
+        "height": 22,
+        "top": 75,
+        "right": 1062,
+        "bottom": 97,
+        "left": 1040
+      },
+      "style": {
+        "display": "flex",
+        "gap": "normal",
+        "padding": "0px",
+        "font-size": "10px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "10px",
+        "font-weight": "700",
+        "height": "22px",
+        "width": "22px",
+        "border": "2px solid rgba(255, 203, 5, 0.35)",
+        "border-radius": "6px",
+        "background": "rgb(37, 42, 61) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(195, 201, 216)",
+        "flex": "0 0 auto",
+        "mask-image": "none"
+      },
+      "html": "<span class=\"tl-node gym \" title=\"Pewter Gym · Gym — Brock\"><span class=\"pbadge \" style=\"--z:3;background-image:url(assets/badges/frlg-1.png);background-position:calc(-16px * var(--z) * 0) 0\"></span></span>"
+    },
+    ".tl-node.misc": {
+      "rect": {
+        "x": 434,
+        "y": 80,
+        "width": 12,
+        "height": 12,
+        "top": 80,
+        "right": 446,
+        "bottom": 92,
+        "left": 434
+      },
+      "style": {
+        "display": "flex",
+        "gap": "normal",
+        "padding": "0px",
+        "font-size": "20px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "20px",
+        "font-weight": "700",
+        "height": "12px",
+        "width": "12px",
+        "border": "0px none rgba(0, 0, 0, 0)",
+        "border-radius": "4px",
+        "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgba(0, 0, 0, 0)",
+        "flex": "0 0 auto",
+        "mask-image": "none"
+      },
+      "html": "<span class=\"tl-node misc current\" title=\"Professor Oak's Lab · Gift\">?</span>"
+    },
+    ".tl-link": {
+      "rect": {
+        "x": 446,
+        "y": 84,
+        "width": 16,
+        "height": 4,
+        "top": 84,
+        "right": 462,
+        "bottom": 88,
+        "left": 446
+      },
+      "style": {
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "font-size": "16px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "normal",
+        "font-weight": "500",
+        "height": "4px",
+        "width": "16px",
+        "border": "0px none rgb(238, 241, 248)",
+        "border-radius": "0px",
+        "background": "linear-gradient(color(srgb 0.180392 0.431373 0.268627), color(srgb 0.180392 0.431373 0.268627)) no-repeat scroll 0% 50% / 0% 100% padding-box border-box, rgb(51, 58, 82) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(238, 241, 248)",
+        "flex": "0 0 auto",
+        "mask-image": "none"
+      },
+      "html": "<i class=\"tl-link\"></i>"
+    },
+    ".tl-cursor": {
+      "rect": {
+        "x": 433,
+        "y": 79,
+        "width": 14,
+        "height": 14,
+        "top": 79,
+        "right": 447,
+        "bottom": 93,
+        "left": 433
+      },
+      "style": {
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "font-size": "16px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "normal",
+        "font-weight": "700",
+        "height": "14px",
+        "width": "14px",
+        "border": "2px solid rgb(27, 27, 34)",
+        "border-radius": "4px",
+        "background": "rgb(238, 241, 248) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(238, 241, 248)",
+        "flex": "0 1 auto",
+        "mask-image": "none"
+      },
+      "html": "<b class=\"tl-cursor\" style=\"left: 30px;\" data-x=\"30\"></b>"
+    },
+    "#arena": {
+      "rect": {
+        "x": 280,
+        "y": 108,
+        "width": 798,
+        "height": 448.875,
+        "top": 108,
+        "right": 1078,
+        "bottom": 556.875,
+        "left": 280
+      },
+      "style": {
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "font-size": "20px",
+        "font-family": "\"Jersey 10\", system-ui, sans-serif",
+        "line-height": "normal",
+        "font-weight": "500",
+        "height": "448.875px",
+        "width": "798px",
+        "border": "3px solid rgb(13, 15, 21)",
+        "border-radius": "14px",
+        "background": "rgb(16, 19, 31) url(\"https://pokecatch-online.pages.dev/assets/bg/scenes/labo-professeur-chen-710x400.webp\") no-repeat scroll 50% 50% / cover padding-box border-box",
+        "color": "rgb(238, 241, 248)",
+        "flex": "0 1 auto",
+        "mask-image": "none"
+      },
+      "html": "<div class=\"arena\" id=\"arena\" style=\"--hud-bottom: 0px; --tile: 60px; --k: 3; --ks: 2; --kt: 3; background-image: url(&quot;assets/bg/scenes/labo-professeur-chen-710x400.webp&quot;);\">\n            <div class=\"ally-slots\" id=\"ally-slots\"><div class=\"hero\" style=\"--sprite-top: calc(0px * var(--kt));\">"
+    }
+  },
+  "source": {
+    "checkedAt": "2026-11-17T02:11:12.005Z",
+    "build": "1a16948eef",
+    "bootSha256": "f15e8cc1fd1247dde65d18bcf02b4d58190fcdd59246cb7e8765faa1779337d9",
+    "files": [
+      {
+        "key": "app",
+        "url": "https://pokecatch-online.pages.dev/bundle/app.17255d8d2e.js",
+        "file": "app.17255d8d2e.js",
+        "sha256": "17255d8d2e14859c34f27540f0f09c3841cefb27662fdb08950c9ba9faceadc7"
+      },
+      {
+        "key": "css",
+        "url": "https://pokecatch-online.pages.dev/bundle/app.32d3974492.css",
+        "file": "app.32d3974492.css",
+        "sha256": "32d3974492f51b0d8cd791978053e9fe1a718ddc35c56024a3be10ec5bf46a6c"
+      },
+      {
+        "key": "en",
+        "url": "https://pokecatch-online.pages.dev/bundle/lang-en.0a73092722.js",
+        "file": "lang-en.0a73092722.js",
+        "sha256": "0a730927225b37a30fe8f5ab7ecee40b55189fdb1cddb92ca53488916887dbc8"
+      }
+    ],
+    "note": "Only changed app, CSS and English text downloaded; cached index reused. No moves/chapter synchronization."
+  },
+  "methods": {
+    "q": "function q(){_a();const l=te.state;T(l);const Y=s(\"#timeline\");let Oe=\"\";const ma=Le&&![\"wild\",\"trainer\",\"gym\"].includes(Le.type)?l.nodes.indexOf(Le):-1;let Ta=ma>=0&&ma<l.node?ma:l.node,Wa=l.nodes;const Qa=!l.zone&&!l.event&&!l.tower&&!l.league&&r.leagueOf(l.chapter);if(Qa){const p=l.leaguePlan||{},h=o=>{const d=r.CHAPTERS[o].steps,b=d.find(z=>z.kind===\"heal\"),G=d.find(z=>z.kind===\"route\"),I=d.find(z=>z.kind===\"gym\");return[{type:\"heal\",name:b.name},...(p[o]||[]).map(z=>({type:\"trainer\",name:G.name,sprite:z})),{type:\"gym\",name:I.name,gym:I}]},t=Qa.filter(o=>o<l.chapter).flatMap(h),n=Qa.filter(o=>o>l.chapter).flatMap(h);Wa=[...t,...l.nodes,...n],Ta+=t.length}const g=l.tower&&Je()&&xe().run();if(g){const p=g.floor,h=Math.max(g.from,p-3);Wa=Array.from({length:p+8-h+1},(t,n)=>h+n===p?l.nodes[0]:xe().floorNode(h+n)),Ta=p-h}Wa.forEach((p,h)=>{const t=h<Ta?\"done\":h===Ta?\"current\":\"\",n=p.type===\"wild\"&&!p.special?\"wild\":p.type===\"trainer\"?\"fight\":p.legend||p.raid?\"ev\":[\"heal\",\"gym\",\"candy\"].includes(p.type)?p.type:\"misc\",o=n===\"wild\"&&a.Adventure.honeyAt(p),d=p.type===\"gym\"&&r.badgeHtml(p.gym.badge,3),b=p.type===\"gym\"?d||(p.gym.boss?`<img src=\"${j(p.gym.boss)}\" alt=\"\">`:`<span class=\"tl-face\"><img src=\"assets/trainers/${p.gym.sprite}.png\" alt=\"\"></span>`):p.legend||p.raid?`${a.EventUI.fxLayer()}<img class=\"tl-legend\" src=\"${a.UI.animSrc(p.id,p.raid)}\" alt=\"\">`:n===\"heal\"?`<img src=\"${K.heal}\" alt=\"\">`:n===\"candy\"?`<img src=\"${Ye(xe().isSB(p.tower)?\"rare-candy\":xe().candiesOf(p.tower)[0])}\" alt=\"\">`:p.phenom&&J[p.phenom]?`<img class=\"tl-grass tl-phenom\" src=\"${K[\"ph_\"+p.phenom]}\" alt=\"\">`:n===\"wild\"?`<img class=\"tl-grass${o?\" honey\":\"\"}\" src=\"${K[o?\"honey\":\"wild\"]}\" alt=\"\">`:n===\"misc\"&&t!==\"done\"?\"?\":\"\",G=p.legend||p.raid?` tl-ev fx-${a.EventUI.fx()}\" style=\"--ec:${no[p.raid?De.DEX[p.id].types[0]:a.Events.legendOf(p.id).types[0]].color}`:\"\";h&&(Oe+=`<i class=\"tl-link${h<=Ta?\" on\":\"\"}\"></i>`);const I=p.tower&&g?e(\"Étage {n}\",{n:p.tower}):r.placeName(p)+\" · \"+e(ue[p.type])+(p.gym?\" — \"+e(p.gym.leader):\"\")+(o?\" · \"+e(\"Arbre à Miel\"):\"\")+(p.phenom&&J[p.phenom]?\" · \"+e(J[p.phenom][0]):\"\");Oe+=`<span class=\"tl-node ${n} ${t}${G}\" title=\"${V(I)}\">${b}</span>`});const c=l.chapter+\"|\"+(l.event?.seq??(l.zone?\"Z\"+l.zone.id:l.tower?\"T\":l.league?\"E\"+l.league.reg+l.league.tier:\"\"))+\"|\"+Wa.map(p=>p.type).join();if(Y.dataset.key===c){const p=document.createElement(\"template\");p.innerHTML=Oe,[...p.content.children].forEach((h,t)=>{const n=Y.children[t];n.className!==h.className&&(n.className=h.className),n.getAttribute(\"style\")!==h.getAttribute(\"style\")&&n.setAttribute(\"style\",h.getAttribute(\"style\")||\"\"),n.innerHTML!==h.innerHTML&&(n.innerHTML=h.innerHTML)})}else Y.innerHTML=Oe+'<b class=\"tl-cursor\"></b>',Y.dataset.key=c;O(Y);const i=Wa[Math.min(Ta,Wa.length-1)];s(\"#tl-zone\").textContent=i?r.placeName(i):\"\",s(\"#tl-count\").textContent=`${Math.min(Ta+1,Wa.length)}/${Wa.length}`,l.tower&&xe().run()?(s(\"#tl-zone\").textContent=Je()?e(\"Fabrique de Bonbons · étage {n}\",{n:xe().run().floor}):e(\"Tour de Combat · étage {n}\",{n:xe().run().floor}),s(\"#tl-count\").textContent=`${xe().left()}/${xe().fit()}`,s(\"#tl-count\").title=e(\"Pokémon encore debout\")):s(\"#tl-count\").removeAttribute(\"title\"),fe(\"smooth\"),f&&A()}",
+    "es": "async function es(l,Y=!0){const Oe=s(\"#trainer-slot\");if(s(\"#arena\").classList.toggle(\"has-trainer\",!!l),!l){Oe.innerHTML=\"\";return}if(s(\".trainer\",Oe)?.dataset.sprite===l)return;Oe.innerHTML=`<div class=\"trainer\" data-sprite=\"${l}\"><img alt=\"\"></div>`,await a.UI.setSprite(s(\"img\",Oe),`assets/trainers/${l}.png`,\"--kt\");const ma=s(\".trainer\",Oe);if(!(!Y||!wa()))return ma.animate([{transform:\"translateX(140%)\",opacity:0},{transform:\"translateX(-6%) scale(1.05, .95)\",opacity:1,offset:.7},{transform:\"translateX(0) scale(1)\"}],{duration:520/ra(),easing:\"cubic-bezier(.2,.8,.3,1)\"}).finished}",
+    "xs": "async function xs(){const l=s(\"#trainer-slot .trainer\");l&&(wa()&&await l.animate([{transform:\"translateX(0)\",opacity:1},{transform:\"translateX(140%)\",opacity:0}],{duration:380/ra(),easing:\"ease-in\",fill:\"forwards\"}).finished,s(\"#trainer-slot\").innerHTML=\"\",s(\"#arena\").classList.remove(\"has-trainer\"))}",
+    "vn": "async function vn(l){await Promise.all(l.map(Oe=>Oe.ready));const Y=s(\"#trainer-slot .trainer\");l.forEach(Oe=>{Oe.style.opacity=0}),await Promise.all(l.map(async(Oe,ma)=>{await pa(ma*220);const Ta=s(\"img\",Oe),Wa=Y?await Ds(Y,Ta):void 0;Oe.style.opacity=\"\",tn(Oe.dataset.uid)?.shiny&&Ft(()=>Pe(Ta),500),await Q(Ta,Wa)})),await pa(250),await xs()}",
+    "Ea": "async function Ea(l,Y=1100,Oe=\"\"){const ma=s(\"#banner\");ma.className=\"banner show \"+Oe,ma.innerHTML=l,await ma.animate([{transform:\"translate(-50%,-50%) scale(.3, .1)\",opacity:0},{transform:\"translate(-50%,-50%) scale(1.08, .95)\",opacity:1,offset:.5},{transform:\"translate(-50%,-50%) scale(1)\",opacity:1}],{duration:300,easing:\"ease-out\"}).finished,await pa(Y),await ma.animate([{opacity:1},{opacity:0,transform:\"translate(-50%,-60%) scale(.95)\"}],200).finished,ma.className=\"banner\"}",
+    "ts": "async function ts(){if(Re&&$e.join()===H().join())return;const l=y(\"#ally-slots .ally\");wa()&&l.length&&await Promise.all(l.map(ma=>qa(ma,Ha(ma.dataset.uid))));const Y=Ae;if(Ae=!1,Re=!0,oe=1,$e=H(),Qt(!0),!wa())return;const Oe=s(\"#ally-slots .hero\");await Oe?.ready,Y||Oe?.animate([{transform:\"translateX(-160%)\",opacity:0},{transform:\"translateX(6%) scale(1.05, .95)\",opacity:1,offset:.7},{transform:\"none\"}],{duration:520/ra(),easing:\"cubic-bezier(.2,.8,.3,1)\"}),await pa(400)}",
+    "wo": "async function wo(l){switch(ge(l),l.type!==\"capture\"&&Zn(l),fo(l),l.type){case\"battleStart\":{on.clear();for(const Wa of l.enemies||[l.enemy])Wa?.mask&&on.set(Wa.uid,Wa.mask);const Y=An(l.enemy);let Oe=[];const ma=()=>{$=v(l),Nn([]),s(\"#trainer-slot\").innerHTML=\"\",s(\"#arena\").classList.remove(\"has-trainer\");const Wa=new Set($e);Re=!1,oe=l.slots||1,$e=[...l.allies||Ee()],Oe=$e.filter(Qa=>Qa&&!Wa.has(Qa)),na(l.node),q(),Qt(!0),wa()&&s(\"#ally-slots\").appendChild(ja()),Oe.forEach(Qa=>{const g=fa(Qa);g&&(g.style.opacity=0)})},Ta=()=>(l.foes||[l.enemy.uid]).map(Wa=>(l.enemies||[l.enemy]).find(Qa=>Qa.uid===Wa));if(l.kind===\"wild\"&&!l.roam)await Un(ma),l.node?.special&&await Ea(e(\"Rencontre spéciale à {place} !\",{place:V(e(l.node.name))}),900,\"special\"),Fe(l.node?.phenom&&J[l.node.phenom]?V(e(J[l.node.phenom][1])):\"…\"),await Nn([l.enemy],\"pop\"),Fe(l.enemy.veiled?bn(l.enemy)?e(\"Un <b>Spectre</b> surgit ! Impossible de distinguer ce que c'est…\"):e(\"Quelque chose d'<b>invisible</b> te barre la route…\"):e(\"Un <b>{mon}</b> sauvage apparaît !\",{mon:V(Y)})+(l.enemy.shiny&&!on.has(l.enemy.uid)?\" \"+a.UI.shinyIc():\"\")),l.enemy.status===\"sleep\"&&Fe(`🌙 ${e(\"Il dort profondément…\")}`),await Wt(Oe);else if(l.node?.zone||l.roam){const Wa=De.DEX[l.enemy.id],Qa=no[Wa.types[0]].color,g=Wa.mythical?e(\"Pokémon fabuleux · Niv. {n}\",{n:l.enemy.level}):e(\"Pokémon légendaire · Niv. {n}\",{n:l.enemy.level}),c=fs(w(l.enemy.id,l.node),l.node,{title:g,name:e(Wa.name),...L(Wa),color:Qa,zone:r.placeName(l.node)});await jn(await wn(ma,Qa),{frame:c,boss:()=>la({trainer:Wa.name,title:g,gym:{boss:Wa.id,color:Qa,types:Wa.types,name:l.node.name}})}),Fe(l.roam?e(\"<b>{mon}</b> rôde par ici ! Une seule Ball après son K.O.\",{mon:V(Y)}):e(\"<b>{mon}</b> apparaît !\",{mon:V(Y)})),await Nn([l.enemy],\"pop\"),l.enemy.aura>1&&(await pa(300),Fe(e(\"Une aura étrange enveloppe <b>{mon}</b>…\",{mon:V(Y)}))),oe>2&&(await pa(300),Fe(e(\"En avant, toute l'équipe !\"))),await Wt(Oe)}else if((l.kind===\"static\"||l.gym?.boss)&&X[l.node?.once]&&wa()&&!De.S.reducedAnim){const Wa=De.DEX[l.enemy.id],Qa=no[Wa.types[0]].color,g=X[l.node.once],c=fs(g.key,l.node,{title:g.title(Wa,l.enemy.level),name:e(Wa.name),...L(Wa),color:Qa,zone:r.placeName(l.node)});await Un(ma),await bs(c)||await Ea(V(e(l.text)),900,\"special\"),Fe(e(\"<b>{mon}</b> apparaît !\",{mon:V(Y)})),await Nn([l.enemy],\"pop\"),oe>2&&(await pa(300),Fe(e(\"En avant, toute l'équipe !\"))),await Wt(Oe)}else if(l.kind===\"static\"||l.gym?.boss)await Un(ma),await Ea(V(l.text||l.gym?.text?e(l.text||l.gym?.text):e(\"{mon} apparaît !\",{mon:De.DEX[l.enemy.id].name})),900,\"special\"),Fe(e(\"<b>{mon}</b> apparaît !\",{mon:V(Y)})),await Nn([l.enemy],\"pop\"),oe>2&&(await pa(300),Fe(e(\"En avant, toute l'équipe !\"))),await Wt(Oe);else{if(l.kind===\"gym\"){const c=Ht(l)?fs(Ht(l),l.node,ks(l)):null;await jn(await wn(ma,l.gym?.color),{frame:c,boss:()=>la(l)})}else await Un(ma),await is(l);await es(l.sprite);const Wa=Ta(),Qa=Wa.filter(Boolean).map(c=>`<b>${V(De.DEX[c.id].name)}</b>`),g=Qa.length>1?e(\"{list} et {last}\",{list:Qa.slice(0,-1).join(\", \"),last:Qa[Qa.length-1]}):Qa[0];Fe(l.slots===3?e(\"{trainer} veut se battre en trio ! {trainer} envoie {mons} !\",{trainer:V(e(l.trainer)),mons:g}):l.slots===2?e(\"{trainer} veut se battre en duo ! {trainer} envoie {mons} !\",{trainer:V(e(l.trainer)),mons:g}):e(\"{trainer} veut se battre ! {trainer} envoie {mons} !\",{trainer:V(e(l.trainer)),mons:g})),await Nn(Wa,\"ball\",l.enemies,Math.min(3,l.slots||1)),await Wt(Oe)}await pa(400);break}case\"attack\":await Et(l);break;case\"reveal\":{const Y=qs(l.uid),Oe=()=>{on.delete(l.uid),Y&&a.UI.setSprite(s(\"img\",Y),j(l.id,l.shiny))};Fe(V(e(\"L'illusion se dissipe !\"))),Y&&!ea()&&a.BattleFX?.reveal?await a.BattleFX.reveal({defEl:Y,fxEl:s(\"#arena-fx\"),shakeEl:s(\"#arena\"),mirror:!1,speed:ra(),swap:Oe,toSrc:j(l.id,l.shiny)}):Oe(),on.delete(l.uid),Fe(e(\"C'était un <b>{mon}</b> !\",{mon:V(De.DEX[l.id].name)})+(l.shiny?\" \"+a.UI.shinyIc():\"\"));break}case\"rage\":{const Y=tn(l.uid),Oe=qs(l.uid),ma=Oe&&s(\".rage\",Oe);Y&&(Y.rage=l.rage),ma&&(ma.firstElementChild.style.width=l.rage/l.max*100+\"%\",ma.classList.toggle(\"full\",!!l.full));const Ta=De.DEX[l.id??Y?.id??te.state.nodes[0]?.id];l.full&&Ta&&await Ea(e(\"{mon} déchaîne sa puissance !\",{mon:V(Ta.name)}),900,\"defeat\");break}case\"enemyKo\":{const Y=tn(l.uid),Oe=qs(l.uid);$&&($.ko++,k()),Y&&Fe(e(\"<b>{mon}</b> est K.O. !\",{mon:V(An(Y))})),a.Sfx.thud(1),Oe?.classList.add(\"ko\"),$&&Oe&&wa()?(await pa(250),await qa(Oe,qt()),Oe.classList.add(\"fainted\")):await pa(450);break}case\"allyKo\":{const Y=De.getMon(l.uid);Y&&Fe(e(\"<b>{mon}</b> est K.O. !\",{mon:V(De.DEX[Y.id].name)})),a.Sfx.thud(1),$s();const Oe=fa(l.uid);Oe&&wa()?(Oe.classList.add(\"fainted\"),await pa(450)):await pa(400);break}case\"send\":await It(l);break;case\"status\":await ys(l);break;case\"xp\":Ln(l),await pa(60);break;case\"capture\":{const Y=V(De.DEX[l.enemy.id].name);if(l.candy&&!l.ball){await gn(l,s(\"#enemy-slot .enemy img\"),Y);break}Fe(e(\"Tu lances une <b>{ball}</b> !\",{ball:V(aa(l.ball))})+` <small class=\"muted\">(${Math.round(l.prob*100)} %)</small>`);const Oe=s(\"#enemy-slot .enemy img\");if(l.success&&l.isNew&&Ws.add(l.enemy.id),s(\"#enemy-slot .enemy\")?.classList.add(\"in-ball\"),Oe&&!ea()&&(Oe.getAnimations().forEach(ma=>ma.cancel()),Oe.style.filter=\"\",await ps(ma=>P().play(s(\"#arena\"),s(\"#arena-fx\"),Oe,{ball:l.ball,shakes:l.shakes,success:l.success,shiny:l.enemy.shiny,speed:ra(),name:Y,...ma}))),l.success){if(Oe||a.Sfx.caught(),Fe(e(\"Gotcha ! <b>{mon}</b> est capturé !\",{mon:Y})),l.candy){await gn(l,null,Y),F=\"\",Qt(),yo();break}Ws.delete(l.enemy.id)&&vt(),Zn(l),Os.delete(l.enemy.uid)&&(Xe(),s(`#team-rail .tr-row[data-uid=\"${l.enemy.uid}\"]`)?.animate([{transform:\"scale(0)\",filter:\"brightness(0) invert(1)\"},{transform:\"scale(1.15, .9)\",filter:\"brightness(0) invert(1)\",offset:.5},{transform:\"none\",filter:\"none\"}],{duration:380,easing:\"ease-out\"})),l.enemy.shiny||l.isNew&&!se()?a.UI.showDexCard(l.enemy.id,{mon:De.getMon(l.enemy.uid),isNew:l.isNew,fresh:l.enemy.shiny,actions:[{label:e(\"Continuer\"),cls:\"gold\"}]}):B(l.inTeam?e(\"{mon} capturé (ajouté à l'équipe)\",{mon:Y}):e(\"{mon} capturé (envoyé au PC)\",{mon:Y}),j(l.enemy.id,l.enemy.shiny)),F=\"\",Qt(),yo()}else Fe(l.roam?e(\"Oh non ! <b>{mon}</b> s'est libéré ! Il rôde encore dans le coin…\",{mon:Y}):e(\"Oh non ! <b>{mon}</b> s'est libéré et s'enfuit !\",{mon:Y}));break}case\"fled\":if(l.veiled||l.spirit){Fe(l.spirit?e(\"L'âme d'<b>{mon}</b> s'apaise et s'élève…\",{mon:V(De.DEX[l.enemy.id].name)}):bn(l.enemy)?e(\"Le <b>Spectre</b> s'évapore… Il te faudrait de quoi le voir.\"):e(\"La chose invisible s'éclipse… Il te faudrait de quoi la voir.\")),l.money&&lt(s(\"#arena\").clientWidth*.75,s(\"#arena\").clientHeight*.3,`+${Sa(l.money)} ₽`,\"money\"),await s(\"#enemy-slot .enemy .wrap\")?.animate([{opacity:1,transform:\"none\"},{opacity:0,transform:\"translateY(-30%) scale(1.15, .7)\"}],{duration:700,fill:\"forwards\"}).finished,Nn([]),q();break}Fe(l.trainer?e(\"{trainer} abandonne le combat : personne ne peut toucher personne !\",{trainer:V(e(l.trainer))}):l.legend?e(\"À bout de forces, {mon} s'enfuit à toute vitesse !\",{mon:V(De.DEX[l.enemy.id].name)}):e(\"{mon} sauvage s'enfuit !\",{mon:V(De.DEX[l.enemy.id].name)})),l.money&&lt(s(\"#arena\").clientWidth*.75,s(\"#arena\").clientHeight*.3,`+${Sa(l.money)} ₽`,\"money\"),await ya(),Nn([]),q();break;case\"captureSkip\":Fe(V(e(l.reason))),await pa(500);break;case\"victory\":l.money&&lt(s(\"#arena\").clientWidth*.75,s(\"#arena\").clientHeight*.3,`+${Sa(l.money)} ₽`,\"money\"),l.coins&&lt(s(\"#arena\").clientWidth*.75,s(\"#arena\").clientHeight*.42,l.coins>1?e(\"+{n} jetons\",{n:l.coins}):e(\"+{n} jeton\",{n:l.coins}),\"money\"),l.kind===\"trainer\"||l.kind===\"gym\"?(Nn([]),l.sprite&&await es(l.sprite),await Ea(`${e(\"Tu as battu {trainer} !\",{trainer:V(e(l.trainer))})}${l.money?`<small>+${Sa(l.money)} ₽</small>`:\"\"}`,900,l.kind),l.badge?.champion?ae=!0:l.badge&&await vo(l.badge)):await pa(350),$=null,Nn([]),await xs(),q(),yo(),await ts();break;case\"heal\":await zt(l.node),ea()?(Fe(e(\"{place} : ton équipe est soignée.\",{place:V(e(l.node.name))})),F=\"\",Qt(),yo()):await Ka(l.node.name);break;case\"berry\":{await zt(l.node);const Y=e(\"Un arbre à baies ! Ton équipe récupère {pct} % de ses PV.\",{pct:Math.round(u.BERRY_HEAL*100)});a.Sfx.heal(),ea()?Fe(Y):await Ea(`<img src=\"${K.berry}\" alt=\"\">${Y}`,900,\"item\"),Nt=null,$s(),yo(),_n();break}case\"item\":{const Y=l.money?e(\"{n} ₽ obtenus !\",{n:Sa(l.money)}):l.need?e(\"Tu obtiens {item} ! ({n} / {need})\",{item:aa(l.item),n:l.have,need:l.need}):e(\"Tu obtiens {item} !\",{item:(l.n>1?l.n+\" × \":\"\")+aa(l.item)});let Oe=!1;try{await zt(l.node),l.node?.phenom&&J[l.node.phenom]&&Fe(V(e(J[l.node.phenom][1]))),Fe(V(Y)),Oe=!0,ea()?a.Sfx.buy():await a.ItemFX(s(\"#arena\"),{src:l.money?\"assets/ui/relic-gold.png\":Ye(l.item),money:!!l.money,message:Y,speed:ra()})}catch(ma){Oe||Fe(V(Y)),console.error(\"Animation de récompense :\",ma),await Ea(V(Y),800,\"item\")}break}case\"soul\":{const Y=e(\"{mon} laisse une Âme… ({n} / {need})\",{mon:De.DEX[l.enemy.id].name,n:l.n,need:l.need});Fe(V(Y)),ea()?a.Sfx.buy():await a.ItemFX(s(\"#arena\"),{src:Ye(u.SOULS.item),money:!1,message:Y,speed:ra()}).catch(Oe=>console.error(\"Animation de récompense :\",Oe));break}case\"unlock\":await zt(l.node),Fe(V(e(l.text))),await Ea(V(e(l.text)),1800,\"special\");break;case\"eggGift\":await zt(l.node),Fe(V(e(l.text))),await Ea(V(e(l.text)),1400,\"item\");break;case\"npcOffer\":for(const Y of l.offers)await eo({name:a.Screens.trade.npcName(Y.town),html:Dn(Y)});a.App.refreshHeader();break;case\"riddle\":await zt(l.node),wa()&&Wn(l.riddle);break;case\"riddleWait\":de||(de=!0,Fe(e(\"Tu attends devant l'inscription…\"))),Wn(te.state.pending?.riddle),await ee(1e3);break;case\"riddleOpen\":de=!1,a.Sfx.open?.(),await Ea(`${e(\"Une porte s'ouvre !\")}<small>${e(\"{name} t'attend : sa zone est ouverte dans la Progression\",{name:V(De.DEX[l.riddle.legend].name)})}</small>`,1800,\"special\"),Fe(e(\"{place} : une porte s'ouvre !\",{place:V(e(l.riddle.place))})),zn();break;case\"riddleFail\":de=!1,await Ea(`${e(\"Rien ne se passe…\")}<small>${V(e(l.riddle.place))}</small>`,1400,\"defeat\");break;case\"riddlePass\":break;case\"gift\":case\"waiting\":if(l.pending?.type===\"riddle\"){wa()&&Wn(l.pending.riddle),await ee(500);break}l.node?await zt(l.node):(na(),q()),wa()?await Kn(l.gift?{gift:l.gift}:l.pending):await ee(500);break;case\"skip\":Fe(V(e(l.text))),await pa(500);break;case\"defeat\":{const Y=l.reason===\"stall\",Oe=await ia(Y?[e(\"Combat bloqué !\"),e(\"Aucune attaque ne fait effet : change ton équipe (types).\")]:[e(\"Ton équipe est K.O. !\"),l.center?e(\"Tu te précipites au Centre Pokémon de {place}…\",{place:V(e(l.center))}):e(\"Tu te précipites au Centre Pokémon…\")]);await In(()=>{$=null,Nn([]),s(\"#trainer-slot\").innerHTML=\"\",s(\"#arena\").classList.remove(\"has-trainer\"),na({name:l.center||\"Centre Pokémon\",bg:\"pokecenter\",fallback:\"town\"}),Fe(l.center?e(\"Centre Pokémon de {place}\",{place:V(e(l.center))}):e(\"Centre Pokémon\"))},Oe),await Ka(l.center),await In(()=>{F=\"\",Le=null,zn(),Fe(e(\"En route !\"))});const ma=r.leagueOf(l.chapter);l.league?await Ea(`${e(\"Retour au début de la Ligue\")}<small>${e(\"Élite {r}\",{r:Ne[l.league.tier]})} · ${e(\"essai {n}\",{n:l.league.tries})}</small>`,1e3,\"defeat\"):l.elite?await Ea(`${e(\"{mon} revient…\",{mon:V(De.DEX[l.elite.foe].name)})}<small>${e(\"Élite {r}\",{r:Ne[l.elite.tier]})} · ${e(\"essai {n}\",{n:l.elite.tries})}</small>`,1e3,\"defeat\"):l.raid?await Ea(`${e(\"Retour à l'entrée du raid\")}<small>${V(De.DEX[l.event].name)}</small>`,1e3,\"defeat\"):l.event?await Ea(`${e(\"Retour au début de la chasse\")}<small>${V(De.DEX[l.event].name)}</small>`,1e3,\"defeat\"):await Ea(ma?`${e(\"Retour au début de la Ligue\")}<small>${V(e(r.CHAPTERS[ma[0]].name))}</small>`:`${e(\"Retour au début du chapitre\")}<small>${V(e(r.CHAPTERS[l.chapter].name))}</small>`,1e3,\"defeat\");break}case\"chapterEnd\":(l.champion||ae)&&wa()?await ko(l.chapter,!1,l.team):await Ea(`${e(\"Chapitre terminé !\")}<small>${V(e(r.CHAPTERS[l.chapter].name))}</small>`,1200,\"gym\"),ae=!1,Le=null,zn();break;case\"reconnect\":await Eo(l),zn();break;case\"eventTrace\":{const Y=V(De.DEX[l.id].name);Fe(e(\"{mon} s'enfuit… mais tu ramasses une <b>{item}</b> ({n}) !\",{mon:Y,item:V(a.EventUI.traceName(l.id)),n:l.total})),wa()&&(lt(s(\"#arena\").clientWidth*.75,s(\"#arena\").clientHeight*.4,`<img src=\"${Ye(\"trace-\"+l.id)}\" alt=\"\">+1`,\"money\"),await ya(),await pa(500)),go();break}case\"eventMiss\":Fe(e(\"{mon} s'enfuit…\",{mon:V(De.DEX[l.id].name)})),wa()&&await ya();break;case\"eventWon\":go(),await Bo(l.id);break;case\"legendFled\":await Ea(`${e(\"{mon} s'est enfui !\",{mon:V(De.DEX[l.id].name)})}<small>${e(\"Trop lent : retour au début de la chasse\")}</small>`,1200,\"defeat\"),Le=null,zn();break;case\"eventLoop\":await Ea(`${e(\"Boucle {n} terminée !\",{n:l.loops||\"\"})}<small><img src=\"${Ye(\"event-shard\")}\" alt=\"\"> ${e(\"+{n} Éclats\",{n:l.shards})}${l.record?` · ${e(\"Nouveau record : {time}\",{time:a.EventUI.clockMs(l.ms)})}`:\"\"}</small>`,l.record?1600:1e3,\"special\"),Le=null,zn();break;case\"raidMiss\":Fe(e(\"{mon} s'échappe de la Ball… Retente ta chance !\",{mon:V(De.DEX[l.id].name)})+(l.pity!=null?` <small class=\"muted\">${a.Raids.pityReady(te.state.event?.reg,te.state.event?.date)?e(\"Master Ball prête !\"):e(\"Jauge Master Ball : {n} / {max}\",{n:l.pity,max:u.RAID.PITY})}</small>`:\"\")),wa()&&await ya();break;case\"raidLoop\":await Ea(`${e(\"Nouvel essai !\")}<small>${e(\"Raid {mon} · tentative {n}\",{mon:V(De.DEX[l.id].name),n:l.loops+1})}${a.Raids.pityReady(te.state.event?.reg,te.state.event?.date)?` · <img src=\"${Ye(\"master-ball\")}\" alt=\"\"> ${e(\"Master Ball prête !\")}`:\"\"}</small>`,1e3,\"special\"),Le=null,zn();break;case\"raidDone\":await Ea(`${e(\"Raid réussi !\")}<small>${e(\"{mon} chromatique capturé · retour au chapitre\",{mon:V(De.DEX[l.id].name)})}</small>`,1600,\"gym\"),Le=null,F=\"\",zn();break;case\"raidOver\":await Ea(`${e(\"Raid terminé\")}<small>${e(\"Ce raid était celui d'un autre jour · retour au chapitre\")}</small>`,1600,\"defeat\"),Le=null,F=\"\",zn();break;case\"towerFloor\":if(l.kind===\"candy\"){const Y=oa(l.got);Fe(e(\"Étage {n} franchi !\",{n:l.floor})+(Y?` <b>${Y}</b>`:\"\")),l.got?.max&&Fe(e(\"{n} Super Bonbons gagnés aujourd'hui : ce palier double ses Bonbons Exp.\",{n:u.CANDY_RUN.SB_DAY})),l.camp&&Fe(e(\"Camp de soin : ton équipe repart en pleine forme.\"));const Oe=Object.entries(l.got||{}).filter(([,ma])=>typeof ma==\"number\"&&ma>0).map(([ma,Ta])=>({name:a.UI.itemName(ma),src:Ye(ma),n:Ta}));l.drop?(l.node&&await zt(l.node),!Oe.length||ea()?a.Sfx?.buy?.():await a.ItemFX.shower(s(\"#arena\"),{items:Oe,message:`${e(\"Étage {n} franchi !\",{n:l.floor})} ${Oe.map(ma=>`+${ma.n} ${ma.name}`).join(\" · \")}`,speed:Math.min(1.5,ra())})):Y&&await Ea(`${e(\"Étage {n} franchi !\",{n:l.floor})}<small>${Y}</small>`,1e3,\"special\"),Le=null,F=\"\",zn();break}Fe(e(\"Étage {n} franchi ! Encore {left} Pokémon debout.\",{n:l.floor,left:l.left})+(l.bp?` <b>${e(\"+{n} Points Combat\",{n:l.bp})}</b>`:\"\")),l.rested&&Fe(e(\"{n} Pokémon trop faibles pour l'étage {floor} restent au repos.\",{n:l.rested,floor:l.next})),l.step&&Fe(`<b>${e(\"Palier de l'étage {n} atteint : récompenses à la fin de la run.\",{n:l.floor})}</b>`),(l.floor%u.TOWER.BOSS_EVERY===0||l.record)&&await Ea(`${e(\"Étage {n} franchi !\",{n:l.floor})}<small>${l.record?e(\"Nouveau record de la semaine\"):V(e(\"Tour de Combat\"))}${l.bp?` · ${e(\"+{n} Points Combat\",{n:l.bp})}`:\"\"}</small>`,1e3,\"special\"),Le=null,F=\"\",zn();break;case\"towerEnd\":if(l.kind===\"candy\"){await Ea(`${e(\"Fin du run !\")}<small>${e(\"Étages franchis : {n} · record : {best}\",{n:l.floor,best:l.best})}</small>`,1800,l.floor&&l.floor>=l.best?\"gym\":\"defeat\"),Le=null,F=\"\",zn(),s(\"#screen-adventure.active\")&&!document.hidden&&(a.Screens.raid.open(\"candy\"),a.Screens.candy.recap(l));break}await Ea(`${e(\"Fin de la run !\")}<small>${e(\"Étages franchis : {n} · record de la semaine : {best}\",{n:l.floor,best:l.best})}</small>`,1800,l.floor&&l.floor>=l.best?\"gym\":\"defeat\"),Le=null,F=\"\",zn(),s(\"#screen-adventure.active\")&&!document.hidden&&(a.Screens.raid.open(\"tower\"),a.Screens.tower.recap({floor:l.floor,best:l.best}));break;case\"zoneLoop\":Fe(l.tries?e(\"{mon} revient… essai {n}\",{mon:V(De.DEX[l.id].name),n:Sa(l.tries)}):e(\"{mon} revient…\",{mon:V(De.DEX[l.id].name)})),Le=null,F=\"\",zn();break;case\"eliteWin\":Fe(l.first?e(\"{mon} est battu en {elite} !\",{mon:V(De.DEX[l.id].name),elite:e(\"Élite {r}\",{r:Ne[l.tier]})}):e(\"{mon} est battu, encore une fois.\",{mon:V(De.DEX[l.id].name)}));break;case\"eliteDone\":await Ea(`${e(\"{elite} battue !\",{elite:e(\"Élite {r}\",{r:Ne[l.tier]})})}<small>${l.gem?`+1 ${V(a.Underground.gemName(l.gem))}`:l.frame?V(e(\"Cadre {mon} {r}\",{mon:De.DEX[l.id].name,r:Ne[l.tier]})):V(De.DEX[l.id].name)} · ${e(\"Retour au chapitre\")}</small>`,1800,\"gym\"),Le=null,F=\"\",zn();break;case\"leagueEliteDone\":await Ea(`${e(\"{elite} battue !\",{elite:e(\"Élite {r}\",{r:Ne[l.tier]})})}<small>${l.frame?e(\"1 gemme légendaire + le cadre\"):e(\"1 gemme légendaire\")} · ${e(\"Retour au chapitre\")}</small>`,1800,\"gym\"),Le=null,F=\"\",zn(),l.gem&&await a.UI.leagueGemPick(l.reg,l.tier);break;case\"zoneDone\":await Ea(`${e(\"{mon} capturé !\",{mon:V(De.DEX[l.id].name)})}<small>${e(\"Retour au chapitre\")}</small>`,1400,\"gym\"),Le=null,F=\"\",zn();break;case\"zoneShut\":{const Y=a.LegendZones.get(l.zone);await Ea(`${e(\"{mon} s'est volatilisé…\",{mon:V(De.DEX[l.id].name)})}<small>${Y?V(a.LegendZones.whenText(Y)):e(\"Retour au chapitre\")}</small>`,1600,\"defeat\"),Le=null,F=\"\",zn();break}case\"zoneOver\":await Ea(`${e(\"{mon} n'est plus capturable\",{mon:V(De.DEX[l.id].name)})}<small>${e(\"Retour au chapitre\")}</small>`,1600,\"defeat\"),Le=null,F=\"\",zn();break;case\"eventClosed\":{const Y=V(De.DEX[l.id].name),Oe=a.Events.state.last;await Ea(l.by===\"me\"?`${e(\"L'event est terminé !\")}<small>${e(\"Retour à l'aventure, {mon} sous le bras\",{mon:Y})}</small>`:l.by===\"rival\"?`${e(\"{who} a capturé {mon} !\",{who:V(Oe?.rival||e(\"Un dresseur\")),mon:Y})}<small>${e(\"L'event est terminé : retour à ton chapitre\")}</small>`:`${e(\"{mon} s'est volatilisé…\",{mon:Y})}<small>${e(\"L'event est terminé : retour à ton chapitre\")}</small>`,1600,l.by===\"me\"?\"gym\":\"defeat\"),Le=null,F=\"\",zn();break}case\"noTeam\":s(\"#adv-empty\").hidden=!1,await ee(800);break}}"
+  },
+  "timing": [
+    {
+      "value": 1,
+      "pace": 1,
+      "times": [
+        {
+          "stage": "enter",
+          "ms": 538.1000000238419
+        },
+        {
+          "stage": "banner",
+          "ms": 1416.800000011921
+        },
+        {
+          "stage": "exit",
+          "ms": 389.19999998807907
+        }
+      ]
+    },
+    {
+      "value": 2,
+      "pace": 2,
+      "times": [
+        {
+          "stage": "enter",
+          "ms": 275.89999997615814
+        },
+        {
+          "stage": "banner",
+          "ms": 972.1999999880791
+        },
+        {
+          "stage": "exit",
+          "ms": 201.4000000357628
+        }
+      ]
+    },
+    {
+      "value": 4,
+      "pace": 2.5,
+      "times": [
+        {
+          "stage": "enter",
+          "ms": 220.69999998807907
+        },
+        {
+          "stage": "banner",
+          "ms": 881.6999999880791
+        },
+        {
+          "stage": "exit",
+          "ms": 159.80000001192093
+        }
+      ]
+    }
+  ]
+}

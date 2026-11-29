@@ -1,0 +1,47 @@
+{
+  "local": [
+    {
+      "family": "\"Jersey 10\"",
+      "weight": "400",
+      "sha256": "da0724005aa9e5d863d736c27ce7c7b76e1469f174b86f241566eefaa1cf5d5e"
+    },
+    {
+      "family": "\"Jersey 10\"",
+      "weight": "400",
+      "sha256": "c7ea08dca3e711a1e30c3d8faec7e2a50c08f32cfbc0f01f38e456cfdd11983b"
+    },
+    {
+      "family": "\"Jersey 15\"",
+      "weight": "400",
+      "sha256": "47ab0a94aa93fc31fc8639c018fd9d40dc027e08339f811f0ce4f244fc2fa877"
+    },
+    {
+      "family": "\"Jersey 15\"",
+      "weight": "400",
+      "sha256": "083c5e1f08003605cbc52595b6166be7efa71441c13cf10510895cfbf5b2456d"
+    }
+  ],
+  "native": [
+    {
+      "family": "\"Jersey 10\"",
+      "weight": "400",
+      "sha256": "da0724005aa9e5d863d736c27ce7c7b76e1469f174b86f241566eefaa1cf5d5e"
+    },
+    {
+      "family": "\"Jersey 10\"",
+      "weight": "400",
+      "sha256": "c7ea08dca3e711a1e30c3d8faec7e2a50c08f32cfbc0f01f38e456cfdd11983b"
+    },
+    {
+      "family": "\"Jersey 15\"",
+      "weight": "400",
+      "sha256": "47ab0a94aa93fc31fc8639c018fd9d40dc027e08339f811f0ce4f244fc2fa877"
+    },
+    {
+      "family": "\"Jersey 15\"",
+      "weight": "400",
+      "sha256": "083c5e1f08003605cbc52595b6166be7efa71441c13cf10510895cfbf5b2456d"
+    }
+  ],
+  "equal": true
+}

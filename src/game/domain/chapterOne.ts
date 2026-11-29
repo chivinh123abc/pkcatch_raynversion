@@ -1,5 +1,7 @@
 import reference from '../../data/chapterOneReference.json';
+import familyReference from '../../data/buddyReference.json';
 import MOVES from '../../data/moves.json';
+import learnsets from '../../data/kantoLearnsetsReference.json';
 import { getPokemonSpecies, MoveData } from '../../data/pokemonData';
 import type { PokemonInstance, PokemonType } from '../../types/game';
 import { getTypeMultiplier } from '../../data/typeChart';
@@ -17,32 +19,29 @@ export function chapterOnePool(step: number, rareMultiplier = 1) {
 }
 export const automaticBall = (id: number): BallType => ({ 'poke-ball': 'pokeball', 'great-ball': 'greatball', 'ultra-ball': 'ultraball', 'master-ball': 'masterball' } as const)[reference.ballBySpecies[id]] || 'pokeball';
 export function familyRoot(id: number): number {
-  for (let depth = 0; depth < 10; depth++) {
-    const from = Array.from({ length: 151 }, (_, i) => i + 1).find(value => getPokemonSpecies(value).evolvesTo?.speciesId === id);
-    if (!from) return id;
-    id = from;
-  }
-  return id;
+  return familyReference.species[id]?.family[0]??id;
 }
 
 export function movePower(key: string): number {
-  const base = reference.powerOverrides[key] ?? MOVES[key]?.power ?? 0;
+  if (learnsets.powerOverrides[key] != null) return learnsets.powerOverrides[key];
+  const base = MOVES[key]?.power ?? 0;
   const hits = reference.multiHit[key];
   return Array.isArray(hits) ? hits.reduce((sum: number, n: number) => sum + n, 0) : hits === '2-5' ? base * reference.multiHitOdds.reduce((sum, chance, i) => sum + chance * (i + 2), 0) : typeof hits === 'number' ? base * hits : base;
 }
 export function moveAccuracy(key: string): number {
-  const power = movePower(key), [from, to, minimum] = reference.accuracy;
+  const power = movePower(key), [from, to, minimum] = learnsets.accuracy;
   return power <= 0 ? MOVES[key]?.acc || 100 : 100 - (100 - minimum) * Math.min(1, Math.max(0, power - from) / (to - from));
 }
 // Collection cards show Game.mainMove, independent of the current opponent.
 // Native ranks learned moves using species base ATK/SPA, accuracy and STAB.
+export const learnsetOf = (speciesId: number): readonly (readonly [number,string,number])[] => learnsets.species[speciesId]?.learn as [number,string,number][] || [];
 export function mainMove(mon: Pick<PokemonInstance, 'speciesId' | 'level'>): MoveData {
   const species = getPokemonSpecies(mon.speciesId);
   let best: string | undefined, last: string | undefined, score = -1;
-  for (const [level, key] of reference.dex[mon.speciesId]?.learn || []) {
+  for (const [level, key] of learnsetOf(mon.speciesId)) {
     if (Number(level) > mon.level) continue;
     last = String(key);
-    if (reference.blacklist.includes(last)) continue;
+    if (learnsets.blacklist.includes(last)) continue;
     const data = MOVES[last], power = movePower(last);
     if (!data || power <= 0) continue;
     const type = (data.type[0].toUpperCase() + data.type.slice(1)) as PokemonType;
@@ -53,28 +52,30 @@ export function mainMove(mon: Pick<PokemonInstance, 'speciesId' | 'level'>): Mov
   return describeMove(best || last || 'struggle');
 }
 export function chooseBattleMove(attacker: PokemonInstance, defender: PokemonInstance): MoveData {
-  const species = getPokemonSpecies(attacker.speciesId), target = getPokemonSpecies(defender.speciesId);
-  const learn = reference.dex[attacker.speciesId]?.learn || [];
-  let best = 'struggle', score = -1;
-  for (const [level, key] of learn) {
-    if (Number(level) > attacker.level || reference.blacklist.includes(String(key))) continue;
+  return bestMoveAgainstTypes(attacker, getPokemonSpecies(defender.speciesId).types);
+}
+/** Native bestMoveAgainst scores base ATK/SPA and target types, independently of live defensive stats. */
+export function bestMoveAgainstTypes(attacker: Pick<PokemonInstance,'speciesId'|'level'>, targetTypes: PokemonType[]): MoveData {
+  const species = getPokemonSpecies(attacker.speciesId);
+  let best: string | undefined, score = -1;
+  for (const [level, key] of learnsetOf(attacker.speciesId)) {
+    if (level > attacker.level || learnsets.blacklist.includes(key)) continue;
     const entry = MOVES[key], power = movePower(String(key));
     if (!entry || power <= 0) continue;
     const type = (entry.type[0].toUpperCase() + entry.type.slice(1)) as PokemonType;
     const physical = entry.cat === 'phys';
-    const attack = physical ? attacker.stats.attack : attacker.stats.spAttack;
-    const defense = physical ? defender.stats.defense : defender.stats.spDefense;
-    const expected = ((2 * attacker.level / 5 + 2) * power * attack / Math.max(1, defense) / 50 + 2) * moveAccuracy(String(key)) * (species.types.includes(type) ? 1.5 : 1) * getTypeMultiplier([type], target.types);
+    const attack = physical ? species.baseStats.attack : species.baseStats.spAttack;
+    const expected = power * moveAccuracy(key) / 100 * attack * (species.types.includes(type) ? 1.5 : 1) * getTypeMultiplier([type], targetTypes);
     if (expected > score) { score = expected; best = String(key); }
   }
-  return describeMove(best);
+  return !best || score <= 0 ? mainMove(attacker) : describeMove(best);
 }
 
 function describeMove(key: string): MoveData {
   const data = MOVES[key] || MOVES.tackle;
   const type = (data.type[0].toUpperCase() + data.type.slice(1)) as PokemonType;
   const effect = ({ Fire: 'fire', Water: 'water', Grass: 'grass', Electric: 'electric', Psychic: 'psychic', Ice: 'ice', Poison: 'poison', Ground: 'ground', Rock: 'rock', Ghost: 'ghost', Dragon: 'dragon', Fairy: 'fairy', Bug: 'bug' } as const)[type] || 'impact';
-  return { key, name: key.split('-').map(word => word[0].toUpperCase() + word.slice(1)).join(' '), type, category: data.cat === 'phys' ? 'physical' : 'special', effectType: effect };
+  return { key, name: learnsets.names[key] || key.split('-').map(word => word[0].toUpperCase() + word.slice(1)).join(' '), type, category: data.cat === 'phys' ? 'physical' : 'special', effectType: effect };
 }
 
 export function captureOutcome(enemy: PokemonInstance, duplicate: boolean, captureMultiplier: number, random: () => number, master = false) {

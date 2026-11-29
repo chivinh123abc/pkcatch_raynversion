@@ -1,0 +1,386 @@
+{
+  "starter": 1,
+  "speed": 3,
+  "seed": 42,
+  "complete": true,
+  "ticks": 9104,
+  "virtualMs": 910400,
+  "heals": 52,
+  "whiteouts": 21,
+  "milestones": [
+    {
+      "chapter": "kanto-1",
+      "at": 1800000000000,
+      "cap": 20,
+      "badges": [],
+      "team": [
+        {
+          "id": 1,
+          "level": 5
+        }
+      ]
+    },
+    {
+      "chapter": "kanto-2",
+      "at": 1800000270100,
+      "cap": 24,
+      "badges": [
+        "boulder-badge"
+      ],
+      "team": [
+        {
+          "id": 2,
+          "level": 17
+        },
+        {
+          "id": 12,
+          "level": 16
+        },
+        {
+          "id": 25,
+          "level": 12
+        },
+        {
+          "id": 17,
+          "level": 20
+        },
+        {
+          "id": 20,
+          "level": 20
+        },
+        {
+          "id": 14,
+          "level": 19
+        }
+      ]
+    }
+  ],
+  "captures": [
+    19,
+    16,
+    10,
+    13,
+    25,
+    12,
+    74,
+    129,
+    41,
+    27,
+    21,
+    39,
+    46,
+    23,
+    64,
+    69,
+    35,
+    118
+  ],
+  "evolutions": [
+    {
+      "from": 10,
+      "to": 11,
+      "level": 7
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "level": 7
+    },
+    {
+      "from": 16,
+      "to": 17,
+      "level": 18
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "level": 16
+    },
+    {
+      "from": 19,
+      "to": 20,
+      "level": 20
+    }
+  ],
+  "rosterChanges": [
+    {
+      "chapter": "kanto-1",
+      "step": 17,
+      "party": [
+        {
+          "id": 1,
+          "level": 11
+        },
+        {
+          "id": 19,
+          "level": 13
+        },
+        {
+          "id": 16,
+          "level": 14
+        },
+        {
+          "id": 13,
+          "level": 14
+        },
+        {
+          "id": 11,
+          "level": 8
+        },
+        {
+          "id": 14,
+          "level": 7
+        }
+      ]
+    },
+    {
+      "chapter": "kanto-1",
+      "step": 17,
+      "party": [
+        {
+          "id": 1,
+          "level": 13
+        },
+        {
+          "id": 12,
+          "level": 14
+        },
+        {
+          "id": 25,
+          "level": 11
+        },
+        {
+          "id": 19,
+          "level": 15
+        },
+        {
+          "id": 16,
+          "level": 17
+        },
+        {
+          "id": 13,
+          "level": 15
+        }
+      ]
+    },
+    {
+      "chapter": "kanto-1",
+      "step": 6,
+      "party": [
+        {
+          "id": 1,
+          "level": 13
+        },
+        {
+          "id": 12,
+          "level": 14
+        },
+        {
+          "id": 25,
+          "level": 11
+        },
+        {
+          "id": 17,
+          "level": 18
+        },
+        {
+          "id": 19,
+          "level": 16
+        },
+        {
+          "id": 13,
+          "level": 15
+        }
+      ]
+    },
+    {
+      "chapter": "kanto-2",
+      "step": 16,
+      "party": [
+        {
+          "id": 25,
+          "level": 13
+        },
+        {
+          "id": 2,
+          "level": 18
+        },
+        {
+          "id": 20,
+          "level": 20
+        },
+        {
+          "id": 12,
+          "level": 17
+        },
+        {
+          "id": 17,
+          "level": 20
+        },
+        {
+          "id": 27,
+          "level": 20
+        }
+      ]
+    },
+    {
+      "chapter": "kanto-2",
+      "step": 17,
+      "party": [
+        {
+          "id": 25,
+          "level": 14
+        },
+        {
+          "id": 2,
+          "level": 20
+        },
+        {
+          "id": 20,
+          "level": 20
+        },
+        {
+          "id": 22,
+          "level": 20
+        },
+        {
+          "id": 12,
+          "level": 17
+        },
+        {
+          "id": 42,
+          "level": 22
+        }
+      ]
+    },
+    {
+      "chapter": "kanto-2",
+      "step": 31,
+      "party": [
+        {
+          "id": 25,
+          "level": 17
+        },
+        {
+          "id": 2,
+          "level": 23
+        },
+        {
+          "id": 70,
+          "level": 22
+        },
+        {
+          "id": 20,
+          "level": 22
+        },
+        {
+          "id": 22,
+          "level": 21
+        },
+        {
+          "id": 12,
+          "level": 19
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    "kanto-1:grass",
+    "kanto-1:question",
+    "kanto-1:center",
+    "kanto-1:red",
+    "kanto-1:badge",
+    "kanto-2:grass",
+    "kanto-2:red",
+    "kanto-2:gift",
+    "kanto-2:question",
+    "kanto-2:center",
+    "kanto-2:badge"
+  ],
+  "moves": {
+    "tackle": 105,
+    "vine-whip": 12,
+    "bug-bite": 151,
+    "gust": 41,
+    "poison-sting": 9,
+    "rollout": 22,
+    "scratch": 23,
+    "razor-leaf": 56,
+    "bulldoze": 26,
+    "bite": 11,
+    "swift": 51,
+    "cut": 1,
+    "quick-attack": 5,
+    "confusion": 73,
+    "thunder-shock": 138,
+    "rock-tomb": 33,
+    "take-down": 165,
+    "pluck": 40,
+    "acid-spray": 41,
+    "covet": 6,
+    "wing-attack": 73,
+    "stored-power": 8,
+    "magnitude": 14,
+    "fury-attack": 18,
+    "aerial-ace": 128,
+    "magical-leaf": 126,
+    "psywave": 29,
+    "peck": 20,
+    "psybeam": 43,
+    "assurance": 1,
+    "water-pulse": 54,
+    "crunch": 14,
+    "trailblaze": 6,
+    "electro-ball": 1
+  },
+  "state": {
+    "chapter": "kanto-3",
+    "step": 1,
+    "node": "grass",
+    "phase": "battle",
+    "log": "A wild Pidgey appeared!",
+    "cap": 30,
+    "badges": [
+      "boulder-badge",
+      "cascade-badge"
+    ],
+    "completed": [
+      "kanto-1",
+      "kanto-2"
+    ],
+    "team": [
+      {
+        "id": 25,
+        "level": 23,
+        "hp": 72
+      },
+      {
+        "id": 2,
+        "level": 24,
+        "hp": 92
+      },
+      {
+        "id": 70,
+        "level": 24,
+        "hp": 97
+      },
+      {
+        "id": 20,
+        "level": 24,
+        "hp": 89
+      },
+      {
+        "id": 22,
+        "level": 24,
+        "hp": 97
+      },
+      {
+        "id": 12,
+        "level": 24,
+        "hp": 92
+      }
+    ],
+    "pcCount": 21
+  },
+  "watchdogs": []
+}

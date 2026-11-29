@@ -1,5 +1,7 @@
 import { CombatEffect, PokemonSpecies, PokemonStats, PokemonType } from '../types/game';
 import { getTypeMultiplier } from './typeChart';
+import TITLE_PRESENTATION from './titlePresentation.json';
+const localTitleSprites=new Set<number>(TITLE_PRESENTATION.pool);
 
 export const POKEMON_SPECIES_MAP: Record<number, PokemonSpecies> = {
   1: {
@@ -1308,8 +1310,8 @@ const POKESPRITE_SPECIAL_SLUGS: Record<number, string> = {
 };
 
 export function getPokemonSpriteUrl(speciesId: number, isShiny: boolean = false): string {
-  // Ưu tiên tải trực tiếp từ bộ sprite cục bộ trích xuất từ APK game gốc (1-556)
-  if (speciesId >= 1 && speciesId <= 556) {
+  // Local box icons, including the separately synced decorative title pool.
+  if (speciesId >= 1 && speciesId <= 556 || localTitleSprites.has(speciesId)) {
     return `/assets/pokemon/${isShiny ? 'shiny/' : ''}${speciesId}.png`;
   }
 

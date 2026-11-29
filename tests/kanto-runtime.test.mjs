@@ -12,7 +12,7 @@ class Clock {
 }
 const storage=new Map();globalThis.localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
 function fixture(seed=9){const clock=new Clock(),store=api.createGameStore({clock,random:api.chapterRandom(seed)});store.getState().chooseStarter(7);store.setState({isBattling:false});return {clock,store};}
-function step(store,clock){const s=store.getState();if(s.newCatchCard)s.dismissNewCatchCard();else if(s.pendingAdventureGift)s.chooseAdventureGift(s.pendingAdventureGift.choices?.[0]??s.pendingAdventureGift.items[0]);else if(s.trainerPresentation){s.finishTrainerIntro(s.trainerPresentation.key);s.finishTrainerPresentation(s.trainerPresentation.key);}else if(s.healPresentation)s.finishHealPresentation(s.healPresentation.key);else if(s.activeDrop)s.finishItemDrop(s.activeDrop.id);else if(s.combatEffect)s.finishCombatEffect(s.combatEffect.key);else if(s.capturePresentation)s.finishCapturePresentation(s.capturePresentation.key);else s.tickCombat();clock.advance(100);}
+function step(store,clock){const s=store.getState();if(s.newCatchCard)s.dismissNewCatchCard();else if(s.pendingAdventureGift)s.chooseAdventureGift(s.pendingAdventureGift.choices?.[0]??s.pendingAdventureGift.items[0]);else if(s.trainerPresentation){s.finishTrainerIntro(s.trainerPresentation.key);s.finishTrainerPresentation(s.trainerPresentation.key);}else if(s.healPresentation)s.finishHealPresentation(s.healPresentation.key);else if(s.activeDrop)s.finishItemDrop(s.activeDrop.id);else if(s.combatEffect)s.finishCombatEffect(s.combatEffect.key);else if(s.capturePresentation)s.finishCapturePresentation(s.capturePresentation.key);else if(s.fieldPresentation)s.finishFieldPresentation(s.fieldPresentation.key);else if(s.evolutionQueue.length){const mon=[...s.party,...s.pcBox].find(m=>m.uid===s.evolutionQueue[0]),edge=api.levelEvolutions(mon,[...s.party,...s.pcBox])[0];if(edge){s.beginEvolution(mon.uid,edge.to);const key=store.getState().evolutionPresentation.key;s.commitEvolution(key);s.finishEvolution(key);}else store.setState({evolutionQueue:s.evolutionQueue.slice(1)});}else s.tickCombat();clock.advance(100);}
 
 test('starter profile and hidden Pikachu choice commit once and survive a compatible save',()=>{
  storage.clear();const store=api.createGameStore({clock:new Clock(),random:api.chapterRandom(5)});
@@ -83,6 +83,15 @@ test('encounters and displayed probabilities use the same context pool without C
  }
  assert.throws(()=>api.generateChapterSteps('kanto-999'),/No verified/);
 });
+test('town item nodes keep their outside scene before the separate Center interior',()=>{
+ const nodes=api.generateChapterSteps('kanto-1');
+ for(const [itemStep,city]of[[5,'40-jadielle'],[16,'41-argenta']]){
+  assert.ok(nodes[itemStep-1].scene.includes(city));assert.equal(nodes[itemStep-1].type,'question');assert.equal(nodes[itemStep-1].indoor,false);
+  assert.ok(nodes[itemStep].scene.includes('50-centre-pokemon'));assert.equal(nodes[itemStep].type,'center');
+ }
+ assert.ok(nodes[11].scene.includes('foret'));assert.equal(nodes.length,20);
+});
+
 test('unlock gate rejects skipped gyms, separates League wins from eight physical badges',()=>{
  const {store}=fixture();store.getState().selectChapter('kanto-3');assert.equal(store.getState().currentChapterId,'kanto-1');
  assert.equal(api.chapterUnlocked('kanto-10',{badges:api.ALL_CHAPTERS.slice(0,8).map(c=>c.badgeSprite),completedChapters:[]}),false);
@@ -122,6 +131,8 @@ test('all remaining Kanto chapters, ghost gift and League can finish with a fixe
   assert.ok(store.getState().completedChapters.includes(`kanto-${number}`),`Chapter ${number} stalled: ${JSON.stringify({step:store.getState().currentStep,log:store.getState().battleLog,enemy:store.getState().enemy&&[store.getState().enemy.speciesId,store.getState().enemy.currentHp],phase:store.runtime.phase,busy:store.runtime.busy,gift:store.getState().pendingAdventureGift,gifts:store.getState().gifts,party:store.getState().party.map(m=>[m.speciesId,m.currentHp]),timers:store.runtime.pendingTimers})}`);
   if(number>=9)assert.equal(store.getState().badges.length,0,'League wins must not award an Earth Badge');
   if(number===5){assert.ok(store.getState().gifts.includes('marowak-ghost'));assert.ok(store.getState().gifts.includes('cubone-fuji'));}
+  if(store.getState().trainerPresentation?.stage==='victory')store.getState().finishTrainerPresentation(store.getState().trainerPresentation.key);
+  if(store.getState().fieldPresentation)store.getState().finishFieldPresentation(store.getState().fieldPresentation.key);
   clock.advance(10000);
   if(number<14)assert.equal(store.getState().currentChapterId,`kanto-${number+1}`);
   else {

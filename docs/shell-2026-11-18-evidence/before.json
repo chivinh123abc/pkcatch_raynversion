@@ -1,0 +1,792 @@
+{
+  "390": {
+    ".game-shell": {
+      "r": [
+        0,
+        0,
+        380,
+        1000
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "normal"
+    },
+    ".replica-topbar": {
+      "r": [
+        0,
+        0,
+        380,
+        56
+      ],
+      "grid": "none",
+      "padding": "0px 8px",
+      "margin": "0px",
+      "gap": "6px"
+    },
+    ".game-sidebar": {
+      "r": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "grid": "none",
+      "padding": "12px",
+      "margin": "-12px 0px 0px -16px",
+      "gap": "12px"
+    },
+    "#side-chapter": {
+      "r": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "grid": "none",
+      "padding": "12px",
+      "margin": "0px",
+      "gap": "normal"
+    },
+    ".game-sidebar nav": {
+      "r": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "4px"
+    },
+    ".game-shell>main": {
+      "r": [
+        0,
+        56,
+        380,
+        944
+      ],
+      "grid": "248px minmax(0px, 1fr)",
+      "padding": "14px 16px 88px",
+      "margin": "0px",
+      "gap": "16px"
+    },
+    ".adventure-view": {
+      "r": [
+        16,
+        70,
+        348,
+        842
+      ],
+      "grid": "minmax(0px, 1fr) 320px",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "16px"
+    },
+    ".battle-column": {
+      "r": [
+        16,
+        70,
+        348,
+        536
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "8px"
+    },
+    ".battle-stage": {
+      "r": [
+        16,
+        106,
+        348,
+        348
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "normal"
+    },
+    ".battle-panels": {
+      "r": [
+        16,
+        622,
+        348,
+        290
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "12px"
+    },
+    ".zone-box": {
+      "r": [
+        16,
+        622,
+        348,
+        290
+      ],
+      "grid": "none",
+      "padding": "12px 16px",
+      "margin": "0px",
+      "gap": "normal"
+    },
+    ".zone-grid": {
+      "r": [
+        34,
+        695,
+        312,
+        52
+      ],
+      "grid": "52px 52px 52px 52px 52px",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "4px"
+    },
+    ".battle-news": {
+      "r": [
+        16,
+        466,
+        348,
+        140
+      ],
+      "grid": "none",
+      "padding": "12px",
+      "margin": "4px 0px 0px",
+      "gap": "normal"
+    }
+  },
+  "1000": {
+    ".game-shell": {
+      "r": [
+        0,
+        0,
+        990,
+        1728
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "normal"
+    },
+    ".replica-topbar": {
+      "r": [
+        0,
+        0,
+        990,
+        60
+      ],
+      "grid": "none",
+      "padding": "0px 16px",
+      "margin": "0px",
+      "gap": "12px"
+    },
+    ".game-sidebar": {
+      "r": [
+        0,
+        60,
+        224,
+        840
+      ],
+      "grid": "none",
+      "padding": "12px",
+      "margin": "-12px 0px -16px -16px",
+      "gap": "12px"
+    },
+    "#side-chapter": {
+      "r": [
+        12,
+        72,
+        198,
+        104
+      ],
+      "grid": "none",
+      "padding": "12px",
+      "margin": "0px",
+      "gap": "normal"
+    },
+    ".game-sidebar nav": {
+      "r": [
+        12,
+        188,
+        198,
+        332
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "4px"
+    },
+    ".game-shell>main": {
+      "r": [
+        0,
+        60,
+        990,
+        1668
+      ],
+      "grid": "208px 734px",
+      "padding": "12px 16px 16px",
+      "margin": "0px",
+      "gap": "16px"
+    },
+    ".adventure-view": {
+      "r": [
+        240,
+        72,
+        734,
+        1640
+      ],
+      "grid": "734px",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "16px"
+    },
+    ".battle-column": {
+      "r": [
+        240,
+        72,
+        734,
+        812
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "8px"
+    },
+    ".battle-stage": {
+      "r": [
+        240,
+        108,
+        734,
+        412.875
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "normal"
+    },
+    ".battle-panels": {
+      "r": [
+        240,
+        900,
+        734,
+        812
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "12px"
+    },
+    ".zone-box": {
+      "r": [
+        240,
+        900,
+        734,
+        812
+      ],
+      "grid": "none",
+      "padding": "12px 16px",
+      "margin": "0px",
+      "gap": "normal"
+    },
+    ".zone-grid": {
+      "r": [
+        258,
+        973,
+        698,
+        52
+      ],
+      "grid": "52px 52px 52px 52px 52px 52px 52px 52px 52px 52px 52px 52px",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "4px"
+    },
+    ".battle-news": {
+      "r": [
+        240,
+        532.875,
+        734,
+        351.125
+      ],
+      "grid": "none",
+      "padding": "12px",
+      "margin": "4px 0px 0px",
+      "gap": "normal"
+    }
+  },
+  "1100": {
+    ".game-shell": {
+      "r": [
+        0,
+        0,
+        1090,
+        900
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "normal"
+    },
+    ".replica-topbar": {
+      "r": [
+        0,
+        0,
+        1090,
+        60
+      ],
+      "grid": "none",
+      "padding": "0px 16px",
+      "margin": "0px",
+      "gap": "12px"
+    },
+    ".game-sidebar": {
+      "r": [
+        0,
+        60,
+        264,
+        840
+      ],
+      "grid": "none",
+      "padding": "12px",
+      "margin": "-12px 0px -16px -16px",
+      "gap": "12px"
+    },
+    "#side-chapter": {
+      "r": [
+        12,
+        72,
+        238,
+        104
+      ],
+      "grid": "none",
+      "padding": "12px",
+      "margin": "0px",
+      "gap": "normal"
+    },
+    ".game-sidebar nav": {
+      "r": [
+        12,
+        188,
+        238,
+        332
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "4px"
+    },
+    ".game-shell>main": {
+      "r": [
+        0,
+        60,
+        1090,
+        840
+      ],
+      "grid": "248px 794px",
+      "padding": "12px 16px 16px",
+      "margin": "0px",
+      "gap": "16px"
+    },
+    ".adventure-view": {
+      "r": [
+        280,
+        72,
+        794,
+        812
+      ],
+      "grid": "478px 300px",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "16px"
+    },
+    ".battle-column": {
+      "r": [
+        280,
+        72,
+        478,
+        812
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "8px"
+    },
+    ".battle-stage": {
+      "r": [
+        280,
+        108,
+        478,
+        268.875
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "normal"
+    },
+    ".battle-panels": {
+      "r": [
+        774,
+        72,
+        300,
+        812
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "12px"
+    },
+    ".zone-box": {
+      "r": [
+        774,
+        72,
+        300,
+        812
+      ],
+      "grid": "none",
+      "padding": "12px 16px",
+      "margin": "0px",
+      "gap": "normal"
+    },
+    ".zone-grid": {
+      "r": [
+        792,
+        145,
+        264,
+        52
+      ],
+      "grid": "52px 52px 52px 52px",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "4px"
+    },
+    ".battle-news": {
+      "r": [
+        280,
+        388.875,
+        478,
+        495.125
+      ],
+      "grid": "none",
+      "padding": "12px",
+      "margin": "4px 0px 0px",
+      "gap": "normal"
+    }
+  },
+  "1440": {
+    ".game-shell": {
+      "r": [
+        0,
+        0,
+        1430,
+        900
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "normal"
+    },
+    ".replica-topbar": {
+      "r": [
+        0,
+        0,
+        1430,
+        60
+      ],
+      "grid": "none",
+      "padding": "0px 16px",
+      "margin": "0px",
+      "gap": "12px"
+    },
+    ".game-sidebar": {
+      "r": [
+        0,
+        60,
+        264,
+        840
+      ],
+      "grid": "none",
+      "padding": "12px",
+      "margin": "-12px 0px -16px -16px",
+      "gap": "12px"
+    },
+    "#side-chapter": {
+      "r": [
+        12,
+        72,
+        238,
+        104
+      ],
+      "grid": "none",
+      "padding": "12px",
+      "margin": "0px",
+      "gap": "normal"
+    },
+    ".game-sidebar nav": {
+      "r": [
+        12,
+        188,
+        238,
+        332
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "4px"
+    },
+    ".game-shell>main": {
+      "r": [
+        0,
+        60,
+        1430,
+        840
+      ],
+      "grid": "248px 1134px",
+      "padding": "12px 16px 16px",
+      "margin": "0px",
+      "gap": "16px"
+    },
+    ".adventure-view": {
+      "r": [
+        280,
+        72,
+        1134,
+        812
+      ],
+      "grid": "798px 320px",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "16px"
+    },
+    ".battle-column": {
+      "r": [
+        280,
+        72,
+        798,
+        812
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "8px"
+    },
+    ".battle-stage": {
+      "r": [
+        280,
+        108,
+        798,
+        448.875
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "normal"
+    },
+    ".battle-panels": {
+      "r": [
+        1094,
+        72,
+        320,
+        812
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "12px"
+    },
+    ".zone-box": {
+      "r": [
+        1094,
+        72,
+        320,
+        812
+      ],
+      "grid": "none",
+      "padding": "12px 16px",
+      "margin": "0px",
+      "gap": "normal"
+    },
+    ".zone-grid": {
+      "r": [
+        1112,
+        145,
+        284,
+        52
+      ],
+      "grid": "52px 52px 52px 52px 52px",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "4px"
+    },
+    ".battle-news": {
+      "r": [
+        280,
+        568.875,
+        798,
+        315.125
+      ],
+      "grid": "none",
+      "padding": "12px",
+      "margin": "4px 0px 0px",
+      "gap": "normal"
+    }
+  },
+  "2534": {
+    ".game-shell": {
+      "r": [
+        332,
+        0,
+        1860,
+        1342
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "normal"
+    },
+    ".replica-topbar": {
+      "r": [
+        332,
+        0,
+        1860,
+        60
+      ],
+      "grid": "none",
+      "padding": "0px 16px",
+      "margin": "0px",
+      "gap": "12px"
+    },
+    ".game-sidebar": {
+      "r": [
+        332,
+        60,
+        264,
+        1282
+      ],
+      "grid": "none",
+      "padding": "12px",
+      "margin": "-12px 0px -16px -16px",
+      "gap": "12px"
+    },
+    "#side-chapter": {
+      "r": [
+        344,
+        72,
+        238,
+        104
+      ],
+      "grid": "none",
+      "padding": "12px",
+      "margin": "0px",
+      "gap": "normal"
+    },
+    ".game-sidebar nav": {
+      "r": [
+        344,
+        188,
+        238,
+        332
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "4px"
+    },
+    ".game-shell>main": {
+      "r": [
+        332,
+        60,
+        1860,
+        1282
+      ],
+      "grid": "248px 1564px",
+      "padding": "12px 16px 16px",
+      "margin": "0px",
+      "gap": "16px"
+    },
+    ".adventure-view": {
+      "r": [
+        612,
+        72,
+        1564,
+        1254
+      ],
+      "grid": "1228px 320px",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "16px"
+    },
+    ".battle-column": {
+      "r": [
+        612,
+        72,
+        1228,
+        1254
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "8px"
+    },
+    ".battle-stage": {
+      "r": [
+        612,
+        108,
+        1228,
+        690.75
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "normal"
+    },
+    ".battle-panels": {
+      "r": [
+        1856,
+        72,
+        320,
+        1254
+      ],
+      "grid": "none",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "12px"
+    },
+    ".zone-box": {
+      "r": [
+        1856,
+        72,
+        320,
+        1254
+      ],
+      "grid": "none",
+      "padding": "12px 16px",
+      "margin": "0px",
+      "gap": "normal"
+    },
+    ".zone-grid": {
+      "r": [
+        1874,
+        145,
+        284,
+        52
+      ],
+      "grid": "52px 52px 52px 52px 52px",
+      "padding": "0px",
+      "margin": "0px",
+      "gap": "4px"
+    },
+    ".battle-news": {
+      "r": [
+        612,
+        810.75,
+        1228,
+        515.25
+      ],
+      "grid": "none",
+      "padding": "12px",
+      "margin": "4px 0px 0px",
+      "gap": "normal"
+    }
+  }
+}

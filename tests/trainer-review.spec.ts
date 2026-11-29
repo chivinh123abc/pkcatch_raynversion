@@ -15,6 +15,7 @@ for(const speed of [1,2,3])test(`trainer intro and send-out gate the first attac
   expect(await page.evaluate(()=>(window as any).__trainerStore.runtime.phase)).toBe('intro');
   await page.waitForFunction(()=>!(window as any).__trainerStore.getState().trainerPresentation,undefined,{timeout:12000});
   await expect(page.locator('.enemy .battle-sprite')).toBeVisible();await expect(page.locator('.ally .battle-sprite')).toBeVisible();
+  await expect(page.locator('.battle-opponent-trainer')).toHaveCount(0);
   await page.waitForFunction(()=>!(window as any).__trainerStore.runtime.busy);
   await page.evaluate(()=>(window as any).__trainerStore.getState().tickCombat());
   await expect.poll(()=>page.evaluate(()=>!!(window as any).__trainerStore.getState().combatEffect)).toBe(true);

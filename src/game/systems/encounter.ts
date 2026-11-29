@@ -8,10 +8,12 @@ import { familyRoot } from '../domain/chapterOne';
 import { familyCandyExperience } from '../domain/buddy';
 import { applyExpToParty } from '../domain/battle';
 import { currentLevelCap } from '../domain/levelCap';
+import {applyPendingTeam,receiveOwnedPokemon} from '../domain/teamSelection';
 import type { GameState } from '../domain/GameState';
 import type { SystemContext } from './context';
 import { gameplaySpeed } from '../domain/presentationTiming';
 import { kantoTrainerPayout } from '../domain/kantoRewards';
+import {isVeiledEncounter,veilMessage} from '../domain/encounterVeil';
 export function createEncounterActions(context: SystemContext): Pick<GameState, 'selectChapter' | 'loadStepNode' | 'advanceStep' | 'skipHeal' | 'finishHealPresentation' | 'finishTrainerIntro' | 'finishTrainerPresentation' | 'chooseAdventureGift' | 'finishStaticEncounter'> {
     const { set, get, runtime, createInstance } = context;
     const scheduleNodeTimeout = runtime.schedule.bind(runtime);
@@ -34,12 +36,14 @@ export function createEncounterActions(context: SystemContext): Pick<GameState, 
                 const duplicate=mon&&[...get().party,...get().pcBox].some(m=>m.speciesId===mon.speciesId&&m.isShiny===mon.isShiny);
                 const cap=currentLevelCap(get()),members=mon?[...get().party,...get().pcBox].filter(m=>familyRoot(m.speciesId)===familyRoot(mon.speciesId)&&m.level<cap):[];
                 const feed=(m:typeof mon)=>duplicate&&members.some(member=>member.uid===m.uid)?applyExpToParty([m],-1,Math.round(familyCandyExperience(m.level)/members.length),null,cap).party[0]:m;
+                const received=mon&&!duplicate?receiveOwnedPokemon(get(),mon):null;
                 set(state=>({
                     pendingAdventureGift:null,gifts:gift.trade?state.gifts:[...new Set([...state.gifts,gift.key])],
                     items:{...state.items,...(cost?{[cost]:state.items[cost]-1}:{}),...(species===null?{[String(choice)]:(state.items[String(choice)]||0)+1}:{})},
-                    party:duplicate?state.party.map(feed):mon&&state.party.length<6?[...state.party,mon]:state.party,
-                    pcBox:duplicate?state.pcBox.map(feed):mon&&state.party.length>=6?[...state.pcBox,mon]:state.pcBox,
-                    newCatchCard:mon&&!duplicate?{source:'gift',speciesId:mon.speciesId,level:mon.level,isShiny:mon.isShiny,isNew:!state.pokedexCaught.includes(mon.speciesId),destination:state.party.length<6?'party':'pc'}:null,
+                    party:duplicate?state.party.map(feed):received?.party||state.party,
+                    pcBox:duplicate?state.pcBox.map(feed):received?.pcBox||state.pcBox,
+                    pendingTeam:received?received.pendingTeam:state.pendingTeam,
+                    newCatchCard:mon&&!duplicate?{source:'gift',speciesId:mon.speciesId,level:mon.level,isShiny:mon.isShiny,isNew:!state.pokedexCaught.includes(mon.speciesId),destination:received!.destination}:null,
                     pokedexCaught:species!==null?[...new Set([...state.pokedexCaught,species])]:state.pokedexCaught,
                     pokedexSeen:species!==null?[...new Set([...state.pokedexSeen,species])]:state.pokedexSeen,
                     resolvedNode:{chapterId:state.currentChapterId,step:state.currentStep},
@@ -66,13 +70,21 @@ export function createEncounterActions(context: SystemContext): Pick<GameState, 
             if (!request || request.key !== key) return;
             runtime.cancelTag('trainer-presentation');
             set({ bossIntroActive:false,trainerPresentation:null });
+            if(request.stage==='victory') {
+                set({chapterCompleteBanner:null});
+                get().beginFieldPresentation('trainer');
+                return;
+            }
             runtime.setPhase('battle');runtime.lockFor(325/gameplaySpeed(get().gameSpeed));
         },
         selectChapter: (chapterId: string) => {
             if (!chapterUnlocked(chapterId,get())) return;
             runtime.beginEncounter();
             const run={...defaultChapterRun(chapterId),seed:Math.floor(runtime.random()*4294967296),gifts:[...get().gifts,'starter'],items:{...get().items}};
+            const team=applyPendingTeam(get());
             set({
+                ...team,
+                party:team.party.map(mon=>({...mon,currentHp:mon.maxHp,status:undefined,sleepTurns:undefined,confusedTurns:undefined})),
                 chapterRun:run,
                 currentChapterId: chapterId,
                 currentStep: 1,
@@ -94,6 +106,7 @@ export function createEncounterActions(context: SystemContext): Pick<GameState, 
         },
         loadStepNode: (stepNumber: number) => {
             runtime.beginEncounter();
+            set({fieldPresentation:null});
             const { currentChapterId } = get();
             set({ currentStep: stepNumber, resolvedNode: null, awardedEnemyUids: [], captureRoll: null });
             const chapter = currentChapter(get());
@@ -136,6 +149,7 @@ export function createEncounterActions(context: SystemContext): Pick<GameState, 
                 const speciesId=node.static?selected.id:weightedPick(stageDistribution(evolutionChain(selected.id,encounterLevel)),runtime.random).id;
                 const status: 'SLP' | null = null;
                 const enemyMon=createInstance(speciesId,encounterLevel,runtime.random()<1/4096);
+                if(isVeiledEncounter(node,speciesId))enemyMon.veiled=true;
                 if(node.static?.once && get().gifts.includes(node.static.once)){
                     if(node.static.reward&&!get().gifts.includes(node.static.reward.key))showGift(node.static.reward);
                     else get().advanceStep();return;
@@ -143,17 +157,18 @@ export function createEncounterActions(context: SystemContext): Pick<GameState, 
                 const enemySpecies = getPokemonSpecies(speciesId);
                 set({
                     nodeType: 'grass',
-                    isCatchable: !node.static?.spirit,
+                    isCatchable: !node.static?.spirit&&!enemyMon.veiled,
                     activeTrainer: null,
                     mysteryReward: null,
                     healPulse: false,
                     activePartyIndex: bestPartyIndexForEnemy(get().party, get().activePartyIndex, enemyMon),
                     enemy: enemyMon,
                     enemyStatus: status,
-                    battleLog: status === 'SLP' ? `🌙 It's fast asleep...` : `A wild ${enemySpecies.name} appeared!`,
+                    battleLog: enemyMon.veiled?veilMessage(enemyMon):status === 'SLP' ? `🌙 It's fast asleep...` : `A wild ${enemySpecies.name} appeared!`,
                     isCatchSequenceActive: false,
-                    pokedexSeen: pokedexSeen.includes(speciesId) ? pokedexSeen : [...pokedexSeen, speciesId],
+                    pokedexSeen: enemyMon.veiled||pokedexSeen.includes(speciesId) ? pokedexSeen : [...pokedexSeen, speciesId],
                 });
+                if(runtime.fieldEffectsReady&&get().starterChosen&&get().isBattling)get().beginFieldPresentation('entry');
                 return;
             }
             if (node.type==='gift' && node.gift) {
@@ -169,7 +184,10 @@ export function createEncounterActions(context: SystemContext): Pick<GameState, 
                 runtime.setPhase('heal');
                 const healKey = runtime.nextId();
                 const speed = gameplaySpeed(get().gameSpeed);
-                set({
+                set(state=>{
+                  const team=applyPendingTeam(state);
+                  return {
+                    ...team,
                     nodeType: 'center',
                     isCatchable: false,
                     activeTrainer: null,
@@ -177,9 +195,9 @@ export function createEncounterActions(context: SystemContext): Pick<GameState, 
                     activeDrop: null,
                     enemy: null,
                     healPulse: true,
-                    healPresentation: { key: healKey, speed, initialHp: Object.fromEntries(get().party.map(mon => [mon.uid, mon.currentHp])) },
+                    healPresentation: { key: healKey, speed, initialHp: Object.fromEntries(team.party.map(mon => [mon.uid, mon.currentHp])) },
                     battleLog: `💖 Pokémon Center: Restoring all Pokémon to full health!`,
-                });
+                };});
                 scheduleNodeTimeout(() => get().finishHealPresentation(healKey), 30000 / speed, 'heal');
                 return;
             }

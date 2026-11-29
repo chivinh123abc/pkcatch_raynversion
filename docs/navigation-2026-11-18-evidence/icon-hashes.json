@@ -1,0 +1,30 @@
+[
+  {
+    "screen": "pension",
+    "file": "day_care.png",
+    "nativeSha256": "5097934399ede0a0f98605d002798770510155344f4fd719937fedca27a04f38",
+    "localSha256": "5097934399ede0a0f98605d002798770510155344f4fd719937fedca27a04f38",
+    "match": true
+  },
+  {
+    "screen": "casino",
+    "file": "game_corner.png",
+    "nativeSha256": "317bbdbf4f47569db03b53747843c437595a57be3c5e7d4ce5a8758b82100067",
+    "localSha256": "317bbdbf4f47569db03b53747843c437595a57be3c5e7d4ce5a8758b82100067",
+    "match": true
+  },
+  {
+    "screen": "raid",
+    "file": "raids.png",
+    "nativeSha256": "536bbe5cd149ae71d4f2c8a1ea4cd3664703b954d8a52f446a45ea750f11a756",
+    "localSha256": "536bbe5cd149ae71d4f2c8a1ea4cd3664703b954d8a52f446a45ea750f11a756",
+    "match": true
+  },
+  {
+    "screen": "underground",
+    "file": "underground.png",
+    "nativeSha256": "3a6e407e37a5921e2d82f3529443e4aa4f08480f845cb5dc9d25cc42cab8eb04",
+    "localSha256": "3a6e407e37a5921e2d82f3529443e4aa4f08480f845cb5dc9d25cc42cab8eb04",
+    "match": true
+  }
+]

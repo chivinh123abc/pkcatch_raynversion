@@ -1,4 +1,5 @@
 import reference from '../../data/kantoRuntimeReference.json';
+import townScenes from '../../data/kantoTownScenes.json';
 import { ROUTE_1_STEPS } from '../../data/routes';
 import { getPokemonSpecies } from '../../data/pokemonData';
 import type { AdventureGift, StepNode, TrainerInfo } from '../../types/game';
@@ -81,7 +82,7 @@ export function generateChapterSteps(chapterId: string, run = defaultChapterRun(
       const templateIndex = node.step<=4?1:node.step<=6?2:node.step<=8?3:node.step<=15?4:node.step===18?6:node.step>=19?7:5;
       const source = ref.steps[templateIndex];
       return {...node,source:{chapterId,templateIndex},scene:source.scene?.src,indoor:source.scene?.indoor,levelBand:source.levelBand,
-        ...(node.step===5 ? {scene:ref.steps[2].townScene?.src} : {}),...(node.step===16?{scene:ref.steps[5].townScene?.src}:{}),
+        ...([5,16].includes(node.step)?{scene:townScenes.cityItems.find(s=>s.templateIndex===templateIndex)!.src,indoor:false}:{}),
         trainer:node.trainer?{...node.trainer,power:node.type==='badge'?1.22:.8,gymTrainer:node.step===19}:undefined};
     });
   }
@@ -92,6 +93,7 @@ export function generateChapterSteps(chapterId: string, run = defaultChapterRun(
     const base: Omit<StepNode,'step'|'type'>={name:data.name,source:{chapterId,templateIndex:index},scene:scene?.src,indoor:scene?.indoor,areas:step.areas,levelBand:data.levelBand};
     const gift = (value: AdventureGift) => {if(value.trade||!run.gifts.includes(value.key))append({...base,type:'gift',gift:value});};
     if(step.kind==='route') {
+      if(step.veil&&!run.gifts.includes(step.veil.after))base.veil={types:step.veil.types||[],ids:step.veil.ids};
       if(template.definition.league) {
         ref.leagueTrainers.forEach(t=>{
           const node: StepNode={...base,step:0,type:'red',levelBand:t.lv,pool:[],trainer:undefined};

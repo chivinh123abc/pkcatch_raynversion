@@ -1,0 +1,359 @@
+{
+  "buttons": [
+    {
+      "text": "Progress",
+      "rect": {
+        "x": 12,
+        "y": 187,
+        "width": 198,
+        "height": 44
+      },
+      "icon": {
+        "x": 26,
+        "y": 193,
+        "width": 32,
+        "height": 32
+      },
+      "label": {
+        "x": 70,
+        "y": 197,
+        "width": 70.078125,
+        "height": 24
+      },
+      "color": "rgb(195, 201, 216)",
+      "font": "600 21.8px \"Jersey 10\", system-ui, sans-serif",
+      "gap": "12px",
+      "padding": "0px 12px",
+      "background": "color(srgb 0.145098 0.164706 0.239216 / 0.6) none repeat scroll 0% 0% / auto padding-box border-box",
+      "transform": "none"
+    },
+    {
+      "text": "Team/PC",
+      "rect": {
+        "x": 12,
+        "y": 235,
+        "width": 198,
+        "height": 44
+      },
+      "icon": {
+        "x": 26,
+        "y": 241,
+        "width": 32,
+        "height": 32
+      },
+      "label": {
+        "x": 70,
+        "y": 245.5,
+        "width": 65.109375,
+        "height": 23
+      },
+      "color": "rgb(195, 201, 216)",
+      "font": "600 21.7px \"Jersey 10\", system-ui, sans-serif",
+      "gap": "12px",
+      "padding": "0px 12px",
+      "background": "color(srgb 0.145098 0.164706 0.239216 / 0.6) none repeat scroll 0% 0% / auto padding-box border-box",
+      "transform": "none"
+    },
+    {
+      "text": "Pokédex",
+      "rect": {
+        "x": 12,
+        "y": 283,
+        "width": 198,
+        "height": 44
+      },
+      "icon": {
+        "x": 26,
+        "y": 289,
+        "width": 32,
+        "height": 32
+      },
+      "label": {
+        "x": 70,
+        "y": 293.5,
+        "width": 63.9375,
+        "height": 23
+      },
+      "color": "rgb(195, 201, 216)",
+      "font": "600 21.7px \"Jersey 10\", system-ui, sans-serif",
+      "gap": "12px",
+      "padding": "0px 12px",
+      "background": "color(srgb 0.145098 0.164706 0.239216 / 0.6) none repeat scroll 0% 0% / auto padding-box border-box",
+      "transform": "none"
+    },
+    {
+      "text": "Activities",
+      "rect": {
+        "x": 14,
+        "y": 331,
+        "width": 198,
+        "height": 44
+      },
+      "icon": {
+        "x": 28,
+        "y": 337,
+        "width": 32,
+        "height": 32
+      },
+      "label": {
+        "x": 72,
+        "y": 341,
+        "width": 70.078125,
+        "height": 24
+      },
+      "color": "rgb(238, 241, 248)",
+      "font": "600 21.8px \"Jersey 10\", system-ui, sans-serif",
+      "gap": "12px",
+      "padding": "0px 12px",
+      "background": "rgb(37, 42, 61) none repeat scroll 0% 0% / auto padding-box border-box",
+      "transform": "matrix(1, 0, 0, 1, 2, 0)"
+    },
+    {
+      "text": "Day Care",
+      "rect": {
+        "x": 30,
+        "y": 375,
+        "width": 180,
+        "height": 44
+      },
+      "icon": {
+        "x": 44,
+        "y": 381,
+        "width": 32,
+        "height": 32
+      },
+      "label": {
+        "x": 88,
+        "y": 385.5,
+        "width": 67.125,
+        "height": 23
+      },
+      "color": "rgb(195, 201, 216)",
+      "font": "600 21.6px \"Jersey 10\", system-ui, sans-serif",
+      "gap": "12px",
+      "padding": "0px 12px",
+      "background": "color(srgb 0.145098 0.164706 0.239216 / 0.6) none repeat scroll 0% 0% / auto padding-box border-box",
+      "transform": "none"
+    },
+    {
+      "text": "Game Corner",
+      "rect": {
+        "x": 30,
+        "y": 423,
+        "width": 180,
+        "height": 44
+      },
+      "icon": {
+        "x": 44,
+        "y": 429,
+        "width": 32,
+        "height": 32
+      },
+      "label": {
+        "x": 88,
+        "y": 433.5,
+        "width": 98.8125,
+        "height": 23
+      },
+      "color": "rgb(195, 201, 216)",
+      "font": "600 21.7px \"Jersey 10\", system-ui, sans-serif",
+      "gap": "12px",
+      "padding": "0px 12px",
+      "background": "color(srgb 0.145098 0.164706 0.239216 / 0.6) none repeat scroll 0% 0% / auto padding-box border-box",
+      "transform": "none"
+    },
+    {
+      "text": "Raids",
+      "rect": {
+        "x": 30,
+        "y": 471,
+        "width": 180,
+        "height": 44
+      },
+      "icon": {
+        "x": 44,
+        "y": 477,
+        "width": 32,
+        "height": 32
+      },
+      "label": {
+        "x": 88,
+        "y": 481.5,
+        "width": 38.984375,
+        "height": 23
+      },
+      "color": "rgb(195, 201, 216)",
+      "font": "600 21.4px \"Jersey 10\", system-ui, sans-serif",
+      "gap": "12px",
+      "padding": "0px 12px",
+      "background": "color(srgb 0.145098 0.164706 0.239216 / 0.6) none repeat scroll 0% 0% / auto padding-box border-box",
+      "transform": "none"
+    },
+    {
+      "text": "Underground",
+      "rect": {
+        "x": 30,
+        "y": 519,
+        "width": 180,
+        "height": 44
+      },
+      "icon": {
+        "x": 44,
+        "y": 525,
+        "width": 32,
+        "height": 32
+      },
+      "label": {
+        "x": 88,
+        "y": 531,
+        "width": 84.78125,
+        "height": 20
+      },
+      "color": "rgb(195, 201, 216)",
+      "font": "600 18.4px \"Jersey 10\", system-ui, sans-serif",
+      "gap": "12px",
+      "padding": "0px 12px",
+      "background": "color(srgb 0.145098 0.164706 0.239216 / 0.6) none repeat scroll 0% 0% / auto padding-box border-box",
+      "transform": "none"
+    },
+    {
+      "text": "Social",
+      "rect": {
+        "x": 12,
+        "y": 379,
+        "width": 198,
+        "height": 44
+      },
+      "icon": {
+        "x": 26,
+        "y": 385,
+        "width": 32,
+        "height": 32
+      },
+      "label": {
+        "x": 70,
+        "y": 389.5,
+        "width": 43.984375,
+        "height": 23
+      },
+      "color": "rgb(195, 201, 216)",
+      "font": "600 21.6px \"Jersey 10\", system-ui, sans-serif",
+      "gap": "12px",
+      "padding": "0px 12px",
+      "background": "color(srgb 0.145098 0.164706 0.239216 / 0.6) none repeat scroll 0% 0% / auto padding-box border-box",
+      "transform": "none"
+    },
+    {
+      "text": "Friends",
+      "rect": {
+        "x": 30,
+        "y": 423,
+        "width": 180,
+        "height": 44
+      },
+      "icon": {
+        "x": 44,
+        "y": 429,
+        "width": 32,
+        "height": 32
+      },
+      "label": {
+        "x": 88,
+        "y": 433,
+        "width": 56.0625,
+        "height": 24
+      },
+      "color": "rgb(195, 201, 216)",
+      "font": "600 21.8px \"Jersey 10\", system-ui, sans-serif",
+      "gap": "12px",
+      "padding": "0px 12px",
+      "background": "color(srgb 0.145098 0.164706 0.239216 / 0.6) none repeat scroll 0% 0% / auto padding-box border-box",
+      "transform": "none"
+    },
+    {
+      "text": "Trades",
+      "rect": {
+        "x": 30,
+        "y": 471,
+        "width": 180,
+        "height": 44
+      },
+      "icon": {
+        "x": 44,
+        "y": 477,
+        "width": 32,
+        "height": 32
+      },
+      "label": {
+        "x": 88,
+        "y": 481.5,
+        "width": 52.078125,
+        "height": 23
+      },
+      "color": "rgb(195, 201, 216)",
+      "font": "600 21.6px \"Jersey 10\", system-ui, sans-serif",
+      "gap": "12px",
+      "padding": "0px 12px",
+      "background": "color(srgb 0.145098 0.164706 0.239216 / 0.6) none repeat scroll 0% 0% / auto padding-box border-box",
+      "transform": "none"
+    },
+    {
+      "text": "Shop",
+      "rect": {
+        "x": 12,
+        "y": 427,
+        "width": 198,
+        "height": 44
+      },
+      "icon": {
+        "x": 26,
+        "y": 433,
+        "width": 32,
+        "height": 32
+      },
+      "label": {
+        "x": 70,
+        "y": 437.5,
+        "width": 37.03125,
+        "height": 23
+      },
+      "color": "rgb(195, 201, 216)",
+      "font": "600 21.6px \"Jersey 10\", system-ui, sans-serif",
+      "gap": "12px",
+      "padding": "0px 12px",
+      "background": "color(srgb 0.145098 0.164706 0.239216 / 0.6) none repeat scroll 0% 0% / auto padding-box border-box",
+      "transform": "none"
+    },
+    {
+      "text": "Achievements",
+      "rect": {
+        "x": 12,
+        "y": 475,
+        "width": 198,
+        "height": 44
+      },
+      "icon": {
+        "x": 26,
+        "y": 481,
+        "width": 32,
+        "height": 32
+      },
+      "label": {
+        "x": 70,
+        "y": 485.5,
+        "width": 105.796875,
+        "height": 23
+      },
+      "color": "rgb(195, 201, 216)",
+      "font": "600 21.7px \"Jersey 10\", system-ui, sans-serif",
+      "gap": "12px",
+      "padding": "0px 12px",
+      "background": "color(srgb 0.145098 0.164706 0.239216 / 0.6) none repeat scroll 0% 0% / auto padding-box border-box",
+      "transform": "none"
+    }
+  ],
+  "hit": {
+    "hover": true,
+    "hit": "<span class=\"l\" style=\"font-size: 21.8px;\">Activities</span>"
+  }
+}

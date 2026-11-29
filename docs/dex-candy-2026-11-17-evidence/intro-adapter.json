@@ -1,0 +1,13 @@
+{
+  "source": {
+    "url": "https://pokecatch-online.pages.dev/intros/legend-intros.html",
+    "sha256": "5abc47fba564da1c2d1fbe7302cb1eb5d577f79c9c934ecd6ff31f3d143bffdc",
+    "bytes": 2224523,
+    "archive": "docs/dex-candy-2026-11-17-evidence/legend-intros-5abc47fba564.html.gz"
+  },
+  "generatedBytes": 2222992,
+  "playerOnly": true,
+  "iframe": false,
+  "lazyModule": true,
+  "spriteAdapter": "getPokemonArtUrl (local Gen5ani)"
+}

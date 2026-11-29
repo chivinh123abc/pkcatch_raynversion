@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { build } from 'esbuild';
 
-const bundle = await build({ stdin: { contents: `export * from './src/game/runtime/GameplayRuntime'; export * from './src/game/runtime/gameLoop'; export * from './src/game/runtime/resetLocalSave'; export * from './src/game/domain/chapterOne'; export * from './src/game/domain/status'; export { createGameStore } from './src/store/useGameStore';`, resolveDir: process.cwd() }, bundle: true, write: false, platform: 'node', format: 'esm', define: { 'process.env.NODE_ENV': '"production"' } });
-const { GameplayRuntime, seededRandom, startGameplayLoop, createGameStore, applyRequestedSaveReset, chooseBattleMove, levelExperience, beforeTurn, afterTurn, rareEncounterWeight } = await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text + '\n//# sourceURL=runtime-test-bundle.js').toString('base64')}`);
+const bundle = await build({ stdin: { contents: `export * from './src/game/domain/evolution'; export * from './src/game/runtime/GameplayRuntime'; export * from './src/game/runtime/gameLoop'; export * from './src/game/runtime/resetLocalSave'; export * from './src/game/domain/chapterOne'; export * from './src/game/domain/status'; export { createGameStore } from './src/store/useGameStore';`, resolveDir: process.cwd() }, bundle: true, write: false, platform: 'node', format: 'esm', define: { 'process.env.NODE_ENV': '"production"' } });
+const { levelEvolutions, GameplayRuntime, seededRandom, startGameplayLoop, createGameStore, applyRequestedSaveReset, chooseBattleMove, levelExperience, beforeTurn, afterTurn, rareEncounterWeight } = await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text + '\n//# sourceURL=runtime-test-bundle.js').toString('base64')}`);
 
 class Clock {
   time = 1800000000000;
@@ -27,6 +27,7 @@ class Clock {
 
 // Headless tests acknowledge the same presentation callbacks as the browser renderer.
 function completeTrainer(store,clock) {
+  const field=store.getState().fieldPresentation;if(field?.kind==='actor-recall')store.getState().finishFieldPresentation(field.key);
   const request=store.getState().trainerPresentation;if(!request)return;
   if(request.stage==='intro')store.getState().finishTrainerIntro(request.key);
   store.getState().finishTrainerPresentation(request.key);clock.advance(400);
@@ -201,10 +202,13 @@ test('capture watchdog grants one Pokemon and waits for a single dismissal befor
   const count = store.getState().party.length;
   store.getState().catchEnemy(); const request = store.getState().capturePresentation;
   store.getState().setGameSpeed(3); assert.equal(request.speed, 1);
-  clock.advance(25000); store.getState().finishCapturePresentation(request.key);
+  clock.advance(30000); store.getState().finishCapturePresentation(request.key);
   assert.equal(store.getState().party.length, count + 1);
   assert.equal(store.runtime.phase, 'awaiting-continue'); assert.equal(store.getState().currentStep, 1);
   store.getState().dismissNewCatchCard(); store.getState().dismissNewCatchCard(); clock.advance(1000);
+  assert.equal(store.getState().currentStep,1,'recall must finish before advancing');
+  const field=store.getState().fieldPresentation;assert.equal(field.kind,'caught');
+  store.getState().finishFieldPresentation(field.key);store.getState().finishFieldPresentation(field.key);
   assert.equal(store.getState().currentStep, 2);
 });
 
@@ -236,10 +240,21 @@ test('trainer replacements finish before the next turn and victory pays only onc
       clock.advance(300);
     }
     clock.advance(1500); // Includes the hit recovery before recall/victory.
-    if (index < trainer.team.length - 1) { assert.equal(store.getState().activeTrainer.currentMonIndex, index + 1); completeTrainer(store,clock); }
+    if (index < trainer.team.length - 1) {
+      const field=store.getState().fieldPresentation;assert.equal(field.kind,'actor-recall');assert.equal(store.getState().activeTrainer.currentMonIndex,index);
+      store.getState().finishFieldPresentation(field.key);assert.equal(store.getState().activeTrainer.currentMonIndex, index + 1);completeTrainer(store,clock);
+    }
   }
   assert.equal(store.getState().money, money + trainer.rewardMoney);
+  const victory=store.getState().trainerPresentation;assert.equal(victory.stage,'victory');
+  const step=store.getState().currentStep;
   clock.advance(1000); assert.equal(store.getState().money, money + trainer.rewardMoney);
+  assert.equal(store.getState().currentStep,step,'wait for the renderer rather than skip the victory');
+  store.getState().finishTrainerPresentation(victory.key);store.getState().finishTrainerPresentation(victory.key);
+  const field=store.getState().fieldPresentation;assert.equal(field.kind,'trainer');assert.equal(store.getState().currentStep,step);
+  store.getState().finishFieldPresentation(field.key);store.getState().finishFieldPresentation(field.key);
+  clock.advance(400);assert.equal(store.getState().currentStep,step+1);
+  clock.advance(20000);assert.equal(store.getState().currentStep,step+1,'watchdog cannot advance twice');
 });
 
 test('item completion and its watchdog cannot advance or award the node twice', () => {
@@ -251,6 +266,27 @@ test('item completion and its watchdog cannot advance or award the node twice', 
   clock.advance(30000);
   assert.equal(store.getState().currentStep, 3);
   assert.equal(store.getState().money, money); assert.deepEqual(store.getState().berries, berries);
+});
+
+test('field completion gates the next node, preserves speed and rejects repeated callbacks',()=>{
+  const {store,clock}=makeStore();store.getState().beginFieldPresentation('wild-victory');const request=store.getState().fieldPresentation;
+  assert.equal(request.speed,1);store.getState().setGameSpeed(3);store.getState().beginFieldPresentation('wild-victory');
+  clock.advance(1000);assert.equal(store.getState().currentStep,1);assert.equal(store.getState().fieldPresentation.key,request.key);assert.equal(store.getState().fieldPresentation.speed,1);
+  store.getState().finishFieldPresentation(request.key);store.getState().finishFieldPresentation(request.key);assert.equal(store.getState().currentStep,2);
+  assert.equal(store.runtime.events().filter(e=>e.event==='field:finish').length,1);
+});
+
+test('changing an encounter cancels its field callback and watchdog',()=>{
+  const {store,clock}=makeStore();store.getState().beginFieldPresentation('fled');const key=store.getState().fieldPresentation.key;
+  store.getState().loadStepNode(3);store.getState().finishFieldPresentation(key);clock.advance(30000);
+  assert.equal(store.getState().currentStep,3);assert.equal(store.getState().fieldPresentation,null);assert.equal(store.runtime.events().filter(e=>e.event==='watchdog').length,0);
+});
+
+test('wild entry gates combat only after the gameplay renderer enters the session',()=>{
+  const {store,clock}=makeStore();assert.equal(store.runtime.fieldEffectsReady,false);assert.equal(store.getState().fieldPresentation,null);
+  store.runtime.fieldEffectsReady=true;store.setState({isBattling:true});store.getState().loadStepNode(1);const request=store.getState().fieldPresentation;
+  assert.equal(request.kind,'entry');store.getState().tickCombat();assert.equal(store.getState().combatEffect,null);
+  store.getState().finishFieldPresentation(request.key);clock.advance(325);store.getState().tickCombat();assert.ok(store.getState().combatEffect);
 });
 
 test('combat and capture cannot run concurrently in the same encounter', () => {
@@ -278,6 +314,8 @@ for (const [starter, speed] of [[7,1], [7,2], [7,3], [1,3], [4,3]]) test(`fresh 
     else if (state.activeDrop) state.finishItemDrop(state.activeDrop.id);
     else if (state.combatEffect) state.finishCombatEffect(state.combatEffect.key);
     else if (state.capturePresentation) state.finishCapturePresentation(state.capturePresentation.key);
+    else if (state.fieldPresentation) state.finishFieldPresentation(state.fieldPresentation.key);
+    else if(state.evolutionQueue.length){const mon=[...state.party,...state.pcBox].find(m=>m.uid===state.evolutionQueue[0]),edge=levelEvolutions(mon,[...state.party,...state.pcBox])[0];if(edge){state.beginEvolution(mon.uid,edge.to);const key=store.getState().evolutionPresentation.key;state.commitEvolution(key);state.finishEvolution(key);}else store.setState({evolutionQueue:state.evolutionQueue.slice(1)});}
     else state.tickCombat();
     clock.advance(100 / speed);
   }
@@ -323,6 +361,7 @@ test('refreshing a trainer KO resumes its next Pokemon without granting the defe
     assert.equal(resumed.getState().enemy.uid, uid); assert.equal(resumed.getState().enemy.currentHp, 0);
     resumed.getState().tickCombat(); resumedClock.advance(1500);
     assert.equal(resumed.getState().party[0].exp, experience);
+    assert.equal(resumed.getState().fieldPresentation.kind,'actor-recall');resumed.getState().finishFieldPresentation(resumed.getState().fieldPresentation.key);
     assert.equal(resumed.getState().activeTrainer.currentMonIndex, 1);
   } finally { globalThis.localStorage = previous; }
 });
@@ -357,6 +396,51 @@ test('duplicate XP is credited only to matching family members in party and PC',
   assert.equal(state.party[0].exp, 72); assert.equal(state.pcBox[0].exp, 72);
   assert.equal(state.duplicatePopup.amount, 144);
   assert.equal(state.party.length + state.pcBox.length, 3);
+});
+
+test('a capped family produces the native max-level notice without a zero-EXP popup',()=>{
+ const {store}=makeStore(),base=store.getState().party[0],capped={...base,level:20};
+ store.setState({party:[capped],pcBox:[],enemy:{...capped,uid:'capped-duplicate'}});
+ store.getState().catchEnemy();const effect=store.getState().capturePresentation;assert.equal(effect.duplicate,true);assert.equal(effect.success,true);
+ store.getState().finishCapturePresentation(effect.key);
+ const s=store.getState();assert.equal(s.duplicatePopup,null);assert.equal(s.sidebarExpPopups,null);assert.equal(s.party[0].exp,capped.exp);
+ assert.match(s.topToastBanner.text,/family at max level/);assert.doesNotMatch(s.battleLog,/\+0|0 EXP/);
+});
+
+test('PC replacement during a real attack waits for the Center and preserves the in-flight combat request',()=>{
+ const {store}=makeStore(),base=store.getState().party[0],pc={...base,uid:'queued-pikachu',speciesId:25};
+ store.setState({pcBox:[pc]});store.getState().tickCombat();const effect=store.getState().combatEffect,encounter=store.runtime.encounterId;
+ assert.ok(effect);assert.equal(store.getState().withdrawPokemon(pc.uid,base.uid),true);
+ assert.equal(store.getState().party[0].uid,base.uid);assert.deepEqual(store.getState().pendingTeam.partyUids,[pc.uid]);
+ assert.equal(store.getState().combatEffect.key,effect.key);assert.equal(store.runtime.encounterId,encounter);
+ store.getState().resolveCombatImpact(effect.key);store.getState().finishCombatEffect(effect.key);
+ store.getState().loadStepNode(6);const heal=store.getState().healPresentation;
+ assert.equal(store.getState().party[0].uid,pc.uid);assert.equal(store.getState().pendingTeam,null);assert.equal(store.getState().pcBox[0].uid,base.uid);
+ store.getState().finishHealPresentation(heal.key);store.getState().finishHealPresentation(heal.key);
+ assert.equal(store.getState().currentStep,7);assert.equal(store.getState().party[0].currentHp,pc.maxHp);
+});
+
+test('pending PC selection survives a save checkpoint and can be cancelled without touching the field roster',()=>{
+ const previous=globalThis.localStorage,data=new Map();globalThis.localStorage={getItem:key=>data.get(key)??null,setItem:(key,value)=>data.set(key,value)};
+ try{
+  const {store}=makeStore(),base=store.getState().party[0],pc={...base,uid:'persist-queued',speciesId:25};store.setState({pcBox:[pc]});
+  assert.equal(store.getState().withdrawPokemon(pc.uid,base.uid),true);const saved=JSON.parse(data.get('pokecatch_save_v1'));
+  assert.equal(saved.party[0].uid,base.uid);assert.deepEqual(saved.pendingTeam.partyUids,[pc.uid]);
+  const restored=createGameStore();restored.getState().loadGame({deferEncounter:true});
+  assert.equal(restored.getState().party[0].uid,base.uid);assert.deepEqual(restored.getState().pendingTeam.partyUids,[pc.uid]);
+  assert.equal(store.getState().withdrawPokemon(base.uid,pc.uid),true);assert.equal(store.getState().pendingTeam,null);assert.equal(store.getState().party[0].uid,base.uid);
+ }finally{globalThis.localStorage=previous;}
+});
+
+test('a new catch fills a planned empty slot without adding a seventh road actor',()=>{
+ const {store}=makeStore(),base=store.getState().party[0],party=[4,16,19,25,7,1].map((speciesId,i)=>({...base,speciesId,uid:`road-${i}`}));
+ store.setState({party,pcBox:[],selectedBall:'masterball',balls:{...store.getState().balls,masterball:1},enemy:{...base,speciesId:10,uid:'new-planned-catch'}});
+ assert.equal(store.getState().depositPokemon(party[5].uid),true);
+ store.getState().catchEnemy();const effect=store.getState().capturePresentation;assert.equal(effect.success,true);assert.equal(effect.duplicate,false);
+ store.getState().finishCapturePresentation(effect.key);const s=store.getState();
+ assert.equal(s.party.length,6);assert.deepEqual(s.party.map(m=>m.uid),party.map(m=>m.uid));
+ assert.equal(s.pendingTeam.partyUids.length,6);assert.equal(s.pendingTeam.partyUids.at(-1),'new-planned-catch');
+ assert.equal(s.newCatchCard.destination,'party');assert.equal(new Set([...s.party,...s.pcBox].map(m=>m.uid)).size,7);
 });
 
 test('resuming a completed grass node still grants the following fixed item rather than skipping it', () => {

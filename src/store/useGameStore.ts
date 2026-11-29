@@ -10,9 +10,13 @@ import { createBattleActions } from '../game/systems/battle';
 import { createCaptureActions } from '../game/systems/capture';
 import { createRewardActions } from '../game/systems/rewards';
 import { createEncounterActions } from '../game/systems/encounter';
+import { createFieldActions } from '../game/systems/field';
+import {createEvolutionActions} from '../game/systems/evolution';
 import { EXP_CANDIES, restoreBuddy } from '../game/domain/buddy';
 import { gainExperience } from '../game/domain/battle';
 import { currentLevelCap } from '../game/domain/levelCap';
+import {selectedRoster,teamSelectionPatch,restorePendingTeam} from '../game/domain/teamSelection';
+import {isVeiledEncounter,encounterName,veilMessage} from '../game/domain/encounterVeil';
 export type { ActiveTrainerState, DamagePopupItem, GameState } from '../game/domain/GameState';
 function isValidSavedPokemon(mon: PokemonInstance): boolean {
     return !!mon && typeof mon.uid === 'string' && Number.isInteger(mon.speciesId)
@@ -47,6 +51,9 @@ export function createGameStore(dependencies: RuntimeDependencies = {}) {
         const context = { set, get, runtime, createInstance };
         return {
             encounter: runtime.snapshot(),
+            evolutionPresentation:null,
+            evolutionQueue:[],
+            ...createEvolutionActions(context),
             starterChosen: false,
             chapterRun: null,
             completedChapters: [],
@@ -83,7 +90,7 @@ export function createGameStore(dependencies: RuntimeDependencies = {}) {
                 get().loadStepNode(1);
                 get().saveGame(true);
             },
-            ...createBattleActions(context), ...createCaptureActions(context), ...createRewardActions(context), ...createEncounterActions(context),
+            ...createBattleActions(context), ...createCaptureActions(context), ...createRewardActions(context), ...createEncounterActions(context), ...createFieldActions(context),
             // Player state matches gameplay video
             trainerName: 'Ray',
             trainerSprite: 'red',
@@ -97,6 +104,7 @@ export function createGameStore(dependencies: RuntimeDependencies = {}) {
             pcBox: [],
             partyPresets: [null, null, null, null, null],
             activePartyPreset: 0,
+            pendingTeam: null,
             activePartyIndex: 0,
             pokedexCaught: [4],
             pokedexSeen: [4],
@@ -162,6 +170,7 @@ export function createGameStore(dependencies: RuntimeDependencies = {}) {
             catchPhase: 'none',
             trainerOnField: false,
             capturePresentation: null,
+            fieldPresentation: null,
             transitionTick: 0,
             setGameSpeed: (speed) => { if ([1,2,3].includes(speed)) set({ gameSpeed: speed }); },
             setSelectedBall: (ball) => set({ selectedBall: ball }),
@@ -183,97 +192,52 @@ export function createGameStore(dependencies: RuntimeDependencies = {}) {
                 get().saveGame(true);
             },
             movePcPokemon: (uid, beforeUid) => {
-                const state = get();
-                if (runtime.busy || state.healPulse || state.isCatchSequenceActive || state.playerAttacking || state.enemyAttacking)
-                    return false;
-                const mon = state.pcBox.find(mon => mon.uid === uid);
-                if (!mon || uid === beforeUid || !state.pcBox.some(mon => mon.uid === beforeUid))
-                    return false;
-                const pcBox = state.pcBox.filter(mon => mon.uid !== uid);
-                pcBox.splice(pcBox.findIndex(mon => mon.uid === beforeUid), 0, mon);
-                set({ pcBox });
-                get().saveGame(true);
-                return true;
+                const state=get(),queue=state.starterChosen&&state.party.length>0&&runtime.phase!=='idle',roster=selectedRoster(state);
+                if(!queue&&(runtime.busy||state.healPulse||state.isCatchSequenceActive||state.playerAttacking||state.enemyAttacking))return false;
+                const mon=roster.pcBox.find(m=>m.uid===uid);
+                if(!mon||uid===beforeUid||!roster.pcBox.some(m=>m.uid===beforeUid))return false;
+                const pcBox=roster.pcBox.filter(m=>m.uid!==uid);pcBox.splice(pcBox.findIndex(m=>m.uid===beforeUid),0,mon);
+                set(teamSelectionPatch(state,roster.party,pcBox,queue));get().saveGame(true);return true;
             },
             selectPartyPreset: (index) => {
-                const state = get();
-                if (!Number.isInteger(index) || index < 0 || index >= 5 || runtime.busy || state.healPulse || state.isCatchSequenceActive || state.playerAttacking || state.enemyAttacking || state.newCatchCard)
-                    return false;
-                const owned = [...state.party, ...state.pcBox];
-                const byUid = new Map(owned.map(mon => [mon.uid, mon]));
-                if (byUid.size !== owned.length)
-                    return false;
-                const presets = Array.from({ length: 5 }, (_, i) => state.partyPresets[i] ? [...state.partyPresets[i]!] : null);
-                presets[state.activePartyPreset] = state.party.map(mon => mon.uid);
-                // New presets start with the current team: the battle engine requires a healthy member.
-                const ids = [...new Set(presets[index] || state.party.map(mon => mon.uid))].filter(uid => byUid.has(uid)).slice(0, 6);
-                const party = ids.map(uid => byUid.get(uid)!);
-                if (!party.some(mon => mon.currentHp > 0))
-                    return false;
-                presets[index] = ids;
-                const activeUid = state.party[state.activePartyIndex]?.uid;
-                const activeIndex = party.findIndex(mon => mon.uid === activeUid && mon.currentHp > 0);
-                set({ party, pcBox: owned.filter(mon => !ids.includes(mon.uid)), partyPresets: presets, activePartyPreset: index, activePartyIndex: activeIndex >= 0 ? activeIndex : party.findIndex(mon => mon.currentHp > 0) });
-                get().saveGame(true);
-                return true;
+                const state=get(),queue=state.starterChosen&&state.party.length>0&&runtime.phase!=='idle',roster=selectedRoster(state);
+                if(!Number.isInteger(index)||index<0||index>=5||!queue&&(runtime.busy||state.healPulse||state.isCatchSequenceActive||state.playerAttacking||state.enemyAttacking||state.newCatchCard))return false;
+                const owned=[...state.party,...state.pcBox],byUid=new Map(owned.map(m=>[m.uid,m]));if(byUid.size!==owned.length)return false;
+                const presets=Array.from({length:5},(_,i)=>state.partyPresets[i]?[...state.partyPresets[i]!]:null);
+                presets[state.activePartyPreset]=roster.party.map(m=>m.uid);
+                const ids=[...new Set(presets[index]||roster.party.map(m=>m.uid))].filter(uid=>byUid.has(uid)).slice(0,6),party=ids.map(uid=>byUid.get(uid)!);
+                if(!queue&&!party.some(m=>m.currentHp>0))return false;
+                presets[index]=ids;set({...teamSelectionPatch(state,party,owned.filter(m=>!ids.includes(m.uid)),queue),partyPresets:presets,activePartyPreset:index});get().saveGame(true);return true;
             },
             setActivePartyIndex: (idx) => {
-                  if (runtime.busy || get().trainerPresentation || get().isCatchSequenceActive || !get().party[idx]?.currentHp)
-                    return;
-                set({ activePartyIndex: idx });
+                if(runtime.busy||get().trainerPresentation||get().isCatchSequenceActive||!get().party[idx]?.currentHp)return;
+                set({activePartyIndex:idx});
             },
-            movePartyMember: (uid, direction) => {
-                const s = get();
-                  if (runtime.busy || s.trainerPresentation || s.healPulse || s.isCatchSequenceActive || s.playerAttacking || s.enemyAttacking)
-                    return false;
-                const index = s.party.findIndex((mon) => mon.uid === uid);
-                const next = index + direction;
-                if (index < 0 || next < 0 || next >= s.party.length)
-                    return false;
-                const activeUid = s.party[s.activePartyIndex]?.uid;
-                const party = [...s.party];
-                [party[index], party[next]] = [party[next], party[index]];
-                set({ party, activePartyIndex: Math.max(0, party.findIndex((mon) => mon.uid === activeUid)) });
-                get().saveGame(true);
-                return true;
+            movePartyMember: (uid,direction,field=false) => {
+                const state=get(),queue=!field&&state.starterChosen&&state.party.length>0&&runtime.phase!=='idle',roster=field?{party:state.party,pcBox:state.pcBox}:selectedRoster(state);
+                if(!queue&&(runtime.busy||state.trainerPresentation||state.healPulse||state.isCatchSequenceActive||state.playerAttacking||state.enemyAttacking))return false;
+                const index=roster.party.findIndex(m=>m.uid===uid),next=index+direction;
+                if(index<0||next<0||next>=roster.party.length)return false;
+                const activeUid=state.party[state.activePartyIndex]?.uid,party=[...roster.party];[party[index],party[next]]=[party[next],party[index]];
+                if(field)set({party,activePartyIndex:Math.max(0,party.findIndex(m=>m.uid===activeUid))});else set(teamSelectionPatch(state,party,roster.pcBox,queue));
+                get().saveGame(true);return true;
             },
             depositPokemon: (uid) => {
-                const s = get();
-                if (runtime.busy || s.healPulse || s.isCatchSequenceActive || s.playerAttacking || s.enemyAttacking)
-                    return false;
-                const mon = s.party.find((p) => p.uid === uid);
-                const party = s.party.filter((p) => p.uid !== uid);
-                if (!mon || !party.some((p) => p.currentHp > 0))
-                    return false;
-                const activeUid = s.party[s.activePartyIndex]?.uid;
-                const activeIndex = party.findIndex((p) => p.uid === activeUid);
-                set({ party, pcBox: [...s.pcBox, mon], activePartyIndex: activeIndex >= 0 ? activeIndex : party.findIndex((p) => p.currentHp > 0) });
-                get().saveGame(true);
-                return true;
+                const state=get(),queue=state.starterChosen&&state.party.length>0&&runtime.phase!=='idle',roster=selectedRoster(state);
+                if(!queue&&(runtime.busy||state.healPulse||state.isCatchSequenceActive||state.playerAttacking||state.enemyAttacking))return false;
+                const mon=roster.party.find(m=>m.uid===uid),party=roster.party.filter(m=>m.uid!==uid);
+                if(!mon||!queue&&!party.some(m=>m.currentHp>0))return false;
+                set(teamSelectionPatch(state,party,[...roster.pcBox,mon],queue));get().saveGame(true);return true;
             },
-            withdrawPokemon: (uid, replaceUid) => {
-                const s = get();
-                if (runtime.busy || s.healPulse || s.isCatchSequenceActive || s.playerAttacking || s.enemyAttacking)
-                    return false;
-                const mon = s.pcBox.find((p) => p.uid === uid);
-                if (!mon)
-                    return false;
-                const index = s.party.findIndex((p) => p.uid === replaceUid);
-                if (s.party.length >= 6 && index < 0)
-                    return false;
-                const party = [...s.party];
-                const pcBox = s.pcBox.filter((p) => p.uid !== uid);
-                if (index >= 0) {
-                    pcBox.push(party[index]);
-                    party[index] = mon;
-                }
-                else
-                    party.push(mon);
-                if (!party.some((p) => p.currentHp > 0))
-                    return false;
-                set({ party, pcBox, activePartyIndex: party[s.activePartyIndex]?.currentHp > 0 ? s.activePartyIndex : party.findIndex((p) => p.currentHp > 0) });
-                get().saveGame(true);
-                return true;
+            withdrawPokemon: (uid,replaceUid) => {
+                const state=get(),queue=state.starterChosen&&state.party.length>0&&runtime.phase!=='idle',roster=selectedRoster(state);
+                if(!queue&&(runtime.busy||state.healPulse||state.isCatchSequenceActive||state.playerAttacking||state.enemyAttacking))return false;
+                const mon=roster.pcBox.find(m=>m.uid===uid);if(!mon)return false;
+                const index=roster.party.findIndex(m=>m.uid===replaceUid);if(roster.party.length>=6&&index<0)return false;
+                const party=[...roster.party],pcBox=roster.pcBox.filter(m=>m.uid!==uid);
+                if(index>=0){pcBox.push(party[index]);party[index]=mon;}else party.push(mon);
+                if(!queue&&!party.some(m=>m.currentHp>0))return false;
+                set(teamSelectionPatch(state,party,pcBox,queue));get().saveGame(true);return true;
             },
             openAdventureModal: () => set({ isAdventureModalOpen: true }),
             closeAdventureModal: () => set({ isAdventureModalOpen: false }),
@@ -358,7 +322,8 @@ export function createGameStore(dependencies: RuntimeDependencies = {}) {
                         party: state.party,
                         buddy: state.buddy,
                         pcBox: state.pcBox,
-                        partyPresets: Array.from({ length: 5 }, (_, index) => index === state.activePartyPreset ? state.party.map(mon => mon.uid) : state.partyPresets[index] || null),
+                        pendingTeam: state.pendingTeam,
+                        partyPresets: Array.from({ length: 5 }, (_, index) => index === state.activePartyPreset ? selectedRoster(state).party.map(mon => mon.uid) : state.partyPresets[index] || null),
                         activePartyPreset: state.activePartyPreset,
                         activePartyIndex: state.activePartyIndex,
                         pokedexCaught: state.pokedexCaught,
@@ -473,8 +438,9 @@ export function createGameStore(dependencies: RuntimeDependencies = {}) {
                             set({ buddy: restoreBuddy(obj.buddy, [...party, ...get().pcBox]) });
                             const presets: (string[] | null)[] = Array.from({ length: 5 }, (_, index) => Array.isArray(obj.partyPresets?.[index]) ? [...new Set<string>(obj.partyPresets[index].filter((uid: unknown) => typeof uid === 'string' && ownedIds.has(uid)))].slice(0, 6) : null);
                             const presetIndex = Number.isInteger(obj.activePartyPreset) && obj.activePartyPreset >= 0 && obj.activePartyPreset < 5 ? obj.activePartyPreset : 0;
-                            presets[presetIndex] = party.map(mon => mon.uid);
-                            set({ partyPresets: presets, activePartyPreset: presetIndex });
+                            const pendingTeam=restorePendingTeam(obj.pendingTeam,get());
+                            presets[presetIndex] = pendingTeam?.partyUids||party.map(mon => mon.uid);
+                            set({ partyPresets: presets, activePartyPreset: presetIndex,pendingTeam });
                             restoredActivePartyIndex = Number.isInteger(obj.activePartyIndex) && party[obj.activePartyIndex] ? obj.activePartyIndex : 0;
                             set({ activePartyIndex: restoredActivePartyIndex });
                             if (isOldDemoParty) {
@@ -491,6 +457,7 @@ export function createGameStore(dependencies: RuntimeDependencies = {}) {
                 if (options?.deferEncounter) return;
                 // Initialize the route on a fresh install too. Without this, the placeholder
                 // enemy remains on screen and no encounter is actually active.
+                const seenBeforeEncounter=get().pokedexSeen;
                 if(terminal){runtime.beginEncounter();runtime.setPhase('awaiting-continue');set({enemy:null,activeTrainer:null,trainerPresentation:null,resolvedNode:terminal,nodeType:'badge',isBattling:false,battleLog:'You are the Kanto Pokémon League Champion!'});}
                 else if (get().starterChosen) get().loadStepNode(get().currentStep);
                 const matchingSource=checkpoint&&((!checkpoint.source&&get().currentChapterId==='kanto-1')||JSON.stringify(checkpoint.source)===JSON.stringify(currentNode(get()).source));
@@ -499,8 +466,12 @@ export function createGameStore(dependencies: RuntimeDependencies = {}) {
                     const validTrainer = trainer && typeof trainer.name === 'string' && typeof trainer.rewardMoney === 'number' && trainer.rewardMoney >= 0 && Array.isArray(trainer.team) && trainer.team.length > 0 && trainer.team.length <= 6 && trainer.team.every(mon => Number.isInteger(mon.speciesId) && mon.speciesId >= 1 && mon.speciesId <= 151 && Number.isInteger(mon.level) && mon.level >= 1 && mon.level <= 100) && Number.isInteger(trainer.currentMonIndex) && trainer.currentMonIndex >= 0 && trainer.currentMonIndex < trainer.team.length;
                     if (get().nodeType === 'grass' || validTrainer) {
                         const roll = checkpoint.captureRoll;
-                        const validRoll = roll?.enemyUid === checkpoint.enemy.uid && typeof roll.success === 'boolean' && Number.isFinite(roll.probability) && roll.probability >= 0 && roll.probability <= 1 && Number.isInteger(roll.shakes) && roll.shakes >= 0 && roll.shakes <= 4 && ['pokeball','greatball','ultraball','masterball'].includes(roll.ball);
-                        set({ enemy: checkpoint.enemy, activeTrainer: validTrainer ? trainer : null, bossIntroActive: false, trainerPresentation: null, enemyStatus: checkpoint.enemyStatus === 'SLP' ? 'SLP' : null, awardedEnemyUids: Array.isArray(checkpoint.awarded) ? checkpoint.awarded.filter(uid => typeof uid === 'string') : [], captureRoll: validRoll ? roll : null });
+                        const enemy={...checkpoint.enemy,veiled:!validTrainer&&isVeiledEncounter(currentNode(get()),checkpoint.enemy.speciesId)||undefined};
+                        const validRoll = !enemy.veiled&&roll?.enemyUid === enemy.uid && typeof roll.success === 'boolean' && Number.isFinite(roll.probability) && roll.probability >= 0 && roll.probability <= 1 && Number.isInteger(roll.shakes) && roll.shakes >= 0 && roll.shakes <= 4 && ['pokeball','greatball','ultraball','masterball'].includes(roll.ball);
+                        set({ enemy, isCatchable:!validTrainer&&!enemy.veiled&&!currentNode(get()).static?.spirit,
+                            pokedexSeen:enemy.veiled||seenBeforeEncounter.includes(enemy.speciesId)?seenBeforeEncounter:[...seenBeforeEncounter,enemy.speciesId],
+                            battleLog:enemy.veiled?veilMessage(enemy):validTrainer?get().battleLog:`A wild ${encounterName(enemy)} appeared!`,
+                            activeTrainer: validTrainer ? trainer : null, bossIntroActive: false, trainerPresentation: null, enemyStatus: checkpoint.enemyStatus === 'SLP' ? 'SLP' : null, awardedEnemyUids: Array.isArray(checkpoint.awarded) ? checkpoint.awarded.filter(uid => typeof uid === 'string') : [], captureRoll: validRoll ? roll : null });
                         runtime.cancelTag('trainer-presentation');runtime.busy=false;runtime.setPhase('battle');
                         if (validRoll) get().catchEnemy();
                     }

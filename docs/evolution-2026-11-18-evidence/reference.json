@@ -1,0 +1,753 @@
+{
+  "source": {
+    "checkedAt": "2026-11-17T17:15:18.709Z",
+    "build": "663564f3c2",
+    "bootSha256": "582507e63ff69e037d04dadb5710c262f6d2f595a759cfebfee0bd806a1d76dc",
+    "files": [
+      {
+        "key": "app",
+        "url": "https://pokecatch-online.pages.dev/bundle/app.c2b61ea28c.js",
+        "file": "app.c2b61ea28c.js",
+        "sha256": "c2b61ea28c0335d02aa8b394c7d25d289e64f70ea4d272907221f12a81ba207b"
+      },
+      {
+        "key": "css",
+        "url": "https://pokecatch-online.pages.dev/bundle/app.fba7bd13f9.css",
+        "file": "app.fba7bd13f9.css",
+        "sha256": "fba7bd13f9a9668e3f91affd6bf6531a1c8c641eef8a71d0179af21374ac9e33"
+      },
+      {
+        "key": "en",
+        "url": "https://pokecatch-online.pages.dev/bundle/lang-en.f739a4353c.js",
+        "file": "lang-en.f739a4353c.js",
+        "sha256": "f739a4353c6487fec971ac80577e7bf01b801f5057f3d5b0479ecd82a9634a9d"
+      }
+    ],
+    "note": "Only changed app, CSS and English text downloaded; cached index reused. No moves/chapter synchronization."
+  },
+  "methods": {
+    "evolveMon": "function cs(t,n){const o=Xa(t);if(!o)return null;const d=$(o)/Qa(o),w=o.id;o.id=n,o.hp!=null&&(o.hp=Math.round(Qa(o)*d)),$e(n,o.shiny,o.reg),u.stats.evolutions++;for(const I of[u.team,u.link?.stash?.team,...Object.values(u.eventTeams||{})])I?.includes(t)&&Mn(I,t);const H=(a.EVOLUTIONS[w]||[]).some(I=>I.item===\"shed-shell\"&&I.to!==n);return H&&Is(\"shed-shell\"),G(),{uid:t,from:w,to:n,shell:H}}",
+    "useItem": "function ua(t,n,o){const d=Xa(t);if(!d||Fs(n)<=0||ra(d))return null;let w;if(n===\"rare-candy\"){if(dt(d))return null;w=jt(d)}else if(s.EXP_CANDIES[n]){if(dt(d))return null;const H=An(n);w={...Ct(d,H),amount:H}}else{const H=O(d).find(oa=>oa.item===n&&(o==null||oa.to===o));if(!H)return null;const I=d.id,U=cs(t,H.to);w={levels:0,evolve:{uid:t,from:I,to:H.to,forced:!0,done:!0,shell:U}}}return Is(n,-1),G(),w}",
+    "levelEvolutions": "t=>(a.EVOLUTIONS[t.id]||[]).filter(n=>n.level&&t.level>=n.level&&be(n)&&!_e(t,n.to)&&(a.DAYTIME?.matches(s.TIME_EVOLUTIONS[n.to])??!0)&&(!n.party||ia().some(o=>o.id===n.party)))",
+    "itemEvolutions": "t=>(a.EVOLUTIONS[t.id]||[]).filter(n=>n.item&&be(n)&&!_e(t,n.to)&&(a.DAYTIME?.matches(s.TIME_EVOLUTIONS[n.to])??!0))",
+    "incomingTrade": "function c(t,{traded:n,bought:o,back:d,slot:w=-1,from:H,level:I,reg:U}={}){const oa=+t?.id;if(!y[oa])return null;let Na=t,Ha=!1,xt=null;if(n){U=o?C(oa,U):Ga(oa,U);const us=Math.max(1,Math.min(100,Math.round(+I||l.LEVEL)));Na={uid:x(),id:oa,level:us,xp:0,caughtAt:Date.now(),shiny:!!t.shiny,ot:H||null,orig:g(t,H),reg:U||void 0,...t.noEgg?{noEgg:!0}:{}},!o&&t.shiny&&Number.isSafeInteger(+t.rid)&&+t.rid>0&&(Na.rid=+t.rid),o||(u.stats.trades++,Ot(\"trades\",Rs(oa)));const Ps=!o&&(a.EVOLUTIONS[oa]||[]).find(Un=>Un.item===\"link-cable\"&&!_e({...Na,reg:wt(U||Yt())},Un.to));Ps&&($e(oa,Na.shiny,U),Na.shiny&&(u.seenShiny[oa]=!0),Na.id=Ps.to,u.stats.evolutions++,xt={from:oa,to:Ps.to});const fn=_a(Na,{home:U});if(fn.dup)return G(),{...fn.dup,evolved:xt};Ha=fn.isNew,Na.shiny&&(u.seenShiny[Na.id]=!0)}else{if(delete Na.nature,Na.reg=ut(Na),d&&i(Na))return G(),{mon:Na,duplicate:!0,...zt(Pt(Na.id),s.DUPLICATE_CANDIES,Ss(Na.reg))};u.mons.push(Na),u.team.length<s.TEAM_SIZE&&!Vn(u.team,Na)&&J(Na)&&u.team.push(Na.uid)}const $t=u.team.indexOf(Na.uid);return w>=0&&$t>=0&&$t!==w&&(u.team.splice($t,1),u.team.splice(Math.min(w,u.team.length),0,Na.uid)),G(),{mon:Na,isNew:Ha,evolved:xt}}"
+  },
+  "evolutions": {
+    "1": [
+      {
+        "to": 2,
+        "level": 16
+      }
+    ],
+    "2": [
+      {
+        "to": 3,
+        "level": 32
+      }
+    ],
+    "4": [
+      {
+        "to": 5,
+        "level": 16
+      }
+    ],
+    "5": [
+      {
+        "to": 6,
+        "level": 36
+      }
+    ],
+    "7": [
+      {
+        "to": 8,
+        "level": 16
+      }
+    ],
+    "8": [
+      {
+        "to": 9,
+        "level": 36
+      }
+    ],
+    "10": [
+      {
+        "to": 11,
+        "level": 7
+      }
+    ],
+    "11": [
+      {
+        "to": 12,
+        "level": 10
+      }
+    ],
+    "13": [
+      {
+        "to": 14,
+        "level": 7
+      }
+    ],
+    "14": [
+      {
+        "to": 15,
+        "level": 10
+      }
+    ],
+    "16": [
+      {
+        "to": 17,
+        "level": 18
+      }
+    ],
+    "17": [
+      {
+        "to": 18,
+        "level": 36
+      }
+    ],
+    "19": [
+      {
+        "to": 20,
+        "level": 20
+      }
+    ],
+    "21": [
+      {
+        "to": 22,
+        "level": 20
+      }
+    ],
+    "23": [
+      {
+        "to": 24,
+        "level": 22
+      }
+    ],
+    "25": [
+      {
+        "to": 26,
+        "item": "thunder-stone"
+      }
+    ],
+    "27": [
+      {
+        "to": 28,
+        "level": 22
+      }
+    ],
+    "29": [
+      {
+        "to": 30,
+        "level": 16
+      }
+    ],
+    "30": [
+      {
+        "to": 31,
+        "item": "moon-stone"
+      }
+    ],
+    "32": [
+      {
+        "to": 33,
+        "level": 16
+      }
+    ],
+    "33": [
+      {
+        "to": 34,
+        "item": "moon-stone"
+      }
+    ],
+    "35": [
+      {
+        "to": 36,
+        "item": "moon-stone"
+      }
+    ],
+    "37": [
+      {
+        "to": 38,
+        "item": "fire-stone"
+      }
+    ],
+    "39": [
+      {
+        "to": 40,
+        "item": "moon-stone"
+      }
+    ],
+    "41": [
+      {
+        "to": 42,
+        "level": 22
+      }
+    ],
+    "42": [],
+    "43": [
+      {
+        "to": 44,
+        "level": 21
+      }
+    ],
+    "44": [
+      {
+        "to": 45,
+        "item": "leaf-stone"
+      }
+    ],
+    "46": [
+      {
+        "to": 47,
+        "level": 24
+      }
+    ],
+    "48": [
+      {
+        "to": 49,
+        "level": 31
+      }
+    ],
+    "50": [
+      {
+        "to": 51,
+        "level": 26
+      }
+    ],
+    "52": [
+      {
+        "to": 53,
+        "level": 28
+      }
+    ],
+    "54": [
+      {
+        "to": 55,
+        "level": 33
+      }
+    ],
+    "56": [
+      {
+        "to": 57,
+        "level": 28
+      }
+    ],
+    "58": [
+      {
+        "to": 59,
+        "item": "fire-stone"
+      }
+    ],
+    "60": [
+      {
+        "to": 61,
+        "level": 25
+      }
+    ],
+    "61": [
+      {
+        "to": 62,
+        "item": "water-stone"
+      }
+    ],
+    "63": [
+      {
+        "to": 64,
+        "level": 16
+      }
+    ],
+    "64": [
+      {
+        "to": 65,
+        "item": "link-cable"
+      }
+    ],
+    "66": [
+      {
+        "to": 67,
+        "level": 28
+      }
+    ],
+    "67": [
+      {
+        "to": 68,
+        "item": "link-cable"
+      }
+    ],
+    "69": [
+      {
+        "to": 70,
+        "level": 21
+      }
+    ],
+    "70": [
+      {
+        "to": 71,
+        "item": "leaf-stone"
+      }
+    ],
+    "72": [
+      {
+        "to": 73,
+        "level": 30
+      }
+    ],
+    "74": [
+      {
+        "to": 75,
+        "level": 25
+      }
+    ],
+    "75": [
+      {
+        "to": 76,
+        "item": "link-cable"
+      }
+    ],
+    "77": [
+      {
+        "to": 78,
+        "level": 40
+      }
+    ],
+    "79": [
+      {
+        "to": 80,
+        "level": 37
+      }
+    ],
+    "81": [
+      {
+        "to": 82,
+        "level": 30
+      }
+    ],
+    "82": [],
+    "84": [
+      {
+        "to": 85,
+        "level": 31
+      }
+    ],
+    "86": [
+      {
+        "to": 87,
+        "level": 34
+      }
+    ],
+    "88": [
+      {
+        "to": 89,
+        "level": 38
+      }
+    ],
+    "90": [
+      {
+        "to": 91,
+        "item": "water-stone"
+      }
+    ],
+    "92": [
+      {
+        "to": 93,
+        "level": 25
+      }
+    ],
+    "93": [
+      {
+        "to": 94,
+        "item": "link-cable"
+      }
+    ],
+    "95": [],
+    "96": [
+      {
+        "to": 97,
+        "level": 26
+      }
+    ],
+    "98": [
+      {
+        "to": 99,
+        "level": 28
+      }
+    ],
+    "100": [
+      {
+        "to": 101,
+        "level": 30
+      }
+    ],
+    "102": [
+      {
+        "to": 103,
+        "item": "leaf-stone"
+      }
+    ],
+    "104": [
+      {
+        "to": 105,
+        "level": 28
+      }
+    ],
+    "108": [],
+    "109": [
+      {
+        "to": 110,
+        "level": 35
+      }
+    ],
+    "111": [
+      {
+        "to": 112,
+        "level": 42
+      }
+    ],
+    "112": [],
+    "113": [],
+    "114": [],
+    "116": [
+      {
+        "to": 117,
+        "level": 32
+      }
+    ],
+    "117": [],
+    "118": [
+      {
+        "to": 119,
+        "level": 33
+      }
+    ],
+    "120": [
+      {
+        "to": 121,
+        "item": "water-stone"
+      }
+    ],
+    "123": [],
+    "125": [],
+    "126": [],
+    "129": [
+      {
+        "to": 130,
+        "level": 20
+      }
+    ],
+    "133": [
+      {
+        "to": 134,
+        "item": "water-stone"
+      },
+      {
+        "to": 135,
+        "item": "thunder-stone"
+      },
+      {
+        "to": 136,
+        "item": "fire-stone"
+      }
+    ],
+    "138": [
+      {
+        "to": 139,
+        "level": 40
+      }
+    ],
+    "140": [
+      {
+        "to": 141,
+        "level": 40
+      }
+    ],
+    "147": [
+      {
+        "to": 148,
+        "level": 30
+      }
+    ],
+    "148": [
+      {
+        "to": 149,
+        "level": 55
+      }
+    ]
+  },
+  "samples": [
+    {
+      "ids": [
+        [
+          4,
+          15
+        ]
+      ],
+      "level": [],
+      "items": [],
+      "blocked": [
+        {
+          "to": 5,
+          "blocked": false
+        }
+      ]
+    },
+    {
+      "ids": [
+        [
+          4,
+          16
+        ]
+      ],
+      "level": [
+        {
+          "to": 5,
+          "level": 16
+        }
+      ],
+      "items": [],
+      "blocked": [
+        {
+          "to": 5,
+          "blocked": false
+        }
+      ]
+    },
+    {
+      "ids": [
+        [
+          4,
+          16
+        ],
+        [
+          5,
+          20
+        ]
+      ],
+      "level": [],
+      "items": [],
+      "blocked": [
+        {
+          "to": 5,
+          "blocked": true
+        }
+      ]
+    },
+    {
+      "ids": [
+        [
+          4,
+          16,
+          true
+        ],
+        [
+          5,
+          20
+        ]
+      ],
+      "level": [
+        {
+          "to": 5,
+          "level": 16
+        }
+      ],
+      "items": [],
+      "blocked": [
+        {
+          "to": 5,
+          "blocked": false
+        }
+      ]
+    },
+    {
+      "ids": [
+        [
+          4,
+          16,
+          true
+        ],
+        [
+          5,
+          20,
+          true
+        ]
+      ],
+      "level": [
+        {
+          "to": 5,
+          "level": 16
+        }
+      ],
+      "items": [],
+      "blocked": [
+        {
+          "to": 5,
+          "blocked": false
+        }
+      ]
+    },
+    {
+      "ids": [
+        [
+          133,
+          20
+        ]
+      ],
+      "level": [],
+      "items": [
+        {
+          "to": 134,
+          "item": "water-stone"
+        },
+        {
+          "to": 135,
+          "item": "thunder-stone"
+        },
+        {
+          "to": 136,
+          "item": "fire-stone"
+        }
+      ],
+      "blocked": [
+        {
+          "to": 134,
+          "blocked": false
+        },
+        {
+          "to": 135,
+          "blocked": false
+        },
+        {
+          "to": 136,
+          "blocked": false
+        },
+        {
+          "to": 196,
+          "blocked": false
+        },
+        {
+          "to": 197,
+          "blocked": false
+        },
+        {
+          "to": 470,
+          "blocked": false
+        },
+        {
+          "to": 471,
+          "blocked": false
+        }
+      ]
+    },
+    {
+      "ids": [
+        [
+          64,
+          100
+        ]
+      ],
+      "level": [],
+      "items": [
+        {
+          "to": 65,
+          "item": "link-cable"
+        }
+      ],
+      "blocked": [
+        {
+          "to": 65,
+          "blocked": false
+        }
+      ]
+    },
+    {
+      "ids": [
+        [
+          25,
+          5
+        ]
+      ],
+      "level": [],
+      "items": [
+        {
+          "to": 26,
+          "item": "thunder-stone"
+        }
+      ],
+      "blocked": [
+        {
+          "to": 26,
+          "blocked": false
+        }
+      ]
+    }
+  ],
+  "mutation": {
+    "before": {
+      "uid": "mwm9tbjo88cgnt",
+      "id": 4,
+      "level": 16,
+      "xp": 0,
+      "caughtAt": 1795015385268,
+      "shiny": false,
+      "hp": 20
+    },
+    "after": {
+      "uid": "mwm9tbjo88cgnt",
+      "id": 5,
+      "level": 16,
+      "xp": 0,
+      "caughtAt": 1795015385268,
+      "shiny": false,
+      "hp": 24
+    },
+    "evolved": {
+      "uid": "mwm9tbjo88cgnt",
+      "from": 4,
+      "to": 5,
+      "shell": false
+    }
+  },
+  "translations": {
+    "Touche pour continuer": "Tap to continue",
+    "Choisis un Pokémon": "Pick a Pokémon",
+    "Choisis un Pokémon !": "Pick a Pokémon!",
+    "Nv. {n}": "Lv. {n}",
+    "Choisir {name}": "Choose {name}",
+    "Tu reçois <b>{name}</b> Nv. {n} !": "You got <b>{name}</b> Lv. {n}!",
+    "Tu choisis <b>{name}</b> !": "You chose <b>{name}</b>!",
+    "Évolution": "Evolution",
+    "Hein ? <b>{name}</b> évolue !": "What? <b>{name}</b> is evolving!",
+    "Félicitations ! <b>{from}</b> a évolué en <b>{to}</b> !": "Congratulations! Your <b>{from}</b> evolved into <b>{to}</b>!",
+    "Tu en as déjà un…": "You already have one…",
+    "Éclosion": "Hatching",
+    "Oh ?": "Oh?",
+    "Garder": "Keep",
+    "<b>{name}</b> est né !": "<b>{name}</b> hatched!",
+    "C'était un <b>{name}</b> ! Déjà dans ton PC…": "It was a <b>{name}</b>! Already in your PC…",
+    "Connexion": "Link",
+    "Connexion avec <b>{name}</b>…": "Linking with <b>{name}</b>…",
+    "Connexion rétablie avec <b>{name}</b> !": "Link restored with <b>{name}</b>!",
+    "Nv. {from} → <b>{to}</b>": "Lv. {from} → <b>{to}</b>",
+    "Fusion !": "Merged!"
+  },
+  "ui": {
+    "Ge": "function Ge(J){const b=J&&y.getMon(J.uid);return!J||wn.has(J.uid)||b&&y.evoBlocked(b,J.to)?Promise.resolve(!1):(wn.add(J.uid),(async()=>{const N=b&&!J.forced?y.levelEvolutions(b):[];if(N.length>1){const _=await Ct({body:`<p style=\"font-size:17px;margin:4px 0\">${e(\"<b>{name}</b> veut évoluer ! En quoi doit-il évoluer ?\",{name:se(y.DEX[b.id].name)})}</p>`,actions:[{label:e(\"Plus tard\"),cls:\"ghost\",value:null},...N.map(Je=>({label:`<img class=\"pn-ic\" src=\"${Te(Je.to,b.shiny)}\" alt=\"\">${se(y.DEX[Je.to].name)}`,cls:\"gold\",value:Je.to}))]});if(!_)return!1;J={...J,to:_}}return gt(J)})().finally(()=>wn.delete(J.uid)))}",
+    "gt": "async function gt(J){const b=J.demo?{id:J.from,shiny:!!J.shiny}:y.getMon(J.uid);if(!b||b.id!==(J.done?J.to:J.from))return!1;const N=()=>J.done?J.shell:y.evolveMon(J.uid,J.to),_=y.DEX[J.from],Je=y.DEX[J.to],ra=b.shiny;if(a.CHEAT?.noAnim||y.S.reducedAnim||matchMedia(\"(prefers-reduced-motion: reduce)\").matches)return J.demo||(tt(N()),Pa(e(\"{from} évolue en {to} !\",{from:se(_.name),to:se(Je.name)}),Te(J.to,ra)),a.News?.post({me:!0,mon:J.to,shiny:ra,html:e(\"Ton <b>{from}</b> a évolué en <b>{to}</b> !\",{from:se(_.name),to:se(Je.name)})}),a.App.refresh(),a.Screens?.adventure?.refreshTeam?.()),!0;let _a=!1;return await dt(()=>a.LinkFx.evolve({from:J.from,to:J.to,shiny:ra,onEvolve:()=>{_a=!0,!J.demo&&(tt(N()),a.News?.post({me:!0,mon:J.to,shiny:ra,html:e(\"Ton <b>{from}</b> a évolué en <b>{to}</b> !\",{from:se(_.name),to:se(Je.name)})}),a.App.refresh(),a.Screens.adventure?.refreshTeam())}})),_a}",
+    "rs": "function rs(J,b,N=!1){const _=y.getMon(J);if(!_)return;const Je=y.DEX[_.id],ra=y.mainMove(_),_a=y.nextMoveUnlock(_),yt=y.S.team.includes(J),Ua=y.can(_),vt=y.levelEvolution(_),fs=y.itemEvolutions(_).filter(ys=>ys.item!==\"link-cable\"),bs=(a.EVOLUTIONS[_.id]||[]).find(ys=>ys.item===\"link-cable\"&&!y.evoBlocked(_,ys.to)),Jt=(b||[]).filter(ys=>y.getMon(ys)),os=Jt.indexOf(J),hs=os>0?Jt[os-1]:null,Rs=os>=0&&os<Jt.length-1?Jt[os+1]:null,C=y.familyOf(_.id).length>1||!y.isLegend(_.id),Z=(ys,_s,ts=\"\")=>`<div class=\"dc-fact\">${ys}<b class=\"${ts}\">${_s}</b></div>`,ee=()=>`${y.curHp(_)}/${y.maxHp(_)}`,ie=[\"hp\",\"atk\",\"def\",\"spa\",\"spd\",\"spe\"].reduce((ys,_s)=>ys+Je.stats[_s],0),va=_.caughtAt?new Date(_.caughtAt).toLocaleDateString(a.I18n.lang,{day:\"numeric\",month:\"short\",year:\"numeric\"}):\"—\",Ma=a.TYPES?.[ra.type]?.color||so[ra.type]?.color,Ga=y.originOf(_),Ot={egg:e(\"Éclos d'un œuf\"),raid:e(\"Capturé en raid\"),wild:e(\"Capture sauvage\"),tower:e(\"Récompense de la Tour\"),casino:e(\"Lot du Casino\"),fossil:e(\"Fossile du Souterrain\"),gift:e(\"Cadeau\"),npc:e(\"Échange avec un habitant\")}[Ga.how]||(_.ot?e(\"Reçu d'un dresseur\"):\"—\"),Ht=Ga.ot?se(String(Ga.ot).split(\"#\")[0]):Ga.how===\"npc\"?\"—\":e(\"Toi\"),Nt=Y(`<div class=\"dexcard v2 mon-card\">\n      <div class=\"dc-head\">\n        <button class=\"dc-buddy\" aria-pressed=\"false\"><img src=\"${fa(\"love-ball\")}\" alt=\"${e(\"Copain\")}\"></button>\n        <h2>${he({id:ya(_.id),shiny:_.shiny})}</h2>\n        <div class=\"dc-sum\"><span>${e(\"N° {n}\",{n:`<b>${Ve(ya(_.id))}</b>`})}</span><button class=\"dc-x\" aria-label=\"${e(\"Fermer\")}\"><i class=\"dc-x-ic\"></i></button></div></div>\n      <div class=\"dc-top\">\n        <div class=\"dc-hero sprite\"><div class=\"w\">${E(_.id,_.shiny,{cls:\"art\",center:!0})}</div>${me(_)}${Ua?`<span class=\"dc-tag away\" title=\"${se(Ua)}\"><img src=\"assets/ui/padlock.svg\" alt=\"\">${se(e(a.STORY.REGIONS.find(ys=>ys.key===y.regOf(_))?.name||\"\"))}</span>`:`<span class=\"dc-tag\">${e(yt?\"Dans l'équipe\":\"PC\")}</span>`}</div>\n        <div class=\"dc-id\">\n          <div class=\"genus\">${se(Je.genus)}</div>\n          <div class=\"badges\">${ba(_.id)} ${ta(_.id)}</div>\n          <div class=\"dc-facts\">${Z(e(\"Niveau\"),e(\"Nv. {n}\",{n:_.level}),\"lvl\")}${Z(e(\"PV\"),ee(),\"hp-now\")}${a.Tastes.tileHTML(_)}</div>\n          <div class=\"dc-move\" style=\"--tc:${Ma}\"><span><b>${se(ra.name)}</b> ${nt(ra.type,!0)}</span><span class=\"pw\">${ra.power?e(\"Puiss. <b>{n}</b>\",{n:y.powerLabel(ra.key)}):e(\"aucun effet…\")}</span>\n            ${_a?`<small>${e(\"Nv. {n}\",{n:_a.level})} → ${se(_a.move.name)} (${y.powerLabel(_a.move.key)})</small>`:\"\"}</div>\n        </div>\n      </div>\n      <div class=\"dc-sec dc-xp\">\n        <div class=\"dc-bud-gauge\" hidden><div class=\"bar\"><div></div></div><span class=\"end\"></span></div>\n        <div class=\"xpbar big\"><div></div><span></span></div>\n        <div class=\"dc-candies\"></div>\n      </div>\n      ${dn(\"Statistiques\",e(\"Total <b>{n}</b>\",{n:ie})+sn(_),`<div class=\"stats-slot\">${gs(_.id,_)}</div>`,!1)}\n      ${C?'<div class=\"dc-sec fam-sec\"></div>':\"\"}\n      ${dn(\"Historique\",'<span class=\"buddy-sum\"></span>',`<div class=\"dc-facts two dc-history\">\n        ${Z(_.ot?e(\"Reçu le\"):e(\"Capturé le\"),va)}${Z(e(\"Lieu\"),Ga.where?se(e(Ga.where)):\"—\")}${Z(e(\"Origine\"),Ot)}${Z(e(\"Dresseur d'origine\"),Ht)}${Z(e(\"Victoires\"),_.wins!=null?xa(_.wins):\"—\")}${_.tries!=null?Z(e(\"Essais\"),xa(_.tries)):\"\"}</div>`,!1)}\n      <div class=\"item-actions more-actions\"></div>\n    </div>`);ge(m(\".w\",Nt),{amp:1});const Tt=m(\".fam-sec\",Nt);function es(){const ys=y.famPool(_.reg,_.shiny),_s=y.famIds(_.id),ts={};for(const jn of ys)y.familyOf(_.id).includes(jn.id)&&(ts[jn.id]||=[]).push(jn);const nn=y.keepOn(_.id),hn=Object.values(ts).flat().length,bn=_s.length+(nn||_.shiny?1:0),pn=hn>=bn,Zn=new Set(y.rankOf(_)?[]:(a.EVOLUTIONS[_.id]||[]).filter(jn=>jn.level&&y.evoBlocked(_,jn.to)).map(jn=>jn.to)),mo=[[\"own\",e(\"Possédé\")],[\"cur\",e(\"Ce Pokémon\")],[\"free\",e(\"Place libre\")]].map(([jn,Qn])=>`<span><i class=\"fam-sw ${jn}\"></i>${Qn}</span>`).join(\"\");Tt.innerHTML=`<h4>${e(\"Famille\")} ${at(`<b>${e(\"Famille\")}</b><p>${e(\"Un de chaque espèce : les doublons se changent en XP pour la famille, sauf ceux que « Garder les doublons » garde. Les chromatiques comptent à part et gardent toujours un doublon de la forme de base.\")}</p><span class=\"fam-key\">${mo}</span>`)}<span class=\"fam-n${pn?\" done\":\"\"}\">${pn?\"✓ \":\"\"}<b>${hn}</b> / ${bn}</span></h4>\n        ${Vt(_.id,{current:_.id,shiny:_.shiny,k:2,family:{owned:ts,on:!pn,wait:Zn,mon:_,reach:new Set(_s)}})}\n        ${_.shiny||y.isLegend(_.id)?\"\":`<div class=\"op-row keep-row${nn?\" on\":\"\"}\" role=\"switch\" aria-checked=\"${nn}\" tabindex=\"0\">\n          <div class=\"t\"><b>${e(\"Garder les doublons\")} ${at(`<b>${e(\"Garder les doublons\")}</b><p>${e(\"Désactivé : un doublon se change en XP, sauf s'il peut encore devenir une évolution que tu n'as pas (un Mystherbe pour Rafflesia, un autre pour Joliflor) ; une famille à plusieurs branches garde aussi une forme de base. Activé : la famille garde autant de Pokémon qu'elle a d'espèces, plus un, et une forme de base peut prendre la place d'une évolution que tu n'as pas (jusqu'à 4 Salamèche).\")}</p>`)}</b></div>\n          <span class=\"op-sw\"></span></div>`}`;const Gn=m(\".keep-row\",Tt);if(!Gn)return;const Nn=()=>{y.setKeep(_.id,!y.keepOn(_.id)),a.Sfx.click?.(),es()};Gn.onclick=jn=>{jn.target.closest(\".info-tip\")||Nn()},Gn.onkeydown=jn=>{(jn.key===\"Enter\"||jn.key===\" \")&&!jn.target.closest(\".info-tip\")&&(jn.preventDefault(),Nn())}}Tt&&es();const At=m(\".more-actions\",Nt),Qt=m(\".dc-candies\",Nt),tn=m(\".xpbar > div\",Nt),Fs=m(\".xpbar > span\",Nt);let Os;m(\".dc-x\",Nt).onclick=()=>Os(null);const Is=m(\".gt-tile\",Nt);Is&&(Is.onclick=async()=>{if(Is.dataset.gt===\"lock\")return a.Tastes.lockedToast();Os(null),await a.Tastes.open(J),rs(J,b,N)});const an=m(\".dc-move\",Nt);an.classList.add(\"tap\"),an.tabIndex=0,an.setAttribute(\"role\",\"button\"),an.onclick=()=>zt?Zt():Ft(_),an.onkeydown=ys=>{(ys.key===\"Enter\"||ys.key===\" \")&&(ys.preventDefault(),Ft(_))};const It=()=>_.level>=s.MAX_LEVEL?e(\"Niveau max\"):y.capped(_)?e(\"Plafond Nv. {n} : prochain badge requis\",{n:y.capFor(_)}):e(\"XP {n} / {max}\",{n:xa(_.xp),max:xa(y.xpForNext(_.level,_))}),Xs=()=>y.capped(_)?100:_.xp/y.xpForNext(_.level,_)*100;let Hs=0;((ys,_s)=>{_s||(tn.style.transition=\"none\"),tn.style.width=ys+\"%\",Hs=ys,_s||(tn.offsetWidth,tn.style.transition=\"\")})(Xs(),!1),Fs.textContent=It();const it=(ys=_.level)=>{a.Sfx.levelup();const _s=m(\".sprite\",Nt),ts=Nt.getBoundingClientRect(),nn=_s.getBoundingClientRect();ze(Nt,nn.left-ts.left+nn.width/2,nn.top-ts.top+nn.height/2,{n:14,dist:90});const hn=Y(`<div class=\"lvlup-banner\">${e(\"Niveau supérieur !\")}</div>`);_s.appendChild(hn),O(hn,[{opacity:0,transform:\"translate(-50%, 10px) scale(.6)\"},{opacity:1,transform:\"translate(-50%, -6px) scale(1.1)\",offset:.25},{opacity:1,transform:\"translate(-50%, -10px) scale(1)\",offset:.8},{opacity:0,transform:\"translate(-50%, -24px) scale(1)\"}],1300).then(()=>hn.remove()),O(m(\".w img\",Nt),[{filter:\"brightness(2.2)\"},{filter:\"brightness(1)\"}],500);const bn=m(\".lvl\",Nt);bn.textContent=e(\"Nv. {n}\",{n:ys}),O(bn,[{transform:\"scale(1)\",color:\"var(--yellow)\"},{transform:\"scale(1.5)\",color:\"var(--yellow)\",offset:.3},{transform:\"scale(1)\",color:\"var(--yellow)\",offset:.7},{transform:\"scale(1)\"}],900),m(\".xpbar\",Nt).classList.remove(\"xp-glow\"),tn.offsetWidth,m(\".xpbar\",Nt).classList.add(\"xp-glow\")};let Bt=_.level,is=0,Ts=!1;const Bs=ys=>Math.min(1800,700+220*ys),Tn=ys=>1-Math.pow(1-ys,4),On=()=>new Promise(ys=>{const _s=++is,ts=_.level,nn=Xs();Fs.textContent=It(),m(\".stats-slot\",Nt).innerHTML=gs(_.id,_),m(\".hp-now\",Nt).textContent=ee();const hn=Bt,bn=Math.max(0,ts-hn),pn=Hs/100,Zn=bn+nn/100-pn,mo=Ts,Gn=mo?250:Bs(bn);Ts=!0,tn.style.transition=\"none\";const Nn=Zs.now();let jn=0;const Qn=fo=>{if(_s!==is)return ys(!1);if(!Nt.isConnected)return ys(Ts=!1);const wo=Math.min(1,(fo-Nn)/Gn),Ao=pn+Zn*Tn(wo),jo=jn;for(;jn<bn&&Ao>=jn+1;)mo?jn++:it(hn+ ++jn);if(mo&&jn>jo&&it(hn+jn),Bt=hn+jn,Hs=wo>=1?nn:Math.max(0,Math.min(100,(Ao-jn)*100)),tn.style.width=Hs+\"%\",wo<1)return ln(Qn);tn.style.transition=\"\",Bt=ts,Ts=!1,ys(!0)};ln(Qn)});let cn=null,$n=!1;const An=()=>{$n=!1,a.App.refresh(),a.Screens.adventure?.refreshTeam()},ao=async(ys,_s)=>{lt(),Ke?$n=!0:An(),ys.evolve&&(cn=ys.evolve),!(!await On()||!cn||Ke)&&Dn()},Dn=async()=>{const ys=cn;cn=null,Nt.isConnected&&(Os(),await Ge(ys),rs(J,b))},Kn=ys=>ys>=1e9?`${+(ys/1e9).toFixed(1)}Md`:ys>=1e6?`${+(ys/1e6).toFixed(1)}M`:ys>=1e3?`${+(ys/1e3).toFixed(1)}k`:`${ys}`,k=y.bagOk(_),v=[...Object.keys(s.EXP_CANDIES),\"rare-candy\"].map(ys=>{const _s=Y(`<button class=\"dc-candy\" title=\"${se(Fa(ys))}\"><img src=\"${fa(ys)}\" alt=\"\"><i></i><span></span></button>`),ts=()=>{const nn=_.level,hn=y.useItem(J,ys);hn&&(O(_s,[{transform:\"scale(.92)\"},{transform:\"scale(1)\"}],160),ao(hn,nn))};return ys===\"rare-candy\"?_s.onclick=ts:(_s.onpointerdown=nn=>{nn.button>0||_s.disabled||(nn.preventDefault(),Oa(_s,ts,nn))},_s.onclick=nn=>{nn.detail===0&&ts()}),_s.oncontextmenu=nn=>nn.preventDefault(),{id:ys,btn:_s}});let ue=null,Ke=!1,ua=null,Sa=-1e9;function Oa(ys,_s,ts){if(Za(),ts.pointerType!==\"mouse\"&&Zs.now()-Sa<700){_s();return}Ke=!0,_s();let nn=380;const hn=()=>{ue=Ut(()=>{ys.disabled||!Nt.isConnected||(_s(),nn=Math.max(70,nn*.75),hn())},nn)};hn(),ua=X(ys,Za,ts)}function Za(){clearTimeout(ue),ue=null,ua?.(),ua=null,Ke&&(Ke=!1,Sa=Zs.now(),$n&&An(),cn&&!Ts&&Dn())}function lt(){const ys=y.capped(_);for(const{id:_s,btn:ts}of v){const nn=y.itemCount(_s);m(\"i\",ts).textContent=Kn(nn),m(\"span\",ts).textContent=s.EXP_CANDIES[_s]?`+${Kn(Math.round(y.expCandyXp(_s)))}`:e(\"+1 Nv.\"),ts.disabled=nn<=0||ys||!!k,ts.title=k||Fa(_s)}}lt(),Qt.append(...v.map(ys=>ys.btn));const pt=m(\".dc-buddy\",Nt),Dt=m(\".buddy-sum\",Nt),Rt=m(\".dc-bud-gauge\",Nt);m(\".end\",Rt).innerHTML=sa();const ht=e(\"+{n} % d'XP en combat · bonus d'XP tous les {ko} K.O.\",{n:Math.round((s.BUDDY_XP_MULT-1)*100),ko:y.buddyGoal(_)});let qt=null;function $s(){const ys=y.S.buddy.uid===J;if(Rt.hidden=!ys,!ys){qt=null;return}const _s=y.S.buddy.ko,ts=y.buddyGoal(_);qt!=null&&_s<qt&&O(m(\".end\",Rt),[{transform:\"scale(1)\"},{transform:\"scale(1.5)\",offset:.4},{transform:\"scale(1)\"}],350),qt=_s,m(\".bar > div\",Rt).style.width=`${_s/ts*100}%`,Rt.title=e(\"Copain : {n} / {max} K.O. avant le prochain bonus d'XP\",{n:_s,max:ts})}function Gs(){$s();const ys=y.buddyMon(),_s=ys?.uid===J;pt.classList.toggle(\"on\",_s),pt.setAttribute(\"aria-pressed\",_s),pt.title=_s?e(\"Copain : {perk} · cliquer pour retirer\",{perk:ht}):ys?e(\"Choisir comme copain : {perk} · remplace {name}\",{perk:ht,name:y.DEX[ys.id].name}):e(\"Choisir comme copain : {perk}\",{perk:ht}),Dt.innerHTML=_s?e(\"Copain · <b>{perk}</b>\",{perk:ht}):\"\"}pt.onclick=()=>{y.setBuddy(y.buddyMon()?.uid===J?null:J),a.Sfx.buy(),Gs(),O(pt,[{transform:\"scale(.8)\"},{transform:\"scale(1.15)\",offset:.6},{transform:\"scale(1)\"}],300),a.App.refresh()},Gs();const Ds=Xn(()=>{if(!Nt.isConnected)return clearInterval(Ds);m(\".hp-now\",Nt).textContent=ee(),$s(),lt()},500);if(vt){const ys=Y(`<button class=\"btn small gold evo-btn\" title=\"${e(\"Évolue en {name}\",{name:se(y.DEX[vt.to].name)})}\"><i class=\"evo-ic\">▲</i>${e(\"Évoluer\")}</button>`);ys.onclick=async()=>{Os(),await Ge({uid:J,from:_.id,to:vt.to}),rs(J,b)},At.appendChild(ys)}if(y.plateChoices(_).length){const ys=Y(`<button class=\"btn small gold evo-btn\"><i class=\"evo-ic\">▲</i>${e(\"Évoluer\")}</button>`);ys.onclick=async()=>{Os(),await un(J),rs(J,b)},At.appendChild(ys)}const Us=a.Underground?.rankOf(_);if(Us&&(Us.have||_.rank)&&(_.rank||0)<s.UNDERGROUND.RANK_MAX){const ys=Y(`<button class=\"btn small gold rk-btn\"${Us.why?` title=\"${se(Us.why)}\"`:\"\"}><img src=\"${fa(\"gem-\"+a.Underground.gemType(Us.key))}\" alt=\"\">${e(\"Rang {r}\",{r:Qe[Us.next]})} <small class=\"muted\">${xa(Us.have)}/${xa(Us.need)}</small></button>`);ys.disabled=!!Us.why,ys.onclick=async()=>{Os(),await Qs(J),rs(J,b)},At.appendChild(ys)}const kn=(ys,_s,ts,nn=At,hn)=>{const bn=y.itemCount(ys),pn=Y(`<button class=\"btn small ${hn?\"gold\":\"outline\"}\"${hn?` title=\"${se(Fa(ys))} → ${se(y.DEX[hn].name)} (x${bn})\"`:\"\"}><img src=\"${fa(ys)}\" alt=\"\">${_s} <small class=\"muted\">x${bn}</small></button>`);pn.disabled=bn<=0||!!k,k&&(pn.title=k),pn.onclick=ts,nn.appendChild(pn);const Zn=y.S.link,mo=Zn?.stash?.items?.[ys]||0;if(hn&&bn<=0&&mo>0){const Gn=a.STORY.REGIONS,Nn=Gn.find(Qn=>Qn.key===(Zn.side===\"from\"?Zn.to:Zn.from)),jn=Gn.find(Qn=>Qn.key===Zn.to);nn.appendChild(Y(`<small class=\"muted\">${e(\"{item} ×{n} dans le Sac de {region} : les deux Sacs se réunissent quand tu bats la Ligue de {to}.\",{item:se(Fa(ys)),n:mo,region:se(e(Nn.name)),to:se(e(jn.name))})}</small>`))}};if(y.rankOf(_)&&(a.EVOLUTIONS[_.id]||[]).length)At.appendChild(Y(`<small class=\"muted\">${e(\"Un Pokémon monté en rang n'évolue plus.\")}</small>`));else for(const ys of(a.EVOLUTIONS[_.id]||[]).filter(_s=>_s.item&&_s.item!==\"link-cable\"&&y.evoBlocked(_,_s.to))){kn(ys.item,e(\"Évoluer\"),()=>{},At,ys.to);const _s=At.lastElementChild;_s.disabled=!0,_s.title=e(\"{name} déjà possédé\",{name:y.DEX[ys.to].name})}bs&&At.appendChild(Y(`<small class=\"muted\">${e(\"Évolue en {name} quand il est échangé.\",{name:se(y.DEX[bs.to].name)})}</small>`));for(const ys of fs)kn(ys.item,e(\"Évoluer\"),async()=>{const _s=y.useItem(J,ys.item,ys.to);_s&&(Os(),await gt(_s.evolve),rs(J,b))},At,ys.to);const mn=[...At.querySelectorAll(\":scope > .btn\")],yn=Math.ceil(mn.length/3);for(let ys=0,_s=0;ys<yn;ys++){const ts=Math.ceil((mn.length-_s)/(yn-ys));for(let nn=0;nn<ts;nn++)mn[_s++].style.gridColumn=`span ${6/ts}`}if(!yt&&y.S.mons.includes(_)&&!y.DEX[_.id].unique&&!y.DEX[_.id].legendary&&!y.DEX[_.id].mythical){const ys=Y('<div class=\"rel-row\"><button class=\"btn small outline rel-btn\" title=\"'+e(\"Relâcher\")+'\" aria-label=\"'+e(\"Relâcher\")+'\"><svg class=\"rel-ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></div>'),_s=ys.firstChild;_s.onclick=async()=>{Os();const ts=_.shiny||y.isLegend(_.id);await jt(`${e(\"Relâcher définitivement <b>{name}</b> Nv. {n} ?\",{name:he(_),n:_.level})}${ts?`<br><small>⚠️ ${e(\"Ce Pokémon est rare ou chromatique.\")}</small>`:\"\"}`,e(\"Relâcher\"))&&y.releaseMon(J)?(Pa(e(\"{name} est relâché. Bye bye !\",{name:he(_)})),a.Screens?.team?.render?.()):rs(J,b)},m(\".dc-hero\",Nt).appendChild(ys)}Ct({className:\"dexcard-modal mon-modal\",body:Nt,actions:[],swap:N,onOpen:(ys,_s,ts)=>{if(Os=_s,ys.style.setProperty(\"--c\",so[Je.types[0]].color),ys.querySelectorAll(\"details[data-fold]\").forEach(nn=>nn.addEventListener(\"toggle\",()=>{ls[nn.dataset.fold]=nn.open})),zt&&Ft(_),!!Jt.length){for(const[nn,hn,bn]of[[\"prev\",\"‹\",hs],[\"next\",\"›\",Rs]]){const pn=Y(`<button class=\"dc-nav ${nn}\" aria-label=\"${nn===\"prev\"?\"Précédent\":\"Suivant\"}\">${hn}</button>`);bn?pn.onclick=()=>_s({go:bn}):pn.disabled=!0,ys.appendChild(pn)}$e(ys),document.addEventListener(\"keydown\",nn=>{const hn=nn.key===\"ArrowLeft\"?hs:nn.key===\"ArrowRight\"?Rs:null;hn&&_s({go:hn})},{signal:ts})}}}).then(ys=>{ys?.go?rs(ys.go,b,!0):Zt()})}",
+    "Te": "Te=(J,b)=>{const N=Ce.has(J)?a.DAYTIME?.season?.().key:null;return`assets/pokemon/${b?\"shiny/\":\"\"}${J}${N&&N!==\"spring\"?\"-\"+N:\"\"}.png`}",
+    "Se": "Se=(J,b,N)=>Ne(J)?`assets/pokemon/art/${b?\"shiny/\":\"\"}${N?`still/${J}.png`:`${J}.gif`}`:!N&&!b&&Xe.has(J)?`assets/pokemon/anim/${J}.gif`:Te(J,b)"
+  },
+  "runtimeEvidence": {
+    "game": {
+      "_e": "function _e(t,n){if(De(t))return!0;const o=ms(t.reg);if(![...Rt(),...ht()].some(U=>U.id===n&&U.uid!==t.uid&&!U.shiny==!t.shiny&&ms(U.reg)===o))return!1;const d=un(t.reg,t.shiny),H=(d.some(U=>U.uid===t.uid)?d:[...d,t]).filter(U=>U.uid!==t.uid),I=!(t.shiny||za(t.id));return Ge(n,[...H,{id:n}],I)>Ge(n,H,I)}",
+      "be": "be=t=>go(a.FORMS?.baseOf(t.to)??t.to)",
+      "he": "he=t=>(a.EVOLUTIONS[t.id]||[]).filter(n=>n.level&&t.level>=n.level&&be(n)&&!_e(t,n.to)&&(a.DAYTIME?.matches(s.TIME_EVOLUTIONS[n.to])??!0)&&(!n.party||ia().some(o=>o.id===n.party)))",
+      "M": "function M(t){const n=he(t);if(n.length<2)return n[0]||null;const o=[...t.uid].reduce((d,w)=>d*31+w.charCodeAt(0)>>>0,7);return n[o%n.length]}",
+      "O": "O=t=>(a.EVOLUTIONS[t.id]||[]).filter(n=>n.item&&be(n)&&!_e(t,n.to)&&(a.DAYTIME?.matches(s.TIME_EVOLUTIONS[n.to])??!0))",
+      "Ct": "function Ct(t,n){const o={levels:0,evolve:null},d=Ka(t);if(t.level>=d)return o;const w=$(t),H=Qa(t);for(t.xp+=Math.round(n);t.level<d&&t.xp>=ve(t.level,t);)t.xp-=ve(t.level,t),t.level++,o.levels++;if(t.level>=ze(t)?t.xp=0:t.level>=d&&(t.xp=Math.min(t.xp,ve(t.level,t)-1)),o.levels){t.hp!=null&&(t.hp=w>0?w+(Qa(t)-H):0);const I=M(t);I&&(o.evolve={uid:t.uid,from:t.id,to:I.to})}return o}",
+      "jt": "jt=t=>dt(t)?{levels:0,evolve:null}:Ct(t,ve(t.level,t)-t.xp)",
+      "Ge": "function Ge(t,n,o=!1){const d=Pt(t),w={};for(const Ha of n)Pt(Ha.id)===d&&(w[Ha.id]=(w[Ha.id]||0)+1);let H=d;for(;!go(H)&&dn(H).length===1;)H=dn(H)[0];const I=Ha=>go(Ha)||w[Ha]||dn(Ha).some(I),U=Ys(d).some(Ha=>dn(Ha).filter(I).length>1);let oa=0;const Na=Ha=>{const xt=dn(Ha).map(Na),$t=xt.some(fn=>fn[1]),us=(go(Ha)||w[Ha])&&!(o&&$t&&!(U&&Ha===H)),Ps=xt.reduce((fn,Un)=>fn+Un[0],0)+(us?1:0)+(Ha===H&&!o?Ws:0)-(w[Ha]||0);return Ps<0&&(oa-=Ps),[Math.max(0,Ps),$t||us]};return Na(d),oa}",
+      "cs": "function cs(t,n){const o=Xa(t);if(!o)return null;const d=$(o)/Qa(o),w=o.id;o.id=n,o.hp!=null&&(o.hp=Math.round(Qa(o)*d)),$e(n,o.shiny,o.reg),u.stats.evolutions++;for(const I of[u.team,u.link?.stash?.team,...Object.values(u.eventTeams||{})])I?.includes(t)&&Mn(I,t);const H=(a.EVOLUTIONS[w]||[]).some(I=>I.item===\"shed-shell\"&&I.to!==n);return H&&Is(\"shed-shell\"),G(),{uid:t,from:w,to:n,shell:H}}",
+      "go": "go=t=>(t=a.FORMS?.baseOf(t)??t,t=y[t]?.num??t,a.STORY.REGIONS.some(n=>n.open&&n.dex&&t>=n.dex[0]&&t<=n.dex[1]))"
+    }
+  }
+}

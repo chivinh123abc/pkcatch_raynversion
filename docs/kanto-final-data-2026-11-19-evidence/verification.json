@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-19",
+  "sourceBuild": "663564f3c2",
+  "productionChanged": false,
+  "checks": {
+    "command": "node --test tests/kanto-final-data.test.mjs",
+    "passed": 6,
+    "failed": 0,
+    "chapters": 10,
+    "poolContexts": 207,
+    "generatedRuns": 1000,
+    "nativeVeilControlledCases": 2
+  },
+  "sharedRegression": "Reused existing progression/midgame evidence; no production edit, no repeat build/core/gameplay browser.",
+  "openBugs": [
+    "BUG-72: veil not connected in clone runtime/renderer"
+  ],
+  "hashes": {
+    "src/data/kantoChapterReference.json": "dbd664ca326e104ae0c0d794221b40093e1e9c9e7d467e4bab0172a4ef844cbe",
+    "src/data/kantoRuntimeReference.json": "c3e8e9426ba29a4b3a431a57eda30d50908d8b84b56f4e4fe8db57e7b4a16e05",
+    "src/game/data/chapterGenerator.ts": "6b033cd54a9f1cd6de0f2ef84d0de508d0c44c4e898712050ad0be32aca9f808",
+    "src/game/systems/encounter.ts": "bd8b79b1c8381d4e3abe17b298afc1ca69b388dff130c64f277ba26cbc8be505",
+    "scripts/audit-kanto-final-data.mjs": "e75a4f032d58002e8a92fb4d004452039248d5a5e0df869c8bcf12656ef0e24e",
+    "scripts/audit-kanto-veil.mjs": "776009bebc591c36dbc0d7b23cfc7762d215bfeaa8913ca9c83b93db736e3341",
+    "tests/kanto-final-data.test.mjs": "6de8889b382143565360f753ed75c9551844519baa0b035a6c5e5a02cef9fb2a",
+    "docs/kanto-final-data-2026-11-19-evidence/native.json": "e640f1774ce8fa6973503895ab0da438df56304003819c1c0d1b98a2beebc26c",
+    "docs/kanto-final-data-2026-11-19-evidence/veil-native.json": "3f82c9b14162111689d8ec940d6d8c6de02acf0a384dadf2eb13fb147feedf88",
+    "docs/kanto-final-data-2026-11-19-evidence/veil-source.json": "cd43507a59207ce596579ab6784c8fbca823a64503fcb5c9a18d35355b2b6169"
+  }
+}

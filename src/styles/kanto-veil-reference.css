@@ -1,0 +1,4 @@
+/* Native veil adapter; SHA256 fba7bd13f9a9668e3f91affd6bf6531a1c8c641eef8a71d0179af21374ac9e33 */
+.battle-mon.enemy.veiled .battle-sprite{filter:brightness(0) blur(1.5px) drop-shadow(0 0 6px rgba(150,110,220,.9))!important;opacity:.8;animation:veil-waver 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.battle-mon.enemy.veiled .battle-sprite{animation:none}}
+@keyframes veil-waver{50%{transform:skew(-4deg) scaleY(1.04);opacity:.55}}

@@ -1,0 +1,233 @@
+{
+  "chapter": "kanto-4",
+  "money": 189994,
+  "badges": [
+    "boulder-badge",
+    "cascade-badge",
+    "thunder-badge"
+  ],
+  "completed": [
+    "kanto-1",
+    "kanto-2",
+    "kanto-3"
+  ],
+  "party": [
+    {
+      "uid": "50-1800003292200-12183",
+      "id": 51,
+      "level": 30,
+      "hp": 97
+    },
+    {
+      "uid": "74-1800000531700-4185",
+      "id": 75,
+      "level": 30,
+      "hp": 116
+    },
+    {
+      "uid": "69-1800000889600-7183",
+      "id": 70,
+      "level": 30,
+      "hp": 126
+    },
+    {
+      "uid": "1-1800000000000-3",
+      "id": 2,
+      "level": 30,
+      "hp": 121
+    },
+    {
+      "uid": "19-1800000000000-4",
+      "id": 20,
+      "level": 30,
+      "hp": 116
+    },
+    {
+      "uid": "21-1800000599800-4735",
+      "id": 22,
+      "level": 30,
+      "hp": 126
+    }
+  ],
+  "moves": [
+    {
+      "at": 20910.399999976158,
+      "type": "ground",
+      "target": "enemy",
+      "damage": 125,
+      "moveName": "Magnitude",
+      "moveKey": "magnitude",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 6
+    },
+    {
+      "at": 22264.19999998808,
+      "type": "impact",
+      "target": "player",
+      "damage": 9,
+      "moveName": "Sonic Boom",
+      "moveKey": "sonic-boom",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 12
+    },
+    {
+      "at": 23285.399999976158,
+      "type": "ground",
+      "target": "enemy",
+      "damage": 132,
+      "moveName": "Magnitude",
+      "moveKey": "magnitude",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 18
+    },
+    {
+      "at": 27772.899999976158,
+      "type": "ground",
+      "target": "enemy",
+      "damage": 214,
+      "moveName": "Magnitude",
+      "moveKey": "magnitude",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 33
+    },
+    {
+      "at": 32341.399999976158,
+      "type": "ground",
+      "target": "enemy",
+      "damage": 123,
+      "moveName": "Magnitude",
+      "moveKey": "magnitude",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 48
+    },
+    {
+      "at": 33696,
+      "type": "impact",
+      "target": "player",
+      "damage": 36,
+      "moveName": "Magnet Bomb",
+      "moveKey": "magnet-bomb",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 54
+    },
+    {
+      "at": 34758.69999998808,
+      "type": "ground",
+      "target": "enemy",
+      "damage": 193,
+      "moveName": "Magnitude",
+      "moveKey": "magnitude",
+      "speed": 1,
+      "miss": false,
+      "crit": true,
+      "key": 60
+    },
+    {
+      "at": 39529.89999997616,
+      "type": "ground",
+      "target": "enemy",
+      "damage": 92,
+      "moveName": "Magnitude",
+      "moveKey": "magnitude",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 75
+    },
+    {
+      "at": 40884.39999997616,
+      "type": "impact",
+      "target": "player",
+      "damage": 40,
+      "moveName": "Double Kick",
+      "moveKey": "double-kick",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 81
+    },
+    {
+      "at": 41717.799999952316,
+      "type": "ground",
+      "target": "enemy",
+      "damage": 90,
+      "moveName": "Magnitude",
+      "moveKey": "magnitude",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 87
+    },
+    {
+      "at": 43064.799999952316,
+      "type": "impact",
+      "target": "player",
+      "damage": 40,
+      "moveName": "Double Kick",
+      "moveKey": "double-kick",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 93
+    },
+    {
+      "at": 47364.39999997616,
+      "type": "impact",
+      "target": "player",
+      "damage": 40,
+      "moveName": "Double Kick",
+      "moveKey": "double-kick",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 104
+    },
+    {
+      "at": 48656.299999952316,
+      "type": "ground",
+      "target": "enemy",
+      "damage": 88,
+      "moveName": "Magnitude",
+      "moveKey": "magnitude",
+      "speed": 1,
+      "miss": false,
+      "crit": false,
+      "key": 110
+    }
+  ],
+  "phases": [
+    {
+      "at": 20570.799999952316,
+      "stage": "intro"
+    },
+    {
+      "at": 26501.799999952316,
+      "stage": "sendout"
+    },
+    {
+      "at": 30966.299999952316,
+      "stage": "sendout"
+    },
+    {
+      "at": 37953.19999998808,
+      "stage": "sendout"
+    },
+    {
+      "at": 50186.09999996424,
+      "stage": "victory"
+    }
+  ],
+  "watchdogs": []
+}

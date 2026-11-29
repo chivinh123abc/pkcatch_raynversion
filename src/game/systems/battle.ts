@@ -7,7 +7,9 @@ import { bestPartyIndexForEnemy } from '../domain/battle';
 import type { GameState } from '../domain/GameState';
 import type { SystemContext } from './context';
 import { rollDamage } from '../domain/battle';
+import {applyPendingTeam} from '../domain/teamSelection';
 import type { CombatEffect } from '../../types/game';
+import {encounterName,veilMessage} from '../domain/encounterVeil';
 export function createBattleActions(context: SystemContext): Pick<GameState, 'resolveCombatImpact' | 'finishCombatEffect' | 'tickCombat'> {
     const { set, get, runtime, createInstance } = context;
     // Unlock and dispatch in one callback: polling must not slip a new turn
@@ -32,9 +34,10 @@ export function createBattleActions(context: SystemContext): Pick<GameState, 're
         finishCombatEffect: (key) => { runtime.finish('combat', key); },
         tickCombat: () => {
             const s = get();
+            if (!s.party.length) return;
             if (runtime.phase !== 'battle')
                 return;
-            if (runtime.busy || runtime.hasOperation('combat') || runtime.hasOperation('capture') || runtime.context.recoveringParty || s.isCatchSequenceActive || s.allyRecalling || s.allySendingOut || s.enemyRecalling || s.healPulse || s.activeDrop || s.bossIntroActive || Boolean(s.newCatchCard))
+            if (s.evolutionPresentation || s.evolutionQueue.length || runtime.busy || runtime.hasOperation('combat') || runtime.hasOperation('capture') || runtime.context.recoveringParty || s.isCatchSequenceActive || s.allyRecalling || s.allySendingOut || s.enemyRecalling || s.healPulse || s.activeDrop || s.bossIntroActive || Boolean(s.newCatchCard))
                 return;
             const speed = gameplaySpeed(s.gameSpeed);
             const recoverOrSwitch = () => {
@@ -47,26 +50,15 @@ export function createBattleActions(context: SystemContext): Pick<GameState, 're
                 if (healthy >= 0 && state.party[healthy]?.currentHp > 0) {
                     const faintedName = getPokemonSpecies(state.party[state.activePartyIndex]?.speciesId || 1).name;
                     const nextName = getPokemonSpecies(state.party[healthy].speciesId).name;
-                    runtime.busy = true;
-                    runtime.setPhase('recall');
-                    set({
-                        allyRecalling: true,
-                        battleLog: `Come back, ${faintedName}!`,
-                    });
-                    scheduleNodeTimeout(() => {
+                    set({battleLog:`${faintedName} fainted!`});
+                    get().beginFieldPresentation('actor-recall',{actors:['ally'],complete:()=>{
                         set({
                             allyRecalling: false,
                             activePartyIndex: healthy,
-                            allySendingOut: true,
                             battleLog: `Go, ${nextName}!`,
                         });
-                        scheduleNodeTimeout(() => {
-                            set({ allySendingOut: false });
-                            runtime.busy = false;
-                            runtime.setPhase('battle');
-                            lockTurnFor(160 / speed);
-                        }, Math.max(220, 420 / speed));
-                    }, Math.max(220, 400 / speed));
+                        get().beginFieldPresentation('actor-send',{actors:['ally']});
+                    }});
                     return;
                 }
                 if (runtime.context.recoveringParty)
@@ -83,7 +75,10 @@ export function createBattleActions(context: SystemContext): Pick<GameState, 're
                     const currentSpeed = gameplaySpeed(get().gameSpeed);
                     runtime.context.returnToStartAfterHeal = true;
                     runtime.setPhase('heal');
-                    set((state) => ({
+                    set((state) => {
+                      const team=applyPendingTeam(state);
+                      return {
+                        ...team,
                         nodeType: 'center',
                         isCatchable: false,
                         activeTrainer: null,
@@ -99,10 +94,10 @@ export function createBattleActions(context: SystemContext): Pick<GameState, 're
                         healPresentation: {
                             key: healKey,
                             speed: currentSpeed,
-                            initialHp: Object.fromEntries(state.party.map((mon) => [mon.uid, mon.currentHp])),
+                            initialHp: Object.fromEntries(team.party.map((mon) => [mon.uid, mon.currentHp])),
                         },
                         battleLog: '💖 Pokémon Center: Restoring all Pokémon to full health!',
-                    }));
+                    };});
                     scheduleNodeTimeout(() => get().finishHealPresentation(healKey), 30000 / currentSpeed, 'heal');
                 }, Math.max(600, 1100 / speed));
             };
@@ -115,7 +110,7 @@ export function createBattleActions(context: SystemContext): Pick<GameState, 're
                 return;
             const enemyUid = s.enemy.uid;
             const actorName = getPokemonSpecies(attacker.speciesId).name;
-            const enemyName = getPokemonSpecies(s.enemy.speciesId).name;
+            const enemyName = encounterName(s.enemy);
             const showHit = (target: 'enemy' | 'player', roll: ReturnType<typeof rollDamage>, moveName: string, name: string) => {
                 const id = 'damage-' + (runtime.nextId());
                 const text = roll.miss ? 'Miss!' : roll.multiplier === 0 ? 'No effect' : '-' + roll.damage;
@@ -130,9 +125,16 @@ export function createBattleActions(context: SystemContext): Pick<GameState, 're
                 const trainer = get().activeTrainer;
                 if (!runtime.commitReward('ko-flow:' + defeated.uid, () => {})) return;
                 grantKnockoutReward(context, defeated, Boolean(trainer));
+                if(defeated.veiled&&!trainer){
+                    set({enemy:{...defeated,currentHp:1},resolvedNode:{chapterId:get().currentChapterId,step:get().currentStep},battleLog:veilMessage(defeated,true)});
+                    runtime.setPhase('reward');
+                    get().saveGame(true);
+                    get().beginFieldPresentation('veiled');
+                    return;
+                }
                 runtime.setPhase('faint');
                 lockTurnFor(700 / speed);
-                scheduleNodeTimeout(() => set({ sidebarExpPopup: null, sidebarExpPopups: null }), 900 / speed);
+                scheduleNodeTimeout(() => set({ sidebarExpPopup: null, sidebarExpPopups: null }), 260 + 640 / gameplaySpeed(get().gameSpeed));
                 if (trainer) {
                     const team = trainer.team.map((mon, index) => index === trainer.currentMonIndex ? { ...mon, fainted: true } : mon);
                     const next = trainer.currentMonIndex + 1;
@@ -144,8 +146,7 @@ export function createBattleActions(context: SystemContext): Pick<GameState, 're
                             if (get().nodeType === 'badge') mon.maxHp = mon.currentHp = Math.floor(mon.maxHp * 1.3 * (trainer.power ?? 1) * Math.pow(Math.max(1, 6 / team.length), .7));
                             const bestIdx = bestPartyIndexForEnemy(get().party, get().activePartyIndex, mon);
                             const switchAlly = bestIdx !== get().activePartyIndex;
-                            set({ enemyRecalling: true,allyRecalling:switchAlly });
-                            scheduleNodeTimeout(() => {
+                            get().beginFieldPresentation('actor-recall',{actors:switchAlly?['enemy','ally']:['enemy'],complete:()=>{
                                 runtime.setPhase('intro');
                                 set({
                                     enemyRecalling: false,
@@ -158,7 +159,7 @@ export function createBattleActions(context: SystemContext): Pick<GameState, 're
                                 });
                                 const key=get().trainerPresentation!.key;
                                 scheduleNodeTimeout(()=>get().finishTrainerPresentation(key),20000,'trainer-presentation');
-                            }, switchAlly ? Math.max(220,400/speed) : 280/speed);
+                            }});
                         }, 350 / speed);
                         return;
                     }
@@ -166,11 +167,9 @@ export function createBattleActions(context: SystemContext): Pick<GameState, 're
                         if (!grantTrainerReward(context, enemyUid, trainer))
                             return;
                         runtime.setPhase('reward');
-                        const isBadge = get().nodeType === 'badge';
-                        scheduleNodeTimeout(() => {
-                            set({ chapterCompleteBanner: null, allyRecalling: true });
-                            scheduleNodeTimeout(() => get().advanceStep(), Math.max(160, 260 / speed));
-                        }, (isBadge ? 1400 : 800) / speed);
+                        const key=runtime.nextId();
+                        set({trainerPresentation:{key,speed,kind:get().nodeType==='badge'?'gym':'trainer',stage:'victory',sendAlly:false,enterTrainer:true}});
+                        scheduleNodeTimeout(()=>get().finishTrainerPresentation(key),20000,'trainer-presentation');
                     }, 500 / speed);
                 }
                 else {
@@ -179,10 +178,9 @@ export function createBattleActions(context: SystemContext): Pick<GameState, 're
                         if (get().autoCatch && get().isCatchable)
                             get().catchEnemy();
                         else {
-                            set({ allyRecalling: true });
-                            scheduleNodeTimeout(() => get().advanceStep(), Math.max(160, 260 / speed));
+                            get().beginFieldPresentation('wild-victory');
                         }
-                    }, 500 / speed);
+                    }, 450 / speed);
                 }
             };
             if (s.enemy.currentHp <= 0) { defeatedEnemy(); return; }

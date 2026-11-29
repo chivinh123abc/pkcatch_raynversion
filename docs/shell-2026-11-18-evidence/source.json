@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-11-17T17:15:18.709Z",
+  "build": "663564f3c2",
+  "bootSha256": "582507e63ff69e037d04dadb5710c262f6d2f595a759cfebfee0bd806a1d76dc",
+  "files": [
+    {
+      "key": "app",
+      "url": "https://pokecatch-online.pages.dev/bundle/app.c2b61ea28c.js",
+      "file": "app.c2b61ea28c.js",
+      "sha256": "c2b61ea28c0335d02aa8b394c7d25d289e64f70ea4d272907221f12a81ba207b"
+    },
+    {
+      "key": "css",
+      "url": "https://pokecatch-online.pages.dev/bundle/app.fba7bd13f9.css",
+      "file": "app.fba7bd13f9.css",
+      "sha256": "fba7bd13f9a9668e3f91affd6bf6531a1c8c641eef8a71d0179af21374ac9e33"
+    },
+    {
+      "key": "en",
+      "url": "https://pokecatch-online.pages.dev/bundle/lang-en.f739a4353c.js",
+      "file": "lang-en.f739a4353c.js",
+      "sha256": "f739a4353c6487fec971ac80577e7bf01b801f5057f3d5b0479ecd82a9634a9d"
+    }
+  ],
+  "note": "Only changed app, CSS and English text downloaded; cached index reused. No moves/chapter synchronization."
+}

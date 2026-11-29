@@ -1,0 +1,30 @@
+{
+  "source": {
+    "checkedAt": "2026-11-17T02:11:12.005Z",
+    "build": "1a16948eef",
+    "bootSha256": "f15e8cc1fd1247dde65d18bcf02b4d58190fcdd59246cb7e8765faa1779337d9",
+    "files": [
+      {
+        "key": "app",
+        "url": "https://pokecatch-online.pages.dev/bundle/app.17255d8d2e.js",
+        "file": "app.17255d8d2e.js",
+        "sha256": "17255d8d2e14859c34f27540f0f09c3841cefb27662fdb08950c9ba9faceadc7"
+      },
+      {
+        "key": "css",
+        "url": "https://pokecatch-online.pages.dev/bundle/app.32d3974492.css",
+        "file": "app.32d3974492.css",
+        "sha256": "32d3974492f51b0d8cd791978053e9fe1a718ddc35c56024a3be10ec5bf46a6c"
+      },
+      {
+        "key": "en",
+        "url": "https://pokecatch-online.pages.dev/bundle/lang-en.0a73092722.js",
+        "file": "lang-en.0a73092722.js",
+        "sha256": "0a730927225b37a30fe8f5ab7ecee40b55189fdb1cddb92ca53488916887dbc8"
+      }
+    ],
+    "note": "Only changed app, CSS and English text downloaded; cached index reused. No moves/chapter synchronization."
+  },
+  "accent": "#5ab4e8",
+  "legal": "Personal, non-commercial fan project. Pokémon and related names are trademarks of Nintendo, Game Freak and Creatures.<br>Sprites: Pokémon Showdown, PokéSprite."
+}

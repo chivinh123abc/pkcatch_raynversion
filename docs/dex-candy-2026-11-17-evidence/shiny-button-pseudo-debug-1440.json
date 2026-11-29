@@ -1,0 +1,69 @@
+{
+  "on": true,
+  "local": {
+    "width": "32px",
+    "height": "40px",
+    "outline": "none",
+    "border": "rgb(238, 241, 248)",
+    "background": "rgba(0, 0, 0, 0)",
+    "before": {
+      "content": "\"\"",
+      "background": "rgba(0, 0, 0, 0.9)",
+      "backgroundImage": "none",
+      "mask": "repeating-conic-gradient(rgb(0, 0, 0) 0deg, rgb(0, 0, 0) 25%, rgba(0, 0, 0, 0) 0deg, rgba(0, 0, 0, 0) 50%), linear-gradient(rgb(0, 0, 0) 0px, rgb(0, 0, 0) 0px), linear-gradient(rgb(0, 0, 0) 0px, rgb(0, 0, 0) 0px), linear-gradient(rgb(0, 0, 0) 0px, rgb(0, 0, 0) 0px)",
+      "maskComposite": "intersect, add, add, add",
+      "clip": "none",
+      "inset": "4px -4px -4px 4px",
+      "zIndex": "-1"
+    },
+    "after": {
+      "content": "\"\"",
+      "background": "rgb(27, 27, 34)",
+      "backgroundImage": "linear-gradient(rgb(28, 32, 48) 0px, rgb(28, 32, 48) 0px), linear-gradient(rgb(28, 32, 48) 0px, rgb(28, 32, 48) 0px), linear-gradient(rgb(28, 32, 48) 0px, rgb(28, 32, 48) 0px), linear-gradient(oklch(0.349097 0.0355916 272.673) 0px, oklch(0.349097 0.0355916 272.673) 0px), linear-gradient(oklch(0.349097 0.0355916 272.673) 0px, oklch(0.349097 0.0355916 272.673) 0px), linear-gradient(oklch(0.349097 0.0355916 272.673) 0px, oklch(0.349097 0.0355916 272.673) 0px), linear-gradient(oklch(0.169097 0.0355916 272.673) 0px, oklch(0.169097 0.0355916 272.673) 0px), linear-gradient(oklch(0.169097 0.0355916 272.673) 0px, oklch(0.169097 0.0355916 272.673) 0px), linear-gradient(oklch(0.169097 0.0355916 272.673) 0px, oklch(0.169097 0.0355916 272.673) 0px), none",
+      "mask": "none",
+      "maskComposite": "add",
+      "clip": "polygon(evenodd, -48px -48px, -2px -2px, 6px -2px, 6px 2px, 2px 2px, 2px 4px, 2px 4px, 2px 6px, -2px 6px, -2px -2px, -48px -48px, calc(100% + 48px) -48px, calc(100% + 2px) -2px, calc(100% - 6px) -2px, calc(100% - 6px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, calc(100% - 2px) 4px, calc(100% - 2px) 6px, calc(100% + 2px) 6px, calc(100% + 2px) -2px, calc(100% + 48px) -48px, calc(100% + 48px) calc(100% + 48px), calc(100% + 2px) calc(100% + 2px), calc(100% - 6px) calc(100% + 2px), calc(100% - 6px) calc(100% - 2px), calc(100% - 2px) calc(100% - 2px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 6px), calc(100% + 2px) calc(100% - 6px), calc(100% + 2px) calc(100% + 2px), calc(100% + 48px) calc(100% + 48px), -48px calc(100% + 48px), -2px calc(100% + 2px), 6px calc(100% + 2px), 6px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 2px calc(100% - 4px), 2px calc(100% - 6px), -2px calc(100% - 6px), -2px calc(100% + 2px), -48px calc(100% + 48px))",
+      "inset": "0px",
+      "zIndex": "-1"
+    },
+    "icon": {
+      "width": "18px",
+      "height": "18px",
+      "opacity": "1",
+      "filter": "none"
+    }
+  },
+  "native": {
+    "width": "32px",
+    "height": "40px",
+    "outline": "none",
+    "border": "rgb(238, 241, 248)",
+    "background": "rgba(0, 0, 0, 0)",
+    "before": {
+      "content": "\"\"",
+      "background": "rgba(0, 0, 0, 0.9)",
+      "backgroundImage": "none",
+      "mask": "repeating-conic-gradient(rgb(0, 0, 0) 0deg, rgb(0, 0, 0) 25%, rgba(0, 0, 0, 0) 0deg, rgba(0, 0, 0, 0) 50%), linear-gradient(rgb(0, 0, 0) 0px, rgb(0, 0, 0) 0px), linear-gradient(rgb(0, 0, 0) 0px, rgb(0, 0, 0) 0px), linear-gradient(rgb(0, 0, 0) 0px, rgb(0, 0, 0) 0px)",
+      "maskComposite": "intersect, add, add, add",
+      "clip": "none",
+      "inset": "4px -4px -4px 4px",
+      "zIndex": "-1"
+    },
+    "after": {
+      "content": "\"\"",
+      "background": "rgb(27, 27, 34)",
+      "backgroundImage": "linear-gradient(rgb(28, 32, 48) 0px, rgb(28, 32, 48) 0px), linear-gradient(rgb(28, 32, 48) 0px, rgb(28, 32, 48) 0px), linear-gradient(rgb(28, 32, 48) 0px, rgb(28, 32, 48) 0px), linear-gradient(oklch(0.349097 0.0355916 272.673) 0px, oklch(0.349097 0.0355916 272.673) 0px), linear-gradient(oklch(0.349097 0.0355916 272.673) 0px, oklch(0.349097 0.0355916 272.673) 0px), linear-gradient(oklch(0.349097 0.0355916 272.673) 0px, oklch(0.349097 0.0355916 272.673) 0px), linear-gradient(oklch(0.169097 0.0355916 272.673) 0px, oklch(0.169097 0.0355916 272.673) 0px), linear-gradient(oklch(0.169097 0.0355916 272.673) 0px, oklch(0.169097 0.0355916 272.673) 0px), linear-gradient(oklch(0.169097 0.0355916 272.673) 0px, oklch(0.169097 0.0355916 272.673) 0px), none",
+      "mask": "none",
+      "maskComposite": "add",
+      "clip": "polygon(evenodd, -48px -48px, -2px -2px, 6px -2px, 6px 2px, 2px 2px, 2px 4px, 2px 4px, 2px 6px, -2px 6px, -2px -2px, -48px -48px, calc(100% + 48px) -48px, calc(100% + 2px) -2px, calc(100% - 6px) -2px, calc(100% - 6px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, calc(100% - 2px) 4px, calc(100% - 2px) 6px, calc(100% + 2px) 6px, calc(100% + 2px) -2px, calc(100% + 48px) -48px, calc(100% + 48px) calc(100% + 48px), calc(100% + 2px) calc(100% + 2px), calc(100% - 6px) calc(100% + 2px), calc(100% - 6px) calc(100% - 2px), calc(100% - 2px) calc(100% - 2px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 6px), calc(100% + 2px) calc(100% - 6px), calc(100% + 2px) calc(100% + 2px), calc(100% + 48px) calc(100% + 48px), -48px calc(100% + 48px), -2px calc(100% + 2px), 6px calc(100% + 2px), 6px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 2px calc(100% - 4px), 2px calc(100% - 6px), -2px calc(100% - 6px), -2px calc(100% + 2px), -48px calc(100% + 48px))",
+      "inset": "0px",
+      "zIndex": "-1"
+    },
+    "icon": {
+      "width": "18px",
+      "height": "18px",
+      "opacity": "1",
+      "filter": "none"
+    }
+  }
+}

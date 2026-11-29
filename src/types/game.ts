@@ -41,6 +41,7 @@ export interface PokemonSpecies {
 }
 
 export interface PokemonInstance {
+  veiled?: boolean;
   where?: string;
   how?: string;
   ot?: string;
@@ -101,6 +102,7 @@ export interface AdventureGift {
 }
 
 export interface StepNode {
+  veil?: { types?: string[]; ids?: number[] };
   source?: { chapterId: string; templateIndex: number };
   scene?: string;
   indoor?: boolean;

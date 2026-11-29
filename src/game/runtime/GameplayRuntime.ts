@@ -22,7 +22,7 @@ export interface RuntimeEvent {
     key?: number | string;
     phase: RuntimePhase;
 }
-type OperationKind = 'combat' | 'capture';
+type OperationKind = 'combat' | 'capture' | 'field';
 interface Operation {
     key: number;
     encounterId: number;
@@ -50,6 +50,7 @@ export function seededRandom(seed: number): () => number {
 export class GameplayRuntime {
     readonly clock: RuntimeClock;
     busy = false;
+    fieldEffectsReady = false;
     context = { recoveringParty: false, returnToStartAfterHeal: false };
     private sequence = 0;
     private epoch = 0;
@@ -150,7 +151,7 @@ export class GameplayRuntime {
         const cancelWatchdog = this.schedule(() => { this.notify('watchdog', key); this.finish(kind, key); }, options.watchdogMs);
         this.operations.set(kind, { key, encounterId: this.epoch, impacted: false, impact: options.impact, complete: options.complete, cancelWatchdog });
         this.busy = true;
-        this.currentPhase = kind === 'combat' ? 'attack' : 'capture';
+        this.currentPhase = kind === 'combat' ? 'attack' : kind === 'field' ? 'recall' : 'capture';
         this.notify(`${kind}:begin`, key);
         return key;
     }

@@ -99,6 +99,8 @@ src/styles/             token, layout và CSS theo thành phần
 
 Đây là mốc chứng minh nền tảng trước khi nhân rộng nội dung.
 
+**Kiểm chứng lại19/11/2026 sau đổi learnset:** đã kiểm starter→Brock→Misty, sửa EXP dư khi vừa chạm cap;127 core,18 browser FX thật và9 lượt kiếm EXP từ Lv5 qua hai Gym đạt. Phân biệt mô phỏng ACK với thời gian/animation thực; xem [báo cáo và giới hạn](KANTO_PROGRESSION_2026_11_19_REVIEW.md). Chưa coi mọi seed/cân bằng toàn Kanto hoặc generator mới đã nghiệm thu.
+
 - Save mới → chọn starter → route → wild/trainer → item → center → Brock → huy hiệu → mở chương tiếp.
 - Chuẩn hóa turn order, move/category/power/accuracy, STAB, tương khắc, crit, miss, miễn nhiễm và giới hạn HP.
 - Định nghĩa status có thời hạn, điều kiện hồi phục và log đúng; không chỉ gắn nhãn SLP.
@@ -111,6 +113,10 @@ src/styles/             token, layout và CSS theo thành phần
 
 ## 7. Giai đoạn 4 — Dữ liệu hành trình và tiến triển dài hạn
 
+**Ma trận Koga→Champion19/11/2026:** đã rà gộp10 chương,207 pool context, boss/League/gift/gate/reward;6/6 kiểm tra dữ liệu đạt, gồm1.000 lượt sinh chương. [Báo cáo](KANTO_FINAL_DATA_2026_11_19_REVIEW.md). **Việc tiếp theo: BUG-72 — nối veil Pokémon Tower trước Silph Scope**; đã có oracle/source, chưa sửa runtime/renderer. Không coi ma trận xanh là vòng chơi đã hoàn chỉnh; không lặp combat/capture/heal/save x1–x3 theo từng chương khi source chung không đổi.
+
+**Rà tiếp19/11/2026:** sau Misty→Lt. Surge→Erika đã đối chiếu90 route context, trainer/Gym/cap/EXP;132 core,12 browser FX thật và9 lượt mô phỏng từ đội kiếm được đạt. Có checkpoint `after-erika` để tiếp chặng sau. Xem [báo cáo và giới hạn](KANTO_MIDGAME_2026_11_19_REVIEW.md); không coi toàn Kanto hoặc generator mới đã nghiệm thu.
+
 - Tạo adapter cho chapter/node/encounter/trainer/gym/reward/unlock. Tổng bước suy ra từ dữ liệu hoặc có validator bắt sai lệch.
 - Loại bỏ dữ liệu Chương 1 dùng thay cho chương khác. Mỗi chương có trainer, cấp, cảnh, pool và reward riêng.
 - Dùng cùng selector encounter cho Arena, Found here và Adventure; đồng bộ giờ, thời tiết, trọng số và điều kiện xuất hiện.
@@ -120,10 +126,21 @@ src/styles/             token, layout và CSS theo thành phần
 
 **Nghiệm thu:** tất cả chapter được công bố trong phạm vi có đường đi hợp lệ, gym đúng và không fallback ngầm về chương khác; Found here khớp quái có thể gặp.
 
+### Hạng mục bắt buộc khi nối vùng thứ hai: Regions trong PC
+
+**Ghi nhận 19/11/2026 — chưa triển khai, để sau theo quyết định người dùng.** Làm cùng đợt nối Johto/vùng thứ hai có dữ liệu đã xác minh; không tự chuyển milestone hoặc mở vùng chỉ để hiện nút. Phần giao diện thuộc Giai đoạn5 bên dưới.
+
+- Nối bộ lọc **Regions** thật, hỗ trợ chọn nhiều vùng theo native; lấy vùng theo ánh xạ loài/form của bản gốc, không tự dùng nơi bắt làm vùng của loài.
+- Desktop: đặt **sau Types, trước Shinies**. Chỉ hiện khi danh sách sở hữu có ít nhất hai vùng hoặc còn bộ lọc vùng đang chọn; một vùng và chưa chọn thì ẩn.
+- Mobile: đưa vào bảng **Sort and filter** theo cấu trúc native; đồng bộ trạng thái on, số bộ lọc, pill vùng, bỏ chọn/Clear all và phối hợp Types/Shinies/Can evolve/sort.
+- **Nghiệm thu trước khi đóng đợt vùng thứ hai:** fixture một vùng, nhiều vùng, nhiều vùng được chọn, kết quả rỗng và thu hẹp về một vùng khi vẫn còn lựa chọn; đối chiếu desktop/mobile. Không làm mất/nhân đôi Pokémon, đổi đội/preset hoặc sửa save khi lọc.
+
+Nguồn đã đối chiếu: build `663564f3c2`, handler `#pc-region-dd`/`#pc-region-pop`, [bằng chứng toolbar](team-pc-2026-11-18-evidence/reference.json) và [báo cáo Team/PC](TEAM_PC_GEOMETRY_2026_11_18_REVIEW.md). Khi triển khai, xác minh lại đúng phiên bản đang dùng. Hiện clone chưa nối Regions, không đánh dấu tính năng này đã hoàn tất chỉ vì fixture Kanto không hiện nút.
+
 ## 8. Giai đoạn 5 — Team/PC, tiến hóa và Pokédex hoàn chỉnh
 
 - Team: chi tiết, đổi thứ tự, đổi Pokémon đang dùng theo điều kiện gốc, preset nếu có, gửi/rút/đổi PC, đặt tên nếu bản chuẩn hỗ trợ.
-- PC: tìm/lọc/sort, phân trang, đầy/rỗng, lựa chọn nhiều và thao tác hàng loạt nếu đã quan sát được.
+- PC: tìm/lọc/sort, cuộn liên tục theo native, đầy/rỗng, lựa chọn nhiều và thao tác hàng loạt nếu đã quan sát được. Regions là hạng mục bắt buộc khi nối vùng thứ hai, theo mục chờ ở Giai đoạn4.
 - Tích hợp EXP gia đình/nâng cấp, tiến hóa bằng level/vật phẩm/điều kiện. Giữ UID, áp dụng HP/stat theo quy tắc đã chốt và cập nhật dex/save.
 - Pokédex: seen/caught/shiny, vùng, form, chi tiết và tổng đếm đúng dữ liệu được mở.
 - Modal có focus, ESC phù hợp từng loại, nút đóng/Continue và ưu tiên rõ; không hai dialog giành bàn phím.
@@ -176,6 +193,8 @@ Nếu người dùng muốn giao dịch, bạn bè hoặc leaderboard thật: đ
 **Bộ dữ liệu kiểm tra:** save mới; đội HP thấp; đội đầy; PC nhiều trang; trước/sau gym; đủ điều kiện tiến hóa; nhiều buff; shiny; save cũ; save hỏng. Dùng clock/RNG cố định khi cần so sánh.
 
 **Bộ kiểm tra bắt buộc:**
+
+**Tổ chức dùng chung — quyết định19/11/2026:** các nhóm bên dưới là bộ hồi quy toàn runtime, không phải checklist phải chạy lại cho từng chương. Battle/capture/heal x1–x3 và save/reload/reward-once đã có bằng chứng thì tái sử dụng khi source/hành vi liên quan giữ nguyên. Rà các chương còn lại bằng ma trận route/trainer/Gym/unlock/EXP/reward; chỉ thêm browser cho nhánh mới/khác biệt hoặc lỗi cụ thể. Khi sửa runtime, persistence, FX hay thêm loại node/reward, chạy lại đúng nhóm chịu ảnh hưởng và ghi lý do. Không dùng việc lặp bộ kiểm tra chung làm các milestone mới.
 
 - Unit: damage, miễn nhiễm/status, capture, EXP/level/evolution, encounter/unlock, inventory, reward một lần, save migration.
 - Integration: battle → KO → capture/reward → node; trainer nhiều Pokémon; cả đội faint; đổi màn/tốc độ; callback cũ bị vô hiệu.

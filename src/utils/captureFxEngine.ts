@@ -1,4 +1,5 @@
 // @ts-nocheck
+import {shinyGlintStar} from './shinyGlintStar';
 /**
  * Poke'Catch Official Canvas CaptureFX Engine
  * Extracted 100% from app.5a63acc466.js
@@ -27,6 +28,7 @@ function createHtmlElement(html: string): HTMLElement {
 }
 
 const t: any = {
+  ShinyGlint:{star:shinyGlintStar},
   UI: {
     h: createHtmlElement,
     sleep: (ms: number) => new Promise((res) => setTimeout(res, ms)),

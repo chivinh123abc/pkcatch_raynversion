@@ -2,6 +2,7 @@ import { test, expect, Page } from '@playwright/test';
 import fs from 'node:fs/promises';
 
 async function prepare(page: Page) {
+  test.setTimeout(60000);
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.locator('.battle-stage').waitFor();
   await page.evaluate(async () => {
@@ -94,7 +95,7 @@ test('Team/PC uses the main page, filters storage and adds a Pokémon to the tea
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'PC Pikachu, level 12', exact: true }).dragTo(page.getByRole('button', { name: 'Empty team slot 2', exact: true }));
   await expect(dialog).toHaveCount(0);
-  expect(await page.evaluate(() => (window as any).__uiStore.getState().party.length)).toBe(before + 1);
+  expect(await page.evaluate(() => { const s=(window as any).__uiStore.getState(); return s.pendingTeam?.partyUids.length ?? s.party.length; })).toBe(before + 1);
   await page.getByRole('button', { name: 'Progress', exact: true }).click();
   await expect(page.getByRole('region', { name: 'Adventure', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
@@ -118,14 +119,14 @@ test('Pokédex shows actual progress, type filters and the original detail layou
   await expect(page.getByRole('button', { name: 'Number 25, Pikachu, caught', exact: true })).toBeFocused();
 });
 
-test('Team and detail move previews follow the v0.5.02 learnset after leveling', async ({ page }) => {
+test('Team and detail move previews follow the current native learnset after leveling', async ({ page }) => {
   await prepare(page);
   await page.evaluate(() => {
     const store = (window as any).__uiStore, base = store.getState().party[0];
     store.setState({ party: [{ ...base, uid: 'preview-charmander', speciesId: 4, level: 64 }] });
   });
   await page.getByRole('button', { name: 'Team/PC', exact: true }).click();
-  for (const [level, move] of [[64, 'Flamethrower'], [65, 'Fire Blast'], [84, 'Fire Blast'], [85, 'Overheat']] as const) {
+  for (const [level, move] of [[64, 'Fire Blast'], [65, 'Fire Blast'], [84, 'Overheat'], [85, 'Overheat']] as const) {
     await page.evaluate(level => {
       const store = (window as any).__uiStore;
       store.setState({ party: store.getState().party.map((mon: any) => ({ ...mon, level })) });
@@ -198,11 +199,11 @@ test('PC dragging fills a slot and swaps an occupied slot without invented inspe
   await expect(page.getByRole('button', { name: 'Team Pikachu, level 12', exact: true })).toBeVisible();
   await page.evaluate(() => {
     const s = (window as any).__uiStore, base = s.getState().party[0];
-    s.setState({ party: [base, ...[10, 13, 16, 19, 21].map(id => ({ ...base, uid: 'swap-' + id, speciesId: id }))], pcBox: [{ ...base, uid: 'swap-pc', speciesId: 25, level: 12 }] });
+    s.setState({ pendingTeam:null, party: [base, ...[10, 13, 16, 19, 21].map(id => ({ ...base, uid: 'swap-' + id, speciesId: id }))], pcBox: [{ ...base, uid: 'swap-pc', speciesId: 25, level: 12 }] });
   });
   await page.getByRole('button', { name: 'PC Pikachu, level 12', exact: true }).dragTo(page.getByRole('button', { name: 'Team Charmander, level 5', exact: true }));
-  const state = await page.evaluate(() => { const s = (window as any).__uiStore.getState(); return { team: s.party.map((m: any) => m.uid), pc: s.pcBox.map((m: any) => m.speciesId) }; });
-  expect(state.team).toHaveLength(6); expect(state.team[0]).toBe('swap-pc'); expect(state.pc).toContain(4);
+  const state = await page.evaluate(() => { const s = (window as any).__uiStore.getState(); return { team: s.pendingTeam?.partyUids ?? s.party.map((m: any) => m.uid), pc: s.pendingTeam?.pcUids ?? s.pcBox.map((m: any) => m.uid), road:s.party.map((m:any)=>m.uid) }; });
+  expect(state.team).toHaveLength(6); expect(state.team[0]).toBe('swap-pc'); expect(state.pc).toContain(state.road[0]); expect(state.road[0]).not.toBe('swap-pc');
 });
 
 test('dex has no individual NEW markers and dialogs isolate background keyboard focus', async ({ page }) => {

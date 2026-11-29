@@ -1,7 +1,7 @@
 import { gameplaySpeed } from '../domain/presentationTiming';
-import { useEffect, RefObject } from 'react';
+import { useEffect, useRef, RefObject } from 'react';
 import { useGameStore } from '../../store/useGameStore';
-import { getPokemonSpecies } from '../../data/pokemonData';
+import { getPokemonSpecies, getItemSpriteUrl } from '../../data/pokemonData';
 import type { ChapterInfo } from '../../data/chaptersData';
 import { BattleFX } from '../../utils/battleFxEngine';
 import { CaptureFX } from '../../utils/captureFxEngine';
@@ -9,6 +9,8 @@ import { HealFX } from '../../utils/healFxEngine';
 import { ItemFX } from '../../utils/itemFxEngine';
 import { nativeFxRuntime } from '../../utils/nativeFxRuntime';
 import { createEffectLayer } from './effectLayer';
+import { FieldSequence } from './FieldSequence';
+import { fieldImages } from './fieldImages';
 interface ArenaEffectsProps {
     arenaRef: RefObject<HTMLDivElement>;
     fxContainerRef: RefObject<HTMLDivElement>;
@@ -21,12 +23,15 @@ interface ArenaEffectsProps {
  * Speed is sampled by each request; a speed change cannot restart an active effect.
  */
 export function useArenaEffects({ arenaRef, fxContainerRef, playerMonRef, enemyMonRef, enemySpriteRef, currentChapter }: ArenaEffectsProps) {
-    const { encounter, enemy, party, activeTrainer, activePartyIndex, nodeType, bossIntroActive, trainerPresentation, allyRecalling, allySendingOut, enemyRecalling, gameSpeed, combatEffect, resolveCombatImpact, finishCombatEffect, capturePresentation, finishCapturePresentation, healPresentation, finishHealPresentation, skipHeal, activeDrop, finishItemDrop } = useGameStore();
+    const { encounter, enemy, party, activeTrainer, activePartyIndex, nodeType, bossIntroActive, trainerPresentation, fieldPresentation, allyRecalling, allySendingOut, enemyRecalling, gameSpeed, combatEffect, resolveCombatImpact, finishCombatEffect, capturePresentation, finishCapturePresentation, healPresentation, finishHealPresentation, skipHeal, activeDrop, finishItemDrop } = useGameStore();
+    const tails=useRef(new Set<()=>void>());
     const effectSpeed=gameplaySpeed(gameSpeed);
+    const trainerSprite=useGameStore(s=>s.trainerSprite);
+    useEffect(()=>{void fieldImages(['/assets/items/poke-ball.png',`/assets/trainers/${trainerSprite}.png`]).catch(error=>console.warn('Field texture preload failed:',error));},[trainerSprite]);
     // One animation engine owns movement and reports the actual contact frame.
     useEffect(() => {
         BattleFX.cancel();
-        return () => BattleFX.cancel();
+        return () => {BattleFX.cancel();tails.current.forEach(dispose=>dispose());tails.current.clear();};
     }, [encounter.encounterId]);
     useEffect(() => {
         if (!combatEffect)
@@ -74,34 +79,47 @@ export function useArenaEffects({ arenaRef, fxContainerRef, playerMonRef, enemyM
         if (!capturePresentation || !arenaRef.current || !fxContainerRef.current || !target)
             return;
         BattleFX.cancel();
-        let cancelled = false;
+        let cancelled = false,completed=false;
         const arena = arenaRef.current;
         const layer = createEffectLayer(fxContainerRef.current);
         const fx = layer.element;
         const rect = arena.getBoundingClientRect();
-        const hero = arena.querySelector('.capture-trainer')?.getBoundingClientRect();
+        const heroElement=arena.querySelector<HTMLElement>('.capture-trainer'),heroImage=heroElement?.querySelector<HTMLImageElement>('img');
+        const hero = heroElement?.getBoundingClientRect(),heroSequence=new FieldSequence();
         const present = capturePresentation.success && capturePresentation.duplicate ? CaptureFX.quick : CaptureFX.play;
-        present(arena, fx, target, {
+        const run=async()=>{
+          await fieldImages([getItemSpriteUrl(capturePresentation.ball),`/assets/trainers/${trainerSprite}.png`]);
+          if(cancelled)return;
+          if(heroElement&&heroImage){await heroSequence.spriteReady(heroImage);await heroSequence.animate(heroElement,[{transform:'translateX(-160%)',opacity:0},{transform:'translateX(6%) scale(1.05, .95)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:380/capturePresentation.speed,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'}).finished;}
+          const heroBounds=heroElement?.getBoundingClientRect(),arenaBounds=arena.getBoundingClientRect();
+          return present(arena, fx, target, {
             ball: capturePresentation.ball,
             speed: capturePresentation.speed,
             shakes: capturePresentation.shakes,
             success: capturePresentation.success,
             name: enemy ? getPokemonSpecies(enemy.speciesId).name : undefined,
-            from: hero ? { x: hero.right - rect.left - hero.width * .2, y: hero.top - rect.top + hero.height * .3 } : undefined,
-        }).then(() => {
+            from: heroBounds ? { x: heroBounds.left - arenaBounds.left + heroBounds.width / 2, y: heroBounds.top - arenaBounds.top + heroBounds.height * .3 } : undefined,
+            onThrow:()=>{if(heroImage&&!heroSequence.cancelled)heroSequence.animate(heroImage,[{transform:'scaleX(-1)'},{transform:'scaleX(-1) translate(6px, 2px)',offset:.35},{transform:'scaleX(-1) translate(-10px, 0)',offset:.7},{transform:'scaleX(-1)'}],{duration:420/capturePresentation.speed,easing:'ease-out'});},
+          });
+        };
+        run().then(() => {
+            completed=true;
+            if(capturePresentation.success)target.style.opacity='0';
             if (!cancelled)
                 finishCapturePresentation(capturePresentation.key);
         })
             .catch((error) => {
+            if(cancelled)return;
             console.warn('Capture presentation failed:', error);
             if (!cancelled)
                 finishCapturePresentation(capturePresentation.key);
         });
         return () => {
             cancelled = true;
-            layer.dispose();
-            target.getAnimations().forEach(animation => animation.cancel());
-            if (!capturePresentation.success) {
+            heroSequence.cancel();
+            if(completed){let timer:ReturnType<typeof setTimeout>;const dispose=()=>{clearTimeout(timer);layer.dispose();tails.current.delete(dispose);};timer=setTimeout(dispose,1000);tails.current.add(dispose);}
+            else {layer.dispose();target.getAnimations().forEach(animation => animation.cancel());}
+            if (!completed && !capturePresentation.success) {
                 target.style.opacity = '';
                 target.style.visibility = '';
             }
@@ -109,7 +127,7 @@ export function useArenaEffects({ arenaRef, fxContainerRef, playerMonRef, enemyM
     }, [capturePresentation, finishCapturePresentation]);
     // Trainer requests own their send-out; other encounters still reset visibility here.
     useEffect(() => {
-        if (trainerPresentation) return;
+        if (trainerPresentation || fieldPresentation) return;
         if (enemyMonRef.current) {
             enemyMonRef.current.style.opacity = '';
             enemyMonRef.current.style.visibility = '';
@@ -150,10 +168,10 @@ export function useArenaEffects({ arenaRef, fxContainerRef, playerMonRef, enemyM
                 }).catch(() => { });
             }
         }
-    }, [enemy?.uid, nodeType, bossIntroActive, encounter.encounterId]);
+    }, [enemy?.uid, nodeType, bossIntroActive, encounter.encounterId, fieldPresentation]);
     // Recall fainted opponent trainer Pokémon into its Pokéball before sending out the next one
     useEffect(() => {
-        if (!enemyRecalling || !enemySpriteRef.current)
+        if (fieldPresentation || !enemyRecalling || !enemySpriteRef.current)
             return;
         const sprite = enemySpriteRef.current;
         const dur = 240 / effectSpeed;
@@ -174,7 +192,7 @@ export function useArenaEffects({ arenaRef, fxContainerRef, playerMonRef, enemyM
     }, [enemyRecalling, encounter.encounterId]);
     // Recall active ally Pokémon into its Pokéball (Pokéball flies from Red -> ring/burst -> sprite shrinks into ball)
     useEffect(() => {
-        if (!allyRecalling || !playerMonRef.current)
+        if (fieldPresentation || !allyRecalling || !playerMonRef.current)
             return;
         const sprite = playerMonRef.current.querySelector('img.battle-sprite') as HTMLElement | null;
         if (!sprite)
@@ -245,7 +263,7 @@ export function useArenaEffects({ arenaRef, fxContainerRef, playerMonRef, enemyM
     }, [allyRecalling, encounter.encounterId]);
     // Send out new ally Pokémon (Pokéball flies from Red -> burst -> new Pokémon expands from white flash)
     useEffect(() => {
-        if (!allySendingOut || !playerMonRef.current)
+        if (fieldPresentation || !allySendingOut || !playerMonRef.current)
             return;
         const sprite = playerMonRef.current.querySelector('img.battle-sprite') as HTMLElement | null;
         if (!sprite)
