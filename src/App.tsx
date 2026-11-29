@@ -13,19 +13,25 @@ import { CollectionPage } from './components/CollectionPage';
 import { PokemonDetails } from './components/PokemonDetails';
 import { StarterSelection } from './components/StarterSelection';
 import { AdventureGiftDialog } from './components/AdventureGiftDialog';
+import { ActivityPage, type Activity } from './components/ActivityPage';
 import './styles/starter.css';
 
 export function App() {
   const [collectionTab, setCollectionTab] = useState<'team' | 'pokedex' | null>(null);
+  const [activity, setActivity] = useState<Activity | null>(null);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [progressPreview,setProgressPreview]=useState<string|undefined>();
   const [saveLoaded, setSaveLoaded] = useState(false);
   const [sessionEntered, setSessionEntered] = useState(false);
   const loadedWithStarter = useRef(false);
-  const closeCollection = useCallback(() => { setCollectionTab(null); setMobileMenu(false); useGameStore.getState().closeAdventureModal(); }, []);
-  const openCollection = useCallback((tab: 'team' | 'pokedex') => { useGameStore.getState().markCollectionVisited(tab); setCollectionTab(tab); setMobileMenu(false); useGameStore.getState().closeAdventureModal(); }, []);
-  const showProgress = useCallback(() => { setProgressPreview(undefined);setCollectionTab(null); setMobileMenu(false); useGameStore.getState().openAdventureModal(); }, []);
-  const previewChapter=useCallback((id:string)=>{setProgressPreview(id);setCollectionTab(null);setMobileMenu(false);useGameStore.getState().openAdventureModal();},[]);
+  const closeCollection = useCallback(() => { setActivity(null); setCollectionTab(null); setMobileMenu(false); useGameStore.getState().closeAdventureModal(); }, []);
+  const openCollection = useCallback((tab: 'team' | 'pokedex') => { useGameStore.getState().markCollectionVisited(tab); setActivity(null); setCollectionTab(tab); setMobileMenu(false); useGameStore.getState().closeAdventureModal(); }, []);
+  const openActivity = (selected: Activity) => {
+    closeCollection();
+    setActivity(selected);
+  };
+  const showProgress = useCallback(() => { setActivity(null); setProgressPreview(undefined);setCollectionTab(null); setMobileMenu(false); useGameStore.getState().openAdventureModal(); }, []);
+  const previewChapter=useCallback((id:string)=>{setActivity(null);setProgressPreview(id);setCollectionTab(null);setMobileMenu(false);useGameStore.getState().openAdventureModal();},[]);
   const {
     loadGame,
     starterChosen,
@@ -34,7 +40,7 @@ export function App() {
     newCatchCard,
     dismissNewCatchCard,
   } = useGameStore();
-  const pageOpen = isAdventureModalOpen || !!collectionTab;
+  const pageOpen = isAdventureModalOpen || !!collectionTab || !!activity;
   const continueAdventure = (chapterId: string) => {
     const state = useGameStore.getState();
     const replayFinale = !state.isBattling && chapterId === 'kanto-14' && state.completedChapters.includes(chapterId);
@@ -123,7 +129,7 @@ export function App() {
       {/* 2. Main 3-Column Layout matching original gameplay video */}
       <main className="mx-auto w-full max-w-[1580px] flex-1 px-4 py-3 flex gap-4 min-w-[1100px] items-start">
         {/* Left Column: Chapter progress, Navigation, Activities, Social */}
-        <LeftSidebar onOpenCollection={openCollection} activeView={isAdventureModalOpen ? 'progress' : collectionTab || 'adventure'} onShowAdventure={showProgress} onResumeAdventure={closeCollection} />
+        <LeftSidebar onOpenCollection={openCollection} onOpenActivity={openActivity} activeView={isAdventureModalOpen ? 'progress' : collectionTab || activity || 'adventure'} onShowAdventure={showProgress} onResumeAdventure={closeCollection} />
 
         {/* Center Column: Route indicator, Battle field arena, RPG dialog, Community feats */}
         <div className="adventure-view" hidden={pageOpen} aria-hidden={pageOpen} ref={element => { if (element) element.inert = pageOpen; }}>
@@ -132,7 +138,7 @@ export function App() {
         {/* Right Column: Consumables (Berries) & Found here encounters */}
           <RightPanel onPreviewChapter={previewChapter}/>
         </div>
-        {isAdventureModalOpen ? <AdventurePage previewId={progressPreview} onContinue={continueAdventure} /> : collectionTab && <CollectionPage key={collectionTab} tab={collectionTab} onPreviewChapter={previewChapter}/>}
+        {isAdventureModalOpen ? <AdventurePage previewId={progressPreview} onContinue={continueAdventure} /> : collectionTab ? <CollectionPage key={collectionTab} tab={collectionTab} onPreviewChapter={previewChapter}/> : activity && <ActivityPage key={activity} activity={activity} />}
       </main>
       {mobileMenu && <button className="mobile-menu-backdrop" aria-label="Close navigation menu" onClick={() => setMobileMenu(false)} />}
       <nav className="mobile-navigation" aria-label="Mobile navigation">

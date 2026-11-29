@@ -10,6 +10,8 @@ import { createPokemonInstance, migrateReferenceHp } from '../game/domain/pokemo
 import { createBattleActions } from '../game/systems/battle';
 import { createCaptureActions } from '../game/systems/capture';
 import { createRewardActions } from '../game/systems/rewards';
+import { createActivityActions } from '../game/systems/activities';
+import { restoreDayCare } from '../game/domain/dayCare';
 import { createEncounterActions } from '../game/systems/encounter';
 import { createFieldActions } from '../game/systems/field';
 import {createEvolutionActions} from '../game/systems/evolution';
@@ -56,6 +58,7 @@ export function createGameStore(dependencies: RuntimeDependencies = {}, getStora
             evolutionPresentation:null,
             evolutionQueue:[],
             ...createEvolutionActions(context),
+            ...createActivityActions(context),
             starterChosen: false,
             chapterRun: null,
             completedChapters: [],
@@ -208,6 +211,7 @@ export function createGameStore(dependencies: RuntimeDependencies = {}, getStora
                 const presets=Array.from({length:5},(_,i)=>state.partyPresets[i]?[...state.partyPresets[i]!]:null);
                 presets[state.activePartyPreset]=roster.party.map(m=>m.uid);
                 const ids=[...new Set(presets[index]||roster.party.map(m=>m.uid))].filter(uid=>byUid.has(uid)).slice(0,6),party=ids.map(uid=>byUid.get(uid)!);
+                if (state.dayCare.residents.some(entry => ids.includes(entry.uid))) return false;
                 if(!queue&&!party.some(m=>m.currentHp>0))return false;
                 presets[index]=ids;set({...teamSelectionPatch(state,party,owned.filter(m=>!ids.includes(m.uid)),queue),partyPresets:presets,activePartyPreset:index});get().saveGame(true);return true;
             },
@@ -233,6 +237,7 @@ export function createGameStore(dependencies: RuntimeDependencies = {}, getStora
             },
             withdrawPokemon: (uid,replaceUid) => {
                 const state=get(),queue=state.starterChosen&&state.party.length>0&&runtime.phase!=='idle',roster=selectedRoster(state);
+                if (state.dayCare.residents.some(entry => entry.uid === uid)) return false;
                 if(!queue&&(runtime.busy||state.healPulse||state.isCatchSequenceActive||state.playerAttacking||state.enemyAttacking))return false;
                 const mon=roster.pcBox.find(m=>m.uid===uid);if(!mon)return false;
                 const index=roster.party.findIndex(m=>m.uid===replaceUid);if(roster.party.length>=6&&index<0)return false;
@@ -321,6 +326,7 @@ export function createGameStore(dependencies: RuntimeDependencies = {}, getStora
                         trainerTag: state.trainerTag,
                         money: state.money,
                         tokens: state.tokens,
+                        dayCare: state.dayCare,
                         party: state.party,
                         buddy: state.buddy,
                         pcBox: state.pcBox,
@@ -442,7 +448,8 @@ export function createGameStore(dependencies: RuntimeDependencies = {}, getStora
                             const presetIndex = Number.isInteger(obj.activePartyPreset) && obj.activePartyPreset >= 0 && obj.activePartyPreset < 5 ? obj.activePartyPreset : 0;
                             const pendingTeam=restorePendingTeam(obj.pendingTeam,get());
                             presets[presetIndex] = pendingTeam?.partyUids||party.map(mon => mon.uid);
-                            set({ partyPresets: presets, activePartyPreset: presetIndex,pendingTeam });
+                            const dayCare = restoreDayCare(obj.dayCare, get().pcBox, presets[presetIndex]!, runtime.now());
+                            set({ partyPresets: presets, activePartyPreset: presetIndex,pendingTeam,dayCare });
                             restoredActivePartyIndex = Number.isInteger(obj.activePartyIndex) && party[obj.activePartyIndex] ? obj.activePartyIndex : 0;
                             set({ activePartyIndex: restoredActivePartyIndex });
                             if (isOldDemoParty) {
@@ -481,6 +488,7 @@ export function createGameStore(dependencies: RuntimeDependencies = {}, getStora
                 if (restoredActivePartyIndex !== null) {
                     set({ activePartyIndex: restoredActivePartyIndex });
                 }
+                get().syncDayCare();
             },
         };
     });

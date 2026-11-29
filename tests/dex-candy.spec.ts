@@ -43,7 +43,8 @@ test('Where to find opens the selected Progress preview without traveling',async
  await fixture(page);const card=await dex(page,'Charmander',4);await card.locator('.dex-find>summary').click();await expect(card.locator('.dex-where')).toContainText('Route 3');
  await card.screenshot({path:`${out}/local-dex-where.png`});
  const before=await page.evaluate(()=>{const s=(window as any).__dexCandy;return{id:s.runtime.encounterId,chapter:s.getState().currentChapterId,step:s.getState().currentStep};});
- await card.locator('.dex-where li[data-ch="1"]').first().click();await expect(page.getByRole('button',{name:'Preview Cascade Badge',exact:true})).toHaveAttribute('aria-pressed','true');
+ const location=card.locator('.dex-where li[data-ch="1"]').first();await location.focus();await page.keyboard.press('Enter');
+ await expect(page.getByRole('button',{name:'Preview Cascade Badge',exact:true})).toHaveAttribute('aria-pressed','true');
  expect(await page.evaluate(()=>{const s=(window as any).__dexCandy;return{id:s.runtime.encounterId,chapter:s.getState().currentChapterId,step:s.getState().currentStep};})).toEqual(before);
 });
 test('PC rarity, number and name sorts keep species peers adjacent without separating shinies',async({page})=>{

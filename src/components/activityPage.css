@@ -1,0 +1,27 @@
+.activity-page {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    color: #e7edf5;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background: #17232e;
+}
+.activity-page h2 { font-size: 1.55rem; margin: 0 0 1rem; }
+.activity-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 1rem; align-items: start; }
+.activity-card { display: grid; gap: 0.75rem; border: 1px solid #485868; border-radius: 0.65rem; padding: 1rem; background: #222f3d; }
+.activity-card h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; font-size: 1.2rem; }
+.activity-card p { color: #cdd8e3; }
+.activity-card ul, .activity-card form { display: grid; gap: 0.5rem; }
+.activity-card li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem 0.75rem; }
+.activity-card button, .activity-card select { min-height: 2.75rem; padding: 0.35rem 0.65rem; border-radius: 0.4rem; }
+.activity-card button { color: #17232e; background: #b8e4d5; }
+.activity-card button:disabled { color: #d4d9de; background: #414e5b; cursor: default; }
+.activity-card select { width: 100%; color: inherit; background: #17232e; border: 1px solid #6b8094; }
+.activity-reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; text-align: center; }
+.activity-reels span { background: #17232e; border-radius: 0.3rem; padding: 0.45rem 0.1rem; }
+.activity-message { grid-column: 1 / -1; }
+.activity-message:empty { display: none; }
+@media (max-width: 640px) {
+    .activity-page { margin-bottom: 4rem; padding: 0.75rem; }
+}

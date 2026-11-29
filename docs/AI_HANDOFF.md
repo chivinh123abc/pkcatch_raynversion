@@ -4,7 +4,11 @@ Cập nhật **29/11/2026**. Đọc sau `AGENTS.md`, rồi chỉ mở tài liệ
 
 **Chốt quy trình theo phản hồi người dùng:** combat/capture/heal x1–x3 và save/reload/reward-once là bộ hồi quy runtime dùng chung. Đợt Surge/Erika đã chạy lặp quá rộng khi source chung không đổi; kết quả vẫn hợp lệ nhưng không biến thành việc phải lặp cho mỗi chương. Các chặng tiếp rà dữ liệu Kanto bằng ma trận; browser chỉ cho nhánh mới/khác biệt hoặc ca lỗi. Chỉ chạy lại nhóm chung bị ảnh hưởng khi đổi runtime/persistence/FX, loại node/reward mới hoặc có nghi vấn cụ thể; nêu lý do trước khi chạy. Không chia nhỏ lộ trình bằng các checklist hồi quy giống nhau.
 
-## Đợt mới nhất — save kiểm thử Kanto
+## Đợt mới nhất — Progress, Pokédex và Activities
+
+Đã nối Day Care gồm gửi/rút từ PC, EXP theo họ, mua chỗ và nở trứng; Game Corner có lượt quay bằng tiền trong game và quầy đổi coin. Progress dùng trần cấp thực và Pokédex hỗ trợ tìm mã có số 0 ở đầu cùng mở preview bằng bàn phím. Raids có màn trạng thái sau Kanto League, chưa có trận. Dữ liệu hoạt động lưu chung save version 4, với mặc định rỗng cho save cũ. Nguồn, phạm vi đã làm, kiểm tra và phần còn thiếu nằm trong [báo cáo Activities](KANTO_ACTIVITIES_2026_11_29.md).
+
+## Đợt trước — save kiểm thử Kanto
 
 Tiếp nối `c217aa0`. `?test-save=kanto` trên localhost tạo hồ sơ **Kanto QA** ở chương Kanto được hỗ trợ mới nhất. Save mẫu đánh dấu các chương trước hoàn thành, để chương cuối mở nhưng giữ trận vô địch lần đầu. Đội, PC và túi đồ mẫu phục vụ test. Store của trang thử dùng `sessionStorage`, giữ qua reload trong tab. Save thường tiếp tục dùng `localStorage` với cùng schema. [Cách mở save thử](../README.md#save-kiểm-thử-kanto).
 

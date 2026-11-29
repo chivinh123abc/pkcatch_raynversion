@@ -22,6 +22,14 @@ export interface DamagePopupItem {
     isCrit?: boolean;
 }
 export interface GameState {
+    dayCare: import('./dayCare').DayCareState;
+    syncDayCare: () => void;
+    boardPokemon: (uid: string) => boolean;
+    returnBoarder: (uid: string) => boolean;
+    buyDayCareSlot: (kind: 'residentSlots' | 'eggSlots') => boolean;
+    hatchDayCareEgg: (index: number) => boolean;
+    playGameCorner: () => ReturnType<typeof import('./gameCorner').spinGameCorner> | null;
+    redeemGameCornerPrize: (id: number) => boolean;
     evolutionPresentation:{key:number;uid:string;from:number;to:number;shiny:boolean;committed:boolean}|null;
     evolutionQueue:string[];
     beginEvolution:(uid:string,to:number,item?:string)=>boolean;

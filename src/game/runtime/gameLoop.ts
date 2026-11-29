@@ -10,6 +10,7 @@ interface LoopStore {
         starterChosen?: boolean;
         tickCombat: () => void;
         tickBerryBuffs: (seconds?: number) => void;
+        syncDayCare?: () => void;
     };
 }
 /** The app owns this loop; encounter cancellation never cancels real-time buff ticks. */
@@ -43,7 +44,9 @@ export function startGameplayLoop(store: LoopStore): () => void {
             const elapsed = Math.floor((now - lastRealTick) / 1000);
             if (elapsed > 0) {
                 lastRealTick += elapsed * 1000;
-                store.getState().tickBerryBuffs(elapsed);
+                const state = store.getState();
+                state.tickBerryBuffs(elapsed);
+                state.syncDayCare?.();
             }
             if (!stopped)
                 scheduleRealTime();

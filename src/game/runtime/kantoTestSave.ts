@@ -24,7 +24,7 @@ export function createKantoTestSave(runtime: GameplayRuntime): Partial<GameState
         'rare-candy': 10,
     };
     const party = [3, 6, 9, 65, 94, 149].map(id => createPokemonInstance(id, 95, false, runtime));
-    const pcBox = [19, 25, 37, 58, 63, 66, 69, 133].map(id => createPokemonInstance(id, 20, false, runtime));
+    const pcBox = [19, 25, 37, 58, 63, 66, 69, 132, 133].map(id => createPokemonInstance(id, 20, false, runtime));
     const ownedSpecies = [...party, ...pcBox].map(mon => mon.speciesId);
 
     return {
@@ -42,7 +42,7 @@ export function createKantoTestSave(runtime: GameplayRuntime): Partial<GameState
         chapterRun: { ...defaultChapterRun(latest.id), gifts, items },
         gifts,
         items,
-        money: 50000,
+        money: 110_000,
         enemy: null,
     };
 }

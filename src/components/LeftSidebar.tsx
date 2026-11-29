@@ -2,6 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useGameStore } from '../store/useGameStore';
 import { chapterIcon } from '../data/chaptersData';
+import type { Activity } from './ActivityPage';
 
 function NavButton({label,icon,active=false,count=0,locked=false,onClick,children,...props}:{label:string;icon:string;active?:boolean;count?:number;locked?:boolean;onClick?:()=>void;children?:React.ReactNode}&React.ButtonHTMLAttributes<HTMLButtonElement>){
   return <button {...props} className={`side-nav-btn${active?' active':''}${locked?' locked':''}${props.className?` ${props.className}`:''}`} aria-disabled={locked||undefined} onClick={()=>{if(!locked)onClick?.();}}>
@@ -10,12 +11,13 @@ function NavButton({label,icon,active=false,count=0,locked=false,onClick,childre
   </button>;
 }
 function initialGroups():Record<string,boolean>{try{return JSON.parse(localStorage.getItem('pc-nav-open')||'{}')||{};}catch{return {};}}
-export const LeftSidebar: React.FC<{ onOpenCollection: (tab: 'team' | 'pokedex') => void; activeView: 'adventure' | 'progress' | 'team' | 'pokedex'; onShowAdventure: () => void; onResumeAdventure: () => void }> = ({ onOpenCollection, activeView, onShowAdventure, onResumeAdventure }) => {
-  const {chapterRun,currentChapterId,currentStep,sidebarExpPopup,pokedexCaught,dexNotifiedSpecies,teamReviewedUids,party,pcBox,completedChapters}=useGameStore();
+export const LeftSidebar: React.FC<{ onOpenCollection: (tab: 'team' | 'pokedex') => void; onOpenActivity: (activity: Activity) => void; activeView: 'adventure' | 'progress' | 'team' | 'pokedex' | Activity; onShowAdventure: () => void; onResumeAdventure: () => void }> = ({ onOpenCollection, onOpenActivity, activeView, onShowAdventure, onResumeAdventure }) => {
+  const {chapterRun,currentChapterId,currentStep,sidebarExpPopup,pokedexCaught,dexNotifiedSpecies,teamReviewedUids,party,pcBox,completedChapters,isBattling}=useGameStore();
   const currentChapter=getCurrentChapter({currentChapterId,chapterRun});
   const [activeTab,setActiveTab]=useState<'progress'|'team'|'pokedex'|'shop'|'achievements'>('progress');
   const [groups,setGroups]=useState(initialGroups),nav=useRef<HTMLElement>(null);
-  const pct=Math.max(0,Math.round(((currentStep-1)/currentChapter.totalSteps)*100));
+  const finaleComplete = currentChapterId === 'kanto-14' && !isBattling && completedChapters.includes(currentChapterId);
+  const pct=finaleComplete ? 100 : Math.max(0,Math.round(((currentStep-1)/currentChapter.totalSteps)*100));
   const teamNew=new Set([...party,...pcBox].filter(mon=>mon.isShiny&&!mon.ot&&(mon.caughtAt||0)>0&&!teamReviewedUids.includes(mon.uid)).map(mon=>mon.uid)).size;
   const dexNew=new Set(pokedexCaught.filter(id=>!dexNotifiedSpecies.includes(id))).size;
   const toggle=(key:string)=>setGroups(old=>{const next={...old,[key]:!old[key]};if(!matchMedia('(max-width:640px)').matches)try{localStorage.setItem('pc-nav-open',JSON.stringify(next));}catch{}return next;});
@@ -38,9 +40,9 @@ export const LeftSidebar: React.FC<{ onOpenCollection: (tab: 'team' | 'pokedex')
       <div className={`nav-grp${groups.activities?' open':''}`} data-grp="activities">
         <NavButton label="Activities" icon="activities.png" className="nav-grp-h" aria-expanded={!!groups.activities} aria-controls="nav-grp-activities" onClick={()=>toggle('activities')}><span className="nav-chev" aria-hidden="true"/></NavButton>
         <div className="nav-grp-in" id="nav-grp-activities" ref={e=>{if(e)e.inert=!groups.activities;}}><div>
-          <NavButton label="Day Care" icon="day_care.png"/>
-          <NavButton label="Game Corner" icon="game_corner.png"/>
-          <NavButton label="Raids" icon="raids.png" locked={!completedChapters.includes('kanto-14')} title={!completedChapters.includes('kanto-14')?"Raids open once you've beaten the Kanto League.":undefined}/>
+          <NavButton label="Day Care" icon="day_care.png" active={activeView==='day-care'} onClick={()=>onOpenActivity('day-care')}/>
+          <NavButton label="Game Corner" icon="game_corner.png" active={activeView==='game-corner'} onClick={()=>onOpenActivity('game-corner')}/>
+          <NavButton label="Raids" icon="raids.png" active={activeView==='raids'} onClick={()=>onOpenActivity('raids')} locked={!completedChapters.includes('kanto-14')} title={!completedChapters.includes('kanto-14')?"Raids open once you've beaten the Kanto League.":undefined}/>
           <NavButton label="Underground" icon="underground.png" locked title="Further along in the adventure"/>
         </div></div>
       </div>

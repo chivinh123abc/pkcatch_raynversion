@@ -5,6 +5,7 @@ import { TYPE_COLORS } from '../data/typeChart';
 import { useGameStore } from '../store/useGameStore';
 import { PokemonDetails, PokemonSprite } from './PokemonDetails';
 import { chapterUnlocked, chapterCompleted, currentChapter as getCurrentChapter } from '../game/data/chapterSelectors';
+import { currentLevelCap } from '../game/domain/levelCap';
 
 const regions = ['Kanto', 'Johto', 'Hoenn', 'Sinnoh', 'Unova', 'Kalos', 'Alola', 'Galar', 'Paldea'];
 const badgeColors = ['#9a8b6a', '#48a4d3', '#c9ae39', '#78ad55', '#bd7598', '#9c7bb6', '#d27c48', '#80a578'];
@@ -35,8 +36,7 @@ export function AdventurePage({ onContinue,previewId }: { onContinue: (chapterId
   const found = [...new Set(Object.values(selected.pokemonFound).flat().map(mon => mon.speciesId))];
   const time = new Date().getHours();
   const condition = selected.weather === 'rain' || selected.weather === 'thunderstorm' ? 'rain' : time >= 6 && time < 18 ? 'day' : 'night';
-  const levels = selected.recommendedLevel.match(/\d+/g);
-  const maxLevel = levels?.[levels.length - 1];
+  const maxLevel = selected.runtimeSupported ? currentLevelCap({ badges, completedChapters }) : null;
   const speciesGrid = (list: ChapterInfo['pokemonFound']['base']) => <div className="mp-grid progress-species-grid">
     {list.map(mon => <button key={mon.speciesId} className={`progress-species ${caught.has(mon.speciesId) ? 'caught' : seen.has(mon.speciesId) ? 'seen' : 'unk'}`} aria-label={seen.has(mon.speciesId) ? `View ${getPokemonSpecies(mon.speciesId).name}` : `Unknown Pokémon number ${mon.speciesId}`} title={`${seen.has(mon.speciesId) ? getPokemonSpecies(mon.speciesId).name : '???'} · ${mon.rate}`} onClick={() => setDetail(mon.speciesId)}>
       <PokemonSprite id={mon.speciesId} scale={2} unknown={!seen.has(mon.speciesId)} />
