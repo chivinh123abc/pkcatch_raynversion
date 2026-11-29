@@ -98,6 +98,72 @@ test('unlock gate rejects skipped gyms, separates League wins from eight physica
  assert.equal(api.chapterUnlocked('kanto-10',{badges:[],completedChapters:['kanto-9']}),true);
  assert.equal(api.chapterUnlocked('kanto-14',{badges:['earth-badge'],completedChapters:['kanto-10']}),false);
 });
+test('chapter selection stays locked until the prerequisite is recorded and survives reload', () => {
+ storage.clear();
+ const { store } = fixture();
+ store.getState().selectChapter('kanto-5');
+ assert.equal(store.getState().currentChapterId, 'kanto-1');
+
+ store.setState({ completedChapters: ['kanto-4'] });
+ store.getState().saveGame(true);
+ const restored = api.createGameStore({ clock: new Clock(), random: api.chapterRandom(9) });
+ restored.getState().loadGame();
+ restored.getState().selectChapter('kanto-5');
+ assert.equal(restored.getState().currentChapterId, 'kanto-5');
+ restored.getState().selectChapter('kanto-6');
+ assert.equal(restored.getState().currentChapterId, 'kanto-5');
+});
+
+test('encounter visibility and capture follow the saved detection unlock', () => {
+ storage.clear();
+ const clock = new Clock();
+ const store = api.createGameStore({ clock, random: () => 0.1 });
+ store.getState().chooseStarter(7);
+ store.setState({ completedChapters: ['kanto-4'] });
+ store.getState().selectChapter('kanto-5');
+ const nodes = api.currentChapter(store.getState()).steps;
+ const hidden = nodes.find(node => node.type === 'grass' && node.veil);
+ assert.ok(hidden);
+
+ store.getState().loadStepNode(hidden.step);
+ const enemy = store.getState().enemy;
+ assert.equal(enemy.veiled, true);
+ assert.equal(store.getState().isCatchable, false);
+ assert.ok(!store.getState().pokedexSeen.includes(enemy.speciesId));
+ store.getState().catchEnemy();
+ assert.equal(store.getState().captureRoll, null);
+ store.getState().saveGame(true);
+
+ const restored = api.createGameStore({ clock: new Clock(), random: () => 0.1 });
+ restored.getState().loadGame();
+ assert.equal(restored.getState().enemy.uid, enemy.uid);
+ assert.equal(restored.getState().enemy.veiled, true);
+ assert.equal(restored.getState().isCatchable, false);
+ assert.ok(!restored.getState().pokedexSeen.includes(enemy.speciesId));
+
+ restored.setState({ completedChapters: ['kanto-4', 'kanto-5'] });
+ restored.getState().selectChapter('kanto-6');
+ assert.equal(restored.getState().currentChapterId, 'kanto-6');
+ const unlock = api.currentChapter(restored.getState()).steps.find(node => node.unlock === 'silph-scope');
+ assert.ok(unlock);
+ restored.getState().loadStepNode(unlock.step);
+ const unlocked = api.createGameStore({ clock: new Clock(), random: () => 0.1 });
+ unlocked.getState().loadGame();
+ assert.equal(unlocked.getState().gifts.filter(gift => gift === unlock.unlock).length, 1);
+
+ unlocked.getState().selectChapter('kanto-5');
+ const revisited = api.currentChapter(unlocked.getState()).steps;
+ const revealed = revisited.find(node => node.type === 'grass' && node.source.templateIndex === hidden.source.templateIndex);
+ assert.ok(revealed);
+ unlocked.getState().loadStepNode(revealed.step);
+ assert.equal(unlocked.getState().enemy.speciesId, enemy.speciesId);
+ assert.ok(!unlocked.getState().enemy.veiled);
+ assert.equal(unlocked.getState().isCatchable, true);
+ assert.ok(unlocked.getState().pokedexSeen.includes(enemy.speciesId));
+ unlocked.getState().catchEnemy();
+ assert.equal(unlocked.getState().captureRoll?.enemyUid, unlocked.getState().enemy.uid);
+});
+
 test('gift choices, fossils and seeded route survive refresh without duplicate rewards',()=>{
  storage.clear();const {store}=fixture();store.setState({badges:['boulder-badge']});store.getState().selectChapter('kanto-2');
  const nodes=api.currentChapter(store.getState()).steps,seed=store.getState().chapterRun.seed;

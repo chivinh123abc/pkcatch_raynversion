@@ -1,14 +1,18 @@
 # Bàn giao hiện tại cho AI
 
-Cập nhật **19/11/2026**. Đọc sau `AGENTS.md`, rồi chỉ mở tài liệu đúng phần cần làm.
+Cập nhật **29/11/2026**. Đọc sau `AGENTS.md`, rồi chỉ mở tài liệu đúng phần cần làm.
 
 **Chốt quy trình theo phản hồi người dùng:** combat/capture/heal x1–x3 và save/reload/reward-once là bộ hồi quy runtime dùng chung. Đợt Surge/Erika đã chạy lặp quá rộng khi source chung không đổi; kết quả vẫn hợp lệ nhưng không biến thành việc phải lặp cho mỗi chương. Các chặng tiếp rà dữ liệu Kanto bằng ma trận; browser chỉ cho nhánh mới/khác biệt hoặc ca lỗi. Chỉ chạy lại nhóm chung bị ảnh hưởng khi đổi runtime/persistence/FX, loại node/reward mới hoặc có nghi vấn cụ thể; nêu lý do trước khi chạy. Không chia nhỏ lộ trình bằng các checklist hồi quy giống nhau.
 
-## Đợt mới nhất: ma trận Koga → Champion
+## Đợt mới nhất — kiểm tra điều kiện mở khóa
+
+Commit `cd05bbf` đã có xử lý veil cho BUG-72. Hai ca mới trong [kanto-runtime.test.mjs](../tests/kanto-runtime.test.mjs) kiểm việc chọn chương trước và sau khi nạp mốc hoàn thành, giữ encounter ẩn qua reload, nhận Scope ở Chương 6 và quay lại Chương 5 để thấy và bắt được sinh vật. Fixture ghi sẵn mốc chương để vào đúng nhánh. Xem [báo cáo Kanto](KANTO_FINAL_DATA_2026_11_19_REVIEW.md#kiểm-tra-runtime-ngày-29112026) để biết lệnh chạy và phạm vi xác minh.
+
+## Đợt trước — ma trận Koga → Champion
 
 Đọc [KANTO_FINAL_DATA_2026_11_19_REVIEW.md](KANTO_FINAL_DATA_2026_11_19_REVIEW.md). Đã rà gộp10 chương còn lại với cache663564f3c2/app c2b61ea28c: raw definition, tên/cảnh,207 pool context, scaled boss/League teams, cap/EXP, reward multipliers và gift/static/fossil gates khớp. `node --test tests/kanto-final-data.test.mjs` **6/6 đạt**, gồm1.000 lượt sinh chương. Không đổi production/save; không chạy lại core/build/browser gameplay chung. Native oracle riêng trước/sau Scope có hai ca; không tính là hai ca browser của clone hoặc walkthrough tự nhiên.
 
-**Bước tiếp theo: sửa BUG-72, veil ở Pokémon Tower trước Silph Scope.** Native có raw veil nhưng clone generator bỏ field; hiện Ghost vẫn hiện rõ/ghi seen/cho bắt. Oracle xác nhận trước Scope: không seen, KO chuyển fled HP1, vẫn EXP/Buddy KO nhưng không tăng wins actor/capture/victory. Sau Scope bình thường. Cần nối template→node→encounter/checkpoint và renderer/text/fade700ms cố định native; giữ save, không tự xóa Dex cũ. Xem `veil-native.json`, `veil-source.json`, `scripts/audit-kanto-veil.mjs` trong báo cáo. **BUG-72 chưa sửa; chưa nghiệm thu vòng chơi Koga→Champion.** Không tiếp tục lặp checklist chung hoặc tự mở vùng. Hall scene null/fallback League và độ giống FX còn giới hạn.
+Đợt rà ma trận phát hiện BUG-72 ở veil trước Silph Scope. Phần kiểm tra runtime mới đã xác nhận hai nhánh thấy và bắt. Trạng thái KO, hiệu ứng trên trình duyệt và lượt chơi tự nhiên Koga → Champion vẫn cần kiểm riêng.
 
 ## Đợt trước: sau Misty → Lt. Surge → Erika
 

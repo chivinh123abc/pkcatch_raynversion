@@ -46,7 +46,16 @@ Raw data có `veil:{after:'silph-scope',types:['ghost']}` ở route Tower Chươ
 
 Source native `as` bỏ ghi seen khi veiled; `At` chuyển KO veiled sang `Qt(...,true)`. `Qt` vẫn cho team EXP và Buddy KO, nhưng không tăng wins của actor; không phát capture/normal victory. Native CSS dùng brightness0/blur1,5px/glow tím, opacity0,8 và veil-waver1,6s; kết thúc fade dịch lên/scale trong **700ms cố định**, không chia pace. Không thay nhánh này bằng capture fail/runOff hay normal faint. Text tiếng Anh và snippet nguồn ở [bằng chứng](kanto-final-data-2026-11-19-evidence/veil-source.json).
 
-**Trạng thái: chưa sửa BUG-72.** Đợt này hoàn tất ma trận dữ liệu và xác định sai lệch runtime; chưa nghiệm thu vòng chơi Koga→Champion. Bước triển khai tiếp theo cụ thể là nối veil từ template qua node/encounter/checkpoint, chặn seen/capture, giữ đúng EXP/Buddy/wins, renderer/text và fade native. Kiểm đúng hai nhánh trước/sau Scope và reload giữa encounter; chỉ hồi quy nhóm chung bị chạm. Giữ UID/save hiện hữu, không reset save để sửa Dex đã ghi trước đó.
+Tại thời điểm rà dữ liệu ngày 19/11, BUG-72 chưa được sửa. Kết quả kiểm tra trên mã mới hơn nằm bên dưới.
+
+## Kiểm tra runtime ngày 29/11/2026
+
+Nguồn kiểm tra là `master` tại commit `cd05bbf`. Mã hiện tại đã truyền veil từ dữ liệu chương tới encounter và khôi phục lại điều kiện này khi nạp save. Bổ sung hai ca hồi quy bằng store thật và bộ nhớ lưu mô phỏng.
+
+- Chương 5 từ chối truy cập khi thiếu mốc hoàn thành Chương 4. Sau khi ghi và nạp lại mốc, vào được Chương 5 và Chương 6 vẫn khóa.
+- Trước Scope, encounter ẩn không ghi sổ sưu tầm, không thể bắt và giữ đúng UID khi nạp lại. Sau khi nhận Scope tại nút thưởng Chương 6, dấu mở khóa tồn tại sau reload. Quay lại địa điểm ở Chương 5 thì ghi nhận sinh vật và khởi động được lượt bắt.
+
+`node --test --test-name-pattern='unlock gate|prerequisite is recorded|saved detection unlock|gift choices' tests/kanto-runtime.test.mjs` đạt **4/4**. Hai ca mới dùng fixture ghi sẵn mốc hoàn thành và truy cập nút qua `loadStepNode`. Kết quả chưa xác minh hiệu ứng trình duyệt, nhánh KO hoặc lộ trình chơi tự nhiên từ Koga đến Champion.
 
 ## Giới hạn còn giữ
 
